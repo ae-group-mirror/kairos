@@ -1,0 +1,221 @@
+********************
+administrator manual
+********************
+
+website administrators are members with additional rights granted to maintain:
+
+    * members data
+    * pages content, menus and tooltips
+    * announcement categories, actions and any requests/offers
+    * member messages
+    * member meetings
+
+as an administrators you are using an extra account to sign-in to get access to the
+`Django admin toolbar and menus <https://docs.djangoproject.com/en/dev/ref/contrib/admin/>`_. the ``admin toolbar`` gets
+then displayed at the top of your browser window as a fixed overlay:
+
+.. figure:: img/admin_toolbar.png
+    :alt: configure administrator language
+    :scale: 120 %
+
+the most important menu in the ``admin toolbar`` is the site menu (by default titled as `kairos-gomera.org`):
+
+.. figure:: img/admin_site_menu.png
+    :alt: toolbar site menu
+    :scale: 120 %
+
+the toolbar language can be configured via the `User settings...` menu item, available from the site menu:
+
+.. figure:: img/admin_language_setting.png
+    :alt: configure administrator language
+    :scale: 120 %
+
+most administration tasks can be done via the `Administration...` menu item of the site menu. for more details check
+out the related documentation of `Django <https://docs.djangoproject.com/en/dev/ref/contrib/admin/>`__ and the
+`Django CMS <https://djangocms.readthedocs.io/en/latest/user/reference/page_admin/>`__.
+
+
+member administration
+=====================
+
+the id, name, email and phone number of a member of your association can be maintained within the two available `Users`
+forms, via the `Administration...` menu item of the site menu. the second `Users (page)` form of the `DJANGO CMS`
+admin group has additional fields used for administrators, which are not available in the first `Users` form under the
+`AUTHENTICATION AND AUTHORIZATION` admin group.
+
+the member id gets stored in the `USERNAME` field and the member's phone number in the `LAST NAME` field.
+
+see the :ref:`programmer manual` on how to bulk load member data into your website.
+
+
+member permissions
+------------------
+
+a separate user account has to be created for members with an admin role, to manage the website pages and their content.
+only these admin accounts should have the `is_staff` field of the user record set to True. the username field should
+contain the first name of the member (instead of a member id).
+
+adding a member to the `members` user group results in the following permissions:
+
+* `perms.mbr_announcements.add_memberannouncement`: add an announcement.
+* `perms.mbr_announcements.change_memberannouncement`: edit an announcement.
+* `perms.mbr_announcements.delete_memberannouncement`: delete an announcement.
+* `perms.mbr_messages.add_membermessage`: add a message.
+* `perms.mbr_messages.change_membermessage`: change a message.
+* `perms.mbr_messages.delete_membermessage`: delete a message.
+
+individual member accounts can have the following additional admin permissions:
+
+* `perms.auth.add_user` (auth | users | add): collect the admission fees in the sign-up process for new members.
+* `perms.mbr_meeting_plugin.add_membermeeting` (mbr_meeting_plugin | member meeting | add): maintain the information
+  shown by the ``members meeting box`` plugin regarding the next association meeting.
+
+
+page content administration
+===========================
+
+the website pages and their contents are freely adaptable to the needs and rules of your association. their maintenance
+can be done directly on this website by staff members with special administration permissions, and with the help of the
+tools provided by the `Django CMS <https://django-cms.org/>`__.
+
+each CMS page gets configured by its page settings and the content. the page settings attributes of all the CMS pages,
+available in your website, are maintainable via the `Pages...` item of the site menu:
+
+.. figure:: img/admin_pages.png
+    :alt: pages menus and content in all languages
+    :scale: 90 %
+
+to change the content and structure of a displayed CMS page, you first have to activate the edit mode by clicking on the
+|page_content_edit| button, situated at the right of the ``admin toolbar``.
+
+.. |page_content_edit| image:: img/page_content_edit.png
+    :scale: 60%
+
+.. |page_structure_button| image:: img/page_structure_button.png
+    :scale: 60%
+
+only in the edit mode the page structure button |page_structure_button|, situated at the very right of the
+``admin toolbar``, gets enabled. after a click on this button a drop-down window is displaying the structure
+of the page content and allows you to reorder and edit the parts of the currently selected CMS page.
+
+check out the `page admin documentation of the Django CMS
+<https://djangocms.readthedocs.io/en/latest/user/reference/page_admin/>`__ for more information on changing the
+attribute settings, structure and content of a CMS page.
+
+
+default pages and reverse ids
+-----------------------------
+
+the following default CMS pages are already created but can be deleted or extended to adopt the website to your
+association.
+
+.. list-table:: Title
+    :widths: 15 15 21 21 21
+    :header-rows: 1
+
+    * - reverse id
+      - slug (path)
+      - Menü-name
+      - menu title
+      - nombre de menu
+    * - 0
+      - home (/)
+      - Startseite
+      - Home
+      - Inicio
+    * - 10
+      - about
+      - Über uns
+      - About us
+      - Sobre nosotros
+    * - 20
+      - rules
+      - Regeln
+      - Rules
+      - Reglas
+    * - 60
+      - philosophy
+      - Philosophie
+      - Philosophy
+      - Filosofía
+    * - 70
+      - announcements
+      - Inserate
+      - Announcements
+      - Anuncios
+    * - 90
+      - messages
+      - Mitteilungen
+      - Messages
+      - Mensajes
+    * - 120
+      - mbr-list (members/list)
+      - Mitglieder
+      - Members
+      - Miembros
+    * - data_collection
+      - data-collection
+      - Datenerhebung
+      - Data Collection
+      - recogida de datos
+    * - legal_notice
+      - legal-notice
+      - Impressum
+      - Legal Notice
+      - Aviso Legal
+    * - mbr_signup
+      - mbr-signup (signup/member)
+      - Werde Mitglied
+      - Member Signup
+      - Hacerte Socio
+    * - privacy_policy
+      - privacy-policy
+      - Datenschutzerklärung
+      - Privacy policy
+      - Política de privacidad
+
+
+page content plug-ins
+---------------------
+
+the data added by your association members by publishing message and announcements get stored
+in the integrated database of this website. the following CMS plug-ins can be integrated at any page of your website
+to display this data and allow your members an easy maintenance of this data:
+
+    * ``member announcements`` - to display and search for announcements, and allowing members to add, edit
+      and delete announcements.
+    * ``member messages`` - to display messages, and allowing members to add, edit and delete messages.
+    * ``news box`` - to display the most recent member messages as well as the most recent announcements.
+    * ``members meeting box`` - to display the next members meeting, and allowing members with special permissions to
+      edit the meetings dates and invitations texts for each supported language.
+    * ``page link`` - to place a cross reference to any other page of your website.
+
+the ids, names and phone numbers of members, shown by these plug-ins, are only visible for authenticated members.
+visitors of this website can see only explicitly published announcement/message texts.
+
+
+announcement categories and action administration
+=================================================
+
+announcement categories and actions are created and maintained within the two edit forms of the
+`Django admin site/area <https://docs.djangoproject.com/en/dev/ref/contrib/admin/>`__:
+
+.. figure:: img/admin_announcements.png
+    :alt: pages menus and content in all languages
+    :scale: 90 %
+
+the first edit form (`AnnounceCategories`) allows you to add or change all announcement categories. the data of each
+category consists of a category name and a category picture.
+
+with the second edit form (`Member announcements`) you can edit the announcements created by your members. also the
+creation of the first announcement item of a new announcement category or announcement action has to be done here.
+
+
+Django CMS documentation links
+==============================
+
+* `Django CMS vs WordPress <https://www.django-cms.org/en/blog/2021/06/10/django-cms-vs-wordpress/>`__
+* `Release Preview: django CMS 4.0 & Versioning (demo) <https://www.youtube.com/watch?v=72SficeO9N4>`__
+* `Divio Einführung in Django CMS - YouTube (schwizerdütsch) <https://www.youtube.com/watch?v=ba_1jS4tS6w>`__
+* `Django CMS Bedienungsanleitung für Redakteure <https://www.uni-augsburg.de/de/organisation/einrichtungen/rz/it-services/beschaeftigte/webseiten/bedienungsanleitung/>`__
+* `Django CMS: Das flexible Python-System <https://cmsstash.de/cms-reviews/django-cms>`__

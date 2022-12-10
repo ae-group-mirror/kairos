@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Announcements" %} - {% translate "KairosBrandName" %}{% endblock %}
+
+{% block content %}
+    {% include "../memberannouncement_plugin.html" %}
+{% endblock %}

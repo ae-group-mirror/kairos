@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Messages" %} - {% translate "KairosBrandName" %}{% endblock %}
+
+{% block content %}
+    {% include "../membermessage_plugin.html" %}
+{% endblock %}

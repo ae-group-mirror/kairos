@@ -1,0 +1,291 @@
+# Translation of kairos project into English.
+# This file is distributed under the same license as the kairos package.
+# Andi Ecker <aecker2@gmail.com>, 2022.
+msgid ""
+msgstr ""
+"Project-Id-Version: kairos\n"
+"Report-Msgid-Bugs-To: https://gitlab.com/ae-group/kairos/-/issues\n"
+"POT-Creation-Date: 2022-10-18 12:45+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Andi Ecker <aecker2@gmail.com>\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Translators: used in base_navbar.html/memberannouncement_list.html/membermessage_list.html
+msgid "KairosBrandName"
+msgstr "Kairos La Gomera"
+
+#. Translators: used in sub title of navbar
+msgid "Time exchange * Goods exchange * Rental exchange"
+msgstr ""
+
+#. Translators: language switch button title, used in navbar (kairos/templates/base_navbar.html)
+msgid "CurrLanguage"
+msgstr "English"
+"\n click here to select other language"
+"\n haze click aquí para seleccionar otro idioma"
+"\n klicke hier um eine andere Sprache auszuwählen"
+
+#. Translators: used everywhere to display a unique member name (see member_full_name())
+msgid "Member name"
+msgstr ""
+
+msgid "{member_id}-{name}"
+msgstr ""
+
+#. Translators: used in navbar menu (kairos/cms_menus.py)
+msgid "Members"
+msgstr ""
+
+#. Translators: used for signup and login in kairos/views.py and kairos/templates/registration/*.html
+msgid "Member Id"
+msgstr ""
+
+msgid "First name"
+msgstr ""
+
+msgid "'First name' can only consist of letters, numbers, spaces or hyphens."
+msgstr ""
+
+msgid "'Phone' consists of a plus sign, a 2-digit country code, and a space, followed by digits and spaces."
+msgstr ""
+
+msgid "authenticate with your member id, entered into the 'Username' field"
+msgstr ""
+
+msgid "Your sign-up got initiated and your member account created..."
+msgstr ""
+
+msgid "Sending verification email to {email}..."
+msgstr ""
+
+msgid "Member Sign-Up"
+msgstr ""
+
+msgid "Email Address Verification"
+msgstr ""
+
+msgid "Please get in contact with us, because of the following email send error:"
+msgstr ""
+
+msgid "Please click on the confirmation link in the email we just sent to you!"
+msgstr ""
+
+msgid "Invalid member ids {}!"
+msgstr ""
+
+msgid "Registration {} expired error!"
+msgstr ""
+
+msgid "Admission Fee Payment Confirmation"
+msgstr ""
+
+msgid "Hi {admin}, please first log in, then try again to confirm the receive of this admission fee payment."
+msgstr ""
+
+msgid "Message-Send-Error to '{admin}' on sign-up of '{name}': {err_msg}"
+msgstr ""
+
+msgid "Account of member {name} got already activated!"
+msgstr ""
+
+msgid "Member data duplicate error(s) with {name}:"
+msgstr ""
+
+msgid "A 'warm welcome' to our new member {name}"
+msgstr ""
+
+msgid "Account activated"
+msgstr ""
+
+msgid "Verification of your email address failed! Please get in contact with us."
+msgstr ""
+
+msgid "Your email address got confirmed."
+msgstr ""
+
+msgid "We will contact you soon via phone or email."
+msgstr ""
+
+msgid "Your account will get activated after receipt of the admission fee."
+msgstr ""
+
+msgid "Hello"
+msgstr "Hi"
+
+msgid "Welcome as a new member!"
+msgstr ""
+
+msgid "Click here to confirm your email address."
+msgstr ""
+
+msgid "Thank you for signing up."
+msgstr ""
+
+msgid "We received your member registration fee. Your member account got now activated."
+msgstr ""
+
+msgid "Click on this link to log-/sign-in to our website"
+msgstr ""
+
+msgid "Important! Your username to log into our website is not your first name, but your member id which is: "
+msgstr ""
+
+msgid "Use the password you entered in the sign-up."
+msgstr ""
+
+msgid "A new member just registered on our website!"
+msgstr ""
+
+msgid "Get to the contact data by clicking on the above link. Here you can also activate the new account."
+msgstr ""
+
+msgid "Alternatively, if you already received the admission fee payment, then only click the link below:"
+msgstr ""
+
+msgid "Activate account of new member: "
+msgstr ""
+
+msgid "With my registration I accept the <a href=\"/data-collection/\">rules of this barter circle</a>."
+msgstr ""
+
+msgid "I have read and taken note of <a href=\"/privacy-policy/\">the information requirements</a> according to Art."
+" 13 and 14 DSGVO."
+msgstr ""
+
+msgid "Greetings from"
+msgstr "Love from"
+
+# didn't get to override this msgid translation (defined in cms/locale/.../django.po), even not by additional adding
+# ... LOCALE_PATHS into settings.py as: LOCALE_PATHS = [Path(__file__).resolve().parent / 'locale']
+#msgid "Username:"
+#msgstr "Member ID:"
+
+#. Translators: used in main menu, views and templates
+# mbr_announcements/views.py:33
+# mbr_announcements/templates/mbr_announcements/memberannouncement_collapse_expand_buttons.html:6+17+21
+# mbr_announcements/templates/mbr_announcements/memberannouncement_list.html:4
+msgid "Announcements"
+msgstr ""
+
+#. Translators: used in memberannouncement_plugin.html
+# original is msgid add {{ ma_act }} in {{ cat_name }}
+msgid "add %(ma_act)s in %(cat_name)s"
+msgstr "add an announcement for the '%(ma_act)s' action into the category '%(cat_name)s'"
+
+# original is msgid delete {{ ma_act }} in {{ cat_name }}
+msgid "delete %(ma_act)s in %(cat_name)s"
+msgstr "delete this '%(ma_act)s' announcement action from the category '%(cat_name)s'"
+
+# original is msgid save {{ ma_act }} in {{ cat_name }}
+msgid "save %(ma_act)s in %(cat_name)s"
+msgstr "save the entered announcement text for this '%(ma_act)s' action in the category '%(cat_name)s'"
+
+# original is msgid text of {{ ma_act }} in {{ cat_name }}
+msgid "text of %(ma_act)s in %(cat_name)s"
+msgstr "text of the announcement action '%(ma_act)s' in the category '%(cat_name)s'"
+
+# original is msgid ({{ ma_act }} in {{ cat_name }})
+msgid "(%(ma_act)s in %(cat_name)s)"
+msgstr "(enter text for the new announcement action '%(ma_act)s' in the '%(cat_name)s' category)"
+
+#. Translators: used in memberannouncement_filters.html
+msgid "show announcements of all languages"
+msgstr ""
+
+msgid "show announcements of your currently selected language"
+msgstr ""
+
+msgid "show the announcements of all members"
+msgstr ""
+
+msgid "only show your announcements"
+msgstr ""
+
+msgid "enter search text fragment to filter announcements"
+msgstr ""
+
+#. Translators: used in membermessage_plugin.html
+msgid "add a new message"
+msgstr ""
+
+#. Translators: used in membermessage_edit.html
+msgid "(enter new member message text)"
+msgstr ""
+
+msgid "check to show this message publicly to any visitor of this website"
+msgstr "check to show this message publicly to any visitor of this website"
+" or leave this checkbox unchecked to display this message only to authenticated members"
+
+msgid "enter the date until this message will be visible in the website news"
+msgstr "enter the date until this message will be visible in the website news"
+" or leave this field entry to never hide this message"
+
+msgid "delete this member message"
+msgstr ""
+
+msgid "save any changes done to this member message"
+msgstr ""
+
+#. Translators: used in mbr_announcements/views.py
+msgid "announcement"
+msgstr ""
+
+msgid "{ma_cat_name}-{ma_action}-announcement"
+msgstr ""
+
+#. Translators: used in mbr_messages/views.py
+msgid "private message"
+msgstr ""
+
+msgid "public message"
+msgstr ""
+
+msgid "expiring {new_expired}"
+msgstr ""
+
+msgid "message"
+msgstr ""
+
+msgid "made public"
+msgstr ""
+
+msgid "revoked publication"
+msgstr ""
+
+msgid "added expiry date {new_expired}"
+msgstr ""
+
+msgid "removed expiry date {old_expired}"
+msgstr ""
+
+msgid "changed expiry date from {old_expired} to {new_expired}"
+msgstr ""
+
+#. Translators: for member/admin notifications, used in kairos/utils.py and membermeetings_plugin.html
+msgid "Notify members"
+msgstr ""
+
+msgid "Update and/or Notify"
+msgstr ""
+
+msgid "notification from kairos website"
+msgstr ""
+
+msgid "by {admin}"
+msgstr ""
+
+msgid "<a href=\"{url}\">{item}</a> of {owner} got added"
+msgstr ""
+
+msgid "<a href=\"{url}\">{item}</a> of {owner} got changed"
+msgstr ""
+
+msgid "<i>{item}</i> of {owner} got deleted"
+msgstr ""
+
+msgid "<i>Member Meeting</i> notification"
+msgstr ""

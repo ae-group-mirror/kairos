@@ -1,0 +1,290 @@
+# Translation of kairos project into German.
+# This file is distributed under the same license as the kairos package.
+# Andi Ecker <aecker2@gmail.com>, 2022.
+msgid ""
+msgstr ""
+"Project-Id-Version: kairos\n"
+"Report-Msgid-Bugs-To: https://gitlab.com/ae-group/kairos/-/issues\n"
+"POT-Creation-Date: 2022-10-18 12:45+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Andi Ecker <aecker2@gmail.com>\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Translators: used in base_navbar.html/memberannouncement_list.html/membermessage_list.html/*email_body.html
+msgid "KairosBrandName"
+msgstr "Kairos La Gomera"
+
+#. Translators: used in sub title of navbar
+msgid "Time exchange * Goods exchange * Rental exchange"
+msgstr "Zeit tauschen * Waren tauschen * Leihbörse"
+
+#. Translators: language switch button title, used in navbar (kairos/templates/base_navbar.html)
+msgid "CurrLanguage"
+msgstr "Deutsch"
+"\n klicke hier um eine andere Sprache auszuwählen"
+"\n haze click aquí para seleccionar otro idioma"
+"\n click here to select other language"
+
+#. Translators: used everywhere to display a unique member name (see member_full_name())
+msgid "Member name"
+msgstr "Mitglieds-Name"
+
+msgid "{member_id}-{name}"
+msgstr ""
+
+#. Translators: used in navbar menu (kairos/cms_menus.py) and members_list_link_plugin.html
+msgid "Members"
+msgstr "Mitglieder"
+
+#. Translators: used for sign-up and login in kairos/views.py and kairos/templates/registration/*.html
+msgid "Member Id"
+msgstr "Mitgliedsnummer"
+
+msgid "First name"
+msgstr "Vorname"
+
+msgid "'First name' can only consist of letters, numbers, spaces or hyphens."
+msgstr "'Vorname' besteht nur aus Buchstaben, Ziffern, Leerzeichen und Bindestrichen."
+
+msgid "'Phone' consists of a plus sign, a 2-digit country code, and a space, followed by digits and spaces."
+msgstr "'Telefon' beginnt mit einem Pluszeichen, gefolgt von der 2-stelligen Landesvorwahl und einem Leerzeichen,"
+" gefolgt von weiteren Ziffern, evtl. mit Leerzeichen gruppiert."
+
+msgid "authenticate with your member id, entered into the 'Username' field"
+msgstr "authentifiziere Dich durch die Eingabe Deiner Mitgliedsnummer in das Feld 'Benutzername'"
+
+msgid "Your sign-up got initiated and your member account created..."
+msgstr "Deine Anmeldung wurde registriert und Dein Mitgliederkonto angelegt..."
+
+msgid "Sending verification email to {email}..."
+msgstr "Verifizierungs-Nachricht wird an {email} gesendet..."
+
+msgid "Member Sign-Up"
+msgstr "Anmeldung als Mitglied"
+
+msgid "Email Address Verification"
+msgstr "Verifizierung der E-Mail-Adresse"
+
+msgid "Please get in contact with us, because of the following email send error:"
+msgstr "Bitte kontaktiere uns, da beim Senden der E-Mail der folgende Fehler aufgetreten ist:"
+
+msgid "Please click on the confirmation link in the email we just sent to you!"
+msgstr "Klicke bitte auf den Bestätigungs-Link in der E-Mail die wir gerade an Dich gesendet haben!"
+
+msgid "Invalid member ids {}!"
+msgstr "Ungültige Mitgliedsnummer {}!"
+
+msgid "Registration {} expired error!"
+msgstr "Abgelaufene Anmeldung {}!"
+
+msgid "Admission Fee Payment Confirmation"
+msgstr "Bestätigung des Erhalts der Anmeldegebühr"
+
+msgid "Hi {admin}, please first log in, then try again to confirm the receive of this admission fee payment."
+msgstr "Hallo {admin}, bitte melde Dich zuerst an um den Erhalt dieser Anmeldegebühr zu bestätigen."
+
+msgid "Message-Send-Error to '{admin}' on sign-up of '{name}': {err_msg}"
+msgstr "Beim Senden einer Nachricht an `{admin}' in der Anmeldung von '{name}' ist der folgende Fehler aufgetreten:"
+" {err_msg}"
+
+msgid "Account of member {name} got already activated!"
+msgstr "Mitgliederkonto von {name} wurde bereits aktiviert!"
+
+msgid "Member data duplicate error(s) with {name}:"
+msgstr "Fehler durch Mitgliederdaten-Duplikate mit {name}:"
+
+msgid "A 'warm welcome' to our new member {name}"
+msgstr "Ein 'Herzlich Willkommen' unserem neuen Mitglied {name}"
+
+msgid "Account activated"
+msgstr "Mitgliederkonto wurde aktiviert"
+
+msgid "Verification of your email address failed! Please get in contact with us."
+msgstr "Die Verifizierung Deiner E-Mail-Adresse ist fehlgeschlagen! Bitte setze Dich mit uns in Verbindung."
+
+msgid "Your email address got confirmed."
+msgstr "Deine E-Mail-Adresse wurde bestätigt."
+
+msgid "We will contact you soon via phone or email."
+msgstr "Wir werden Dich umgehend per Telefon oder E-Mail kontaktieren."
+
+msgid "Your account will get activated after receipt of the admission fee."
+msgstr "Dein Mitgliederkonto wird nach Eingang der Anmeldegebühr aktiviert."
+
+msgid "Hello"
+msgstr "Hallo"
+
+msgid "Welcome as a new member!"
+msgstr "Willkommen als neues Mitglied!"
+
+msgid "Click here to confirm your email address."
+msgstr "Klicke hier um Deine E-Mail-Adresse zu bestätigen."
+
+msgid "Thank you for signing up."
+msgstr "Vielen Dank für Deine Anmeldung."
+
+msgid "We received your member registration fee. Your member account got now activated."
+msgstr "Wir haben Deine Anmeldegebühr erhalten. Dein Mitgliederkonto wurde nun aktiviert."
+
+msgid "Click on this link to log-/sign-in to our website"
+msgstr "Klicke hier um Dich auf unserer Web-Seite anzumelden"
+
+msgid "Important! Your username to log into our website is not your first name, but your member id which is: "
+msgstr "Wichtig! Gib bei der Anmeldung als Benutzername nicht Deinen Vornamen ein, sondern Deine folgende"
+" Mitgliedsnummer: "
+
+msgid "Use the password you entered in the sign-up."
+msgstr "Benutze das von Dir bei der Anmeldung angegebene Passwort."
+
+msgid "A new member just registered on our website!"
+msgstr "Gerade hat sich ein neues Mitglied auf unserer Website registriert."
+
+msgid "Get to the contact data by clicking on the above link. Here you can also activate the new account."
+msgstr ""
+"Zur Anzeige der Kontaktdaten klicke auf den obigen Link. Hier kannst Du auch das neue Mitgliedskonto aktivieren."
+
+msgid "Alternatively, if you already received the admission fee payment, then only click the link below:"
+msgstr "Falls Du allerdings die Anmeldegebühr bereits erhalten hast, dann klicke nur auf den nachfolgenden Link:"
+
+msgid "Activate account of new member: "
+msgstr "Mitgliederkonto aktivieren für: "
+
+msgid "With my registration I accept the <a href=\"/data-collection/\">rules of this barter circle</a>."
+msgstr "Mit meiner Anmeldung erkenne ich die <a href=\"/data-collection/\">Regeln dieses Tauschkreises</a> an."
+
+msgid "I have read and taken note of <a href=\"/privacy-policy/\">the information requirements</a> according to Art."
+" 13 and 14 DSGVO."
+msgstr "Die <a href=\"/privacy-policy/\">Informationspflichten</a> gemäß Art. 13 und 14 DSGVO habe ich gelesen und zur"
+" Kenntnis genommen."
+
+msgid "Greetings from"
+msgstr "Liebe Grüße von"
+
+#. Translators: used in main menu and templates
+# mbr_announcements/templates/mbr_announcements/memberannouncement_collapse_expand_buttons.html:6+17+21
+# mbr_announcements/templates/mbr_announcements/memberannouncement_list.html:4
+msgid "Announcements"
+msgstr "Inserate"
+
+#. Translators: used in memberannouncement_plugin.html
+# original is msgid: add {{ ma_act }} in {{ cat_name }}
+msgid "add %(ma_act)s in %(cat_name)s"
+msgstr "neue '%(ma_act)s' Aktion in der Kategorie '%(cat_name)s' anlegen"
+
+# original is msgid: delete {{ ma_act }} in {{ cat_name }}
+msgid "delete %(ma_act)s in %(cat_name)s"
+msgstr "lösche diese '%(ma_act)s' Aktion von der Kategorie '%(cat_name)s'"
+
+# original is msgid: save {{ ma_act }} in {{ cat_name }}
+msgid "save %(ma_act)s in %(cat_name)s"
+msgstr "speichere den eingegebenen text dieser '%(ma_act)s' Aktion der Kategorie '%(cat_name)s'"
+
+# original is msgid: text of {{ ma_act }} in {{ cat_name }}
+msgid "text of %(ma_act)s in %(cat_name)s"
+msgstr "text der '%(ma_act)s' Aktion der Kategorie '%(cat_name)s'"
+
+# original is msgid: ({{ ma_act }} in {{ cat_name }})
+msgid "(%(ma_act)s in %(cat_name)s)"
+msgstr "(text der neuen '%(ma_act)s' Aktion der Kategorie '%(cat_name)s' eingeben)"
+
+#. Translators: used in memberannouncement_filters.html
+msgid "show announcements of all languages"
+msgstr "Inserate in allen Sprachen anzeigen"
+
+msgid "show announcements of your currently selected language"
+msgstr "zeige nur die Inserate der gewählten Sprache an"
+
+msgid "show the announcements of all members"
+msgstr "Inserate aller Mitglieder anzeigen"
+
+msgid "only show your announcements"
+msgstr "zeige nur die von Dir erstellten Inserate an"
+
+msgid "enter search text fragment to filter announcements"
+msgstr "zeige nur Inserate an die das hier eingegebene Text-Fragment enthalten"
+
+#. Translators: used in membermessage_plugin.html
+msgid "add a new message"
+msgstr "neue Mitteilung anlegen"
+
+#. Translators: used in membermessage_edit.html
+msgid "(enter new member message text)"
+msgstr "(text der neuen Mitteilung eingeben)"
+
+msgid "check to show this message publicly to any visitor of this website"
+msgstr "setze einen Haken um diese Mitteilung öffentlich für alle Besucher dieser Website anzuzeigen"
+" oder entferne den Haken um diese Mitteilung nur Mitgliedern anzuzeigen"
+
+msgid "enter the date until this message will be visible in the website news"
+msgstr "gebe den Tag ein bis wann diese Mitteilung im News-Bereich dieser Website sichtbar sein soll"
+" or lasse diese Feld leer um diese Mitteilung niemals auszublenden"
+
+msgid "delete this member message"
+msgstr "lösche diese Mitteilung"
+
+msgid "save any changes done to this member message"
+msgstr "speichere alle Änderungen an dieser Mitteilung"
+
+#. Translators: used in mbr_announcements/views.py
+msgid "announcement"
+msgstr "Inserat"
+
+msgid "{ma_cat_name}-{ma_action}-announcement"
+msgstr "{ma_action}-{ma_cat_name}-Inserat"
+
+#. Translators: used in mbr_messages/views.py
+msgid "private message"
+msgstr "interne Mitteilung"
+
+msgid "public message"
+msgstr "öffentliche Mitteilung"
+
+msgid "expiring {new_expired}"
+msgstr "sichtbar bis zum {new_expired}"
+
+msgid "message"
+msgstr "Mitteilung"
+
+msgid "made public"
+msgstr "veröffentlicht"
+
+msgid "revoked publication"
+msgstr "Veröffentlichung widerrufen"
+
+msgid "added expiry date {new_expired}"
+msgstr "Ablaufdatum {new_expired} hinzugefügt"
+
+msgid "removed expiry date {old_expired}"
+msgstr "Ablaufdatum {old_expired} entfernt"
+
+msgid "changed expiry date from {old_expired} to {new_expired}"
+msgstr "Ablaufdatum geändert von {old_expired} nach {new_expired}"
+
+#. Translators: for member/admin notifications, used in kairos/utils.py and membermeetings_plugin.html
+msgid "Notify members"
+msgstr "Mitglieder benachrichtigen"
+
+msgid "Update and/or Notify"
+msgstr "Aktualisieren und/oder Benachrichtigen"
+
+msgid "notification from kairos website"
+msgstr "Benachrichtigung von der kairos website"
+
+msgid "by {admin}"
+msgstr "von {admin}"
+
+msgid "<a href=\"{url}\">{item}</a> of {owner} got added"
+msgstr "<a href=\"{url}\">{item}</a> von {owner} wurde hinzugefügt"
+
+msgid "<a href=\"{url}\">{item}</a> of {owner} got changed"
+msgstr "<a href=\"{url}\">{item}</a> von {owner} wurde geändert"
+
+msgid "<i>{item}</i> of {owner} got deleted"
+msgstr "<i>{item}</i> von {owner} wurde gelöscht"
+
+msgid "<i>Member Meeting</i> notification"
+msgstr "<i>Mitglieder-Treffen</i>-Benachrichtigung"
