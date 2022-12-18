@@ -29,11 +29,11 @@ from contextlib import closing
 from io import TextIOWrapper
 from typing import Any, Callable, TextIO, Union
 
-import django
-from django.core.management.base import BaseCommand, no_translations
-from django.db.transaction import atomic
-from django.contrib.auth import get_user_model
-from django.contrib.auth.hashers import make_password
+import django                                                           # type: ignore
+from django.core.management.base import BaseCommand, no_translations    # type: ignore
+from django.db.transaction import atomic                                # type: ignore
+from django.contrib.auth import get_user_model                          # type: ignore
+from django.contrib.auth.hashers import make_password                   # type: ignore
 
 from dotenv import load_dotenv
 
@@ -43,8 +43,10 @@ load_dotenv()           # get import file paths from environment vars in .env fi
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'kairos.settings')
 django.setup()
 
-from django.contrib.auth.models import Group    # late import because django.setup() has to be executed before
-from cms.api import create_page_user
+# late import because django.setup() has to be executed before
+# pylint: disable-next=ungrouped-imports,wrong-import-position
+from django.contrib.auth.models import Group         # type: ignore # noqa: E402
+from cms.api import create_page_user                 # type: ignore # pylint: disable=wrong-import-position # noqa: E402
 
 
 FieldNames = tuple[str, ...]
@@ -68,9 +70,8 @@ class Command(BaseCommand):
                             help="reset/recreate member entries (even if they already exists in the database)")
 
     @no_translations
-    def handle(self, *args: Any, file: TextIOWrapper, **options: Any) -> None:
+    def handle(self, file: TextIOWrapper, *args: Any, **options: Any) -> None:  # pylint: disable=arguments-differ
         """ execute the members_upsert manage.py command. """
-        # file = options.pop('file')
         force = options.pop('force')
         reset = options.pop('reset')
         verbosity = options.pop('verbosity', 1)
@@ -116,7 +117,7 @@ def load_members(file_handle: Union[TextIOWrapper, TextIO], print_fn: Callable) 
 
     :param file_handle:         file handle of CSV file to import.
     :param print_fn:            print function to output to console.
-    :return:                    list of tuples with the loaded member data.
+    :return:                    tuple with field names tuple and a list of tuples with the loaded member data.
     """
     try:
         reader = csv.reader(file_handle)
@@ -127,11 +128,11 @@ def load_members(file_handle: Union[TextIOWrapper, TextIO], print_fn: Callable) 
                      f" one of the field names of the Members table, like e.g. 'first_name', 'last_name', 'email', ...")
             return (), []
 
-        elif field_names[0] != 'username':
+        if field_names[0] != 'username':
             print_fn(f"***   import file {file_handle.name} format error: header is missing 1st field name 'username'")
             return (), []
 
-    except (StopIteration, OSError, csv.Error, Exception) as ex:
+    except (StopIteration, OSError, csv.Error, Exception) as ex:    # pylint: disable=broad-except
         print_fn(f"***   import file {file_handle.name} is empty/corrupt - nothing to upsert (internal error: {ex})")
         return (), []
 
@@ -145,7 +146,7 @@ def load_members(file_handle: Union[TextIOWrapper, TextIO], print_fn: Callable) 
                 cols.append(col.strip())
             members.append(tuple(cols))
 
-    except (StopIteration, OSError, csv.Error, Exception) as ex:
+    except (StopIteration, OSError, csv.Error, Exception) as ex:    # pylint: disable=broad-except
         print_fn(f"****  loading member from CSV file {file_handle.name} at line {reader.line_num} raised error: {ex}")
 
     return field_names, members
@@ -176,7 +177,7 @@ def upsert_members(fields: FieldNames, members: Members, reset: bool, force: boo
         if reset:
             try:
                 usr_model.objects.get(username=usr_nam).delete()    # fully reset/recreate member user record if exists
-            except (usr_model.DoesNotExist, AttributeError, ValueError, Exception) as ex:
+            except (usr_model.DoesNotExist, AttributeError, ValueError, Exception) as ex:  # pylint:disable=broad-except
                 if verbosity >= 2:
                     print_fn(f" ---  username {usr_nam} does not exist - creating new entry, ignoring exception {ex}")
 
@@ -210,7 +211,7 @@ def upsert_members(fields: FieldNames, members: Members, reset: bool, force: boo
                 user_row.groups.add(members_group)
                 if verbosity >= 2:
                     print_fn(" ---   added user to members group")
-            except (AttributeError, ValueError, Exception) as ex:
+            except (AttributeError, ValueError, Exception) as ex:   # pylint: disable=broad-except
                 print_fn(f"***  error {ex} on classifying newly created user {usr_nam} as no-staff member")
                 if not force:
                     raise ex

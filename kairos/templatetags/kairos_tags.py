@@ -1,8 +1,8 @@
 """ add flag icons to your templates. """
-from django import template
-from django.contrib.auth import get_user_model
+from django import template                                     # type: ignore
+from django.contrib.auth import get_user_model                  # type: ignore
 
-from ae.django_utils import generic_language
+from ae.django_utils import generic_language                    # type: ignore
 
 from kairos.utils import member_full_name
 

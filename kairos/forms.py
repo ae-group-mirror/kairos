@@ -1,14 +1,14 @@
 """ kairos project core forms to signup new member. """
-from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Hidden, Submit
-from django import forms
-from django.conf import settings
-from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
-from django.core.validators import RegexValidator
+from crispy_forms.helper import FormHelper                                      # type: ignore
+from crispy_forms.layout import Hidden, Submit                                  # type: ignore
+from django import forms                                                        # type: ignore
+from django.conf import settings                                                # type: ignore
+from django.contrib.auth import get_user_model                                  # type: ignore
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm      # type: ignore
+from django.core.validators import RegexValidator                               # type: ignore
 # noinspection PyProtectedMember
-from django.utils.regex_helper import _lazy_re_compile
-from django.utils.translation import ugettext_lazy as lazy_
+from django.utils.regex_helper import _lazy_re_compile                          # type: ignore
+from django.utils.translation import gettext_lazy as lazy_                      # type: ignore
 
 
 first_name_conf = settings.FIELD_VALIDATOR_RE_MSG['first_name']
@@ -36,7 +36,7 @@ class MemberEmailSignupForm(UserCreationForm):
         "I have read and taken note of <a href=\"/privacy-policy/\">the information requirements</a> according to Art."
         " 13 and 14 DSGVO."))
 
-    class Meta:
+    class Meta:                                                         # pylint: disable=too-few-public-methods
         """ form model configurations """
         model = get_user_model()
         fields = ('first_name', 'phone', 'email', 'password1', 'password2', )

@@ -1,6 +1,6 @@
 """
-Generic Django CMS website project for sharing and announcement associations
-============================================================================
+website for barter rings to communicate, exchange and share goods and time
+==========================================================================
 
 
 TODO:
@@ -63,4 +63,4 @@ TODO:
 
 """
 
-__version__ = '0.3.77'
+__version__ = '0.3.78'

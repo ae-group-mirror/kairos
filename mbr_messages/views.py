@@ -4,14 +4,14 @@ import re
 
 from urllib.parse import urlparse
 
-from cms.utils.permissions import get_current_user
-from django.contrib.auth.models import User
-from django.http import HttpResponseRedirect
-from django.urls import reverse
-from django.utils.translation import gettext as _
-from django.views.generic import ListView
+from cms.utils.permissions import get_current_user              # type: ignore
+from django.contrib.auth.models import User                     # type: ignore
+from django.http import HttpResponseRedirect                    # type: ignore
+from django.urls import reverse                                 # type: ignore
+from django.utils.translation import gettext as _               # type: ignore
+from django.views.generic import ListView                       # type: ignore
 
-from ae.django_utils import set_url_part
+from ae.django_utils import set_url_part                        # type: ignore
 
 from kairos.utils import send_mbr_notif
 from .models import MemberMessage
@@ -77,7 +77,7 @@ def extend_context(context, request, **kwargs):
 
 def get_queryset():
     """ get queryset of all objects for view and plugin (to avoid redundancies). """
-    obj_list = MemberMessage.objects
+    obj_list = MemberMessage.objects                            # pylint: disable=no-member # false positive
     if not get_current_user().is_authenticated:
         obj_list = obj_list.filter(mm_public=True)
     return obj_list.order_by("-mm_created")
@@ -97,12 +97,12 @@ class MemberMessageListView(ListView):
         """ filter by currently selected language and order by category-name, action and newest changes first. """
         return get_queryset()
 
-    def post(self, request, *args, **kwargs):
+    def post(self, request, *_args, **kwargs):
         """ handle member message edit. """
         mm_id: int = kwargs.get('id')
         if not mm_id:   # action == 'add'
             mm_author = get_current_user()
-            row = MemberMessage.objects.create(
+            row = MemberMessage.objects.create(                     # pylint: disable=no-member # false positive
                 mm_author=mm_author,
                 mm_text=MSG_ADD_MARKER,
                 mm_public=False,
@@ -112,7 +112,7 @@ class MemberMessageListView(ListView):
 
         else:
             if request.path.split("/")[-2] == 'delete':
-                rec = MemberMessage.objects.get(id=mm_id)
+                rec = MemberMessage.objects.get(id=mm_id)       # pylint: disable=no-member # false positive
                 pre_rec = self.get_queryset().filter(mm_created__lt=rec.mm_created).first()
                 if pre_rec:
                     mm_id = pre_rec.pk
@@ -126,7 +126,7 @@ class MemberMessageListView(ListView):
                 rec.delete()
 
             else:   # == 'update'
-                rec = MemberMessage.objects.get(id=mm_id)
+                rec = MemberMessage.objects.get(id=mm_id)       # pylint: disable=no-member # false positive
                 old_public, old_expired, old_text, author = rec.mm_public, rec.mm_expired, rec.mm_text, rec.mm_author
                 new_public, new_expired, new_text = (request.POST.get('mm_public') == 'on',
                                                      request.POST['mm_expired'] or None,

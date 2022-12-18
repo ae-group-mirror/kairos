@@ -1,12 +1,13 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_project V0.3.20
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_project V0.3.21
+# noinspection GrazieInspection
 """
 configuration file for the Sphinx documentation builder
 =======================================================
 
 this file only contains a selection of the most common options. for a full list see the documentation at
-`http://www.sphinx-doc.org/en/master/config`__.
+`https://www.sphinx-doc.org/en/master/config`__.
 
-recommended section header underlines (see also `https://devguide.python.org/documenting/#sections`__ and
+recommended section header underlines (see also `https://devguide.python.org/documentation/markup/#sections`__ and
 `https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html#sections`__):
 
     # with over-line, for parts

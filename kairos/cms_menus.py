@@ -3,8 +3,8 @@
 # from django.urls import reverse
 # from django.utils.translation import gettext as _
 # from menus.base import Menu, Modifier, NavigationNode
-from menus.base import Modifier
-from menus.menu_pool import menu_pool
+from menus.base import Modifier                                 # type: ignore
+from menus.menu_pool import menu_pool                           # type: ignore
 
 
 def _select_node(nodes, slug):
@@ -15,9 +15,9 @@ def _select_node(nodes, slug):
 
 
 @menu_pool.register_modifier
-class SelectionAndOrdering(Modifier):
+class SelectionAndOrdering(Modifier):                                           # pylint: disable=too-few-public-methods
     """ modify menu items/nodes in order to select sub-urls and to sort/order them. """
-    def modify(self, request, nodes, namespace, root_id, post_cut, breadcrumb):
+    def modify(self, request, nodes, namespace, root_id, post_cut, breadcrumb):  # pylint: disable=too-many-arguments
         """ select and order menu items by their reverse-id (for cms pages) or id (for nodes added via get_nodes()). """
         if post_cut:
             # needed only if members-list page get added via MemberMenu.get_nodes(): _hide_member_list(nodes)
@@ -28,7 +28,7 @@ class SelectionAndOrdering(Modifier):
             elif '/announcements/' in path:
                 _select_node(nodes, 'announcements')
 
-            nodes = [node for node in sorted(nodes, key=lambda _: int(_.attr.get('reverse_id') or _.id))]
+            nodes = list(sorted(nodes, key=lambda _: int(_.attr.get('reverse_id') or _.id)))
 
         return nodes
 

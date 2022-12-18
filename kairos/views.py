@@ -1,20 +1,20 @@
 """ project core views for user/member management. """
 import os
-from typing import Optional
+from typing import Any, Optional
 
-from django.contrib import messages
-from django.contrib.auth import get_user_model
-from django.contrib.auth.tokens import PasswordResetTokenGenerator
-from django.contrib.auth.views import LoginView
-from django.db.models import IntegerField, Q
-from django.db.models.functions import Cast
-from django.shortcuts import render, redirect
-from django.template.loader import render_to_string
-from django.urls import reverse
-from django.utils.encoding import force_bytes, force_str
-from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
-from django.utils.translation import gettext as _
-from django.views.generic import ListView, View
+from django.contrib import messages                                             # type: ignore
+from django.contrib.auth import get_user_model                                  # type: ignore
+from django.contrib.auth.tokens import PasswordResetTokenGenerator              # type: ignore
+from django.contrib.auth.views import LoginView                                 # type: ignore
+from django.db.models import IntegerField, Q                                    # type: ignore
+from django.db.models.functions import Cast                                     # type: ignore
+from django.shortcuts import render, redirect                                   # type: ignore
+from django.template.loader import render_to_string                             # type: ignore
+from django.urls import reverse                                                 # type: ignore
+from django.utils.encoding import force_bytes, force_str                        # type: ignore
+from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode      # type: ignore
+from django.utils.translation import gettext as _                               # type: ignore
+from django.views.generic import ListView, View                                 # type: ignore
 
 from kairos.forms import MemberEmailSignupForm, MemberLoginForm
 from kairos.utils import member_full_name, notification_service, send_mbr_notif
@@ -61,14 +61,15 @@ def _dup_member_messages(dup_members, request, msg_prefix: str, username: str, p
 def _activate_member(member_pk: int, request, token: Optional[str] = None):
     """ activate member account identified by member_pk, returning activation status, member record and msg prefix. """
     user_model = get_user_model()
+    username = "?"
     try:
         member_rec = user_model.objects.get(pk=member_pk)
 
         username = str(-int(member_rec.username))
         dup_members = _duplicate_members(username, member_rec.last_name, member_rec.email, member_pk)
 
-    except (TypeError, ValueError, OverflowError, user_model.DoesNotExist, Exception):
-        member_rec = username = dup_members = None
+    except (TypeError, ValueError, OverflowError, user_model.DoesNotExist, Exception):  # pylint: disable=broad-except
+        member_rec = dup_members = None
 
     msg_prefix = _("Admission Fee Payment Confirmation")
     activated = False
@@ -85,6 +86,7 @@ def _activate_member(member_pk: int, request, token: Optional[str] = None):
         member_rec.username = username
         member_rec.save()
 
+        # pylint: disable-next=no-member # false positive on .objects
         rec = MemberMessage.objects.create(
             mm_author=request.user,
             mm_text=_("A 'warm welcome' to our new member {name}").format(name=member_full_name(member_rec)),
@@ -117,12 +119,12 @@ class MemberEmailSignupView(View):
     form_class = MemberEmailSignupForm
     template_name = 'registration/signup_form.html'
 
-    def get(self, request, *args, **kwargs):
+    def get(self, request, *_args, **_kwargs):
         """ GET request displaying empty form. """
         form = self.form_class()
         return render(request, self.template_name, {'form': form})
 
-    def post(self, request, *args, **kwargs):
+    def post(self, request, *_args, **_kwargs):
         """ POST request from signup form submitted by new member. """
         form = self.form_class(request.POST)
 
@@ -167,9 +169,9 @@ def signup_email_confirm(request, key: str, token: str):
     """ view from link in signup confirmation email to check. """
     user_model = get_user_model()
     try:
-        member_pk = int(force_str(urlsafe_base64_decode(key)))
-        member_rec = user_model.objects.get(pk=member_pk)
-    except (TypeError, ValueError, OverflowError, user_model.DoesNotExist, Exception):
+        member_pk: Optional[int] = int(force_str(urlsafe_base64_decode(key)))
+        member_rec: Optional[Any] = user_model.objects.get(pk=member_pk)
+    except (TypeError, ValueError, OverflowError, user_model.DoesNotExist, Exception):  # pylint: disable=broad-except
         member_pk = member_rec = None
 
     subject = _("Email Address Verification")
@@ -217,12 +219,12 @@ class MembersListView(ListView):
         return members.order_by('order_field')
 
     @staticmethod
-    def post(request, *args, **kwargs):
+    def post(request, *_args, **_kwargs):
         """ activate member. """
         member_pk = int(request.POST.get('activate'))
         return _activate_and_confirm_member(member_pk, request)
 
 
-class MemberLoginView(LoginView):
+class MemberLoginView(LoginView):                                   # pylint: disable=too-many-ancestors
     """ member login view. """
     form_class = MemberLoginForm
