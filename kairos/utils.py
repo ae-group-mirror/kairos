@@ -3,11 +3,11 @@ import os
 
 from typing import Iterable, Optional
 
-from cms.utils.permissions import get_current_user
-from django.contrib.auth.models import User
-from django.utils.translation import gettext as _
+from cms.utils.permissions import get_current_user              # type: ignore
+from django.contrib.auth.models import User                     # type: ignore
+from django.utils.translation import gettext as _               # type: ignore
 
-from ae.notify import Notifications
+from ae.notify import Notifications                             # type: ignore
 
 
 def member_full_name(member_rec) -> str:

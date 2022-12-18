@@ -3,8 +3,8 @@
 using the text_enabled plugins in ckeditor/TextPlugin only works in admin edit mode, but is not even calling render()
 in the published page (and therefore not included in the published page) - same for mbr_news_plugin/cms_plugins.py
 """
-from cms.plugin_base import CMSPluginBase
-from cms.plugin_pool import plugin_pool
+from cms.plugin_base import CMSPluginBase                   # type: ignore
+from cms.plugin_pool import plugin_pool                     # type: ignore
 
 from kairos.forms import MemberEmailSignupForm
 

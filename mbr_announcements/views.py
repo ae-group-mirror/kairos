@@ -3,16 +3,16 @@ import datetime
 
 from urllib.parse import urlparse
 
-from django.db.models import Q
-from django.http import HttpResponseRedirect
-from django.urls import reverse
-from django.utils.text import slugify
-from django.utils.translation import gettext as _, override
-from django.views.generic import ListView
+from django.db.models import Q                                          # type: ignore
+from django.http import HttpResponseRedirect                            # type: ignore
+from django.urls import reverse                                         # type: ignore
+from django.utils.text import slugify                                   # type: ignore
+from django.utils.translation import gettext as _, override             # type: ignore
+from django.views.generic import ListView                               # type: ignore
 
-from cms.utils.permissions import get_current_user
+from cms.utils.permissions import get_current_user                      # type: ignore
 
-from ae.django_utils import set_url_part, requested_language
+from ae.django_utils import set_url_part, requested_language            # type: ignore
 
 from kairos.utils import send_mbr_notif
 from .models import AnnounceCategory, MemberAnnouncement
@@ -40,7 +40,7 @@ def check_change_notification(log_desc: str, rec: MemberAnnouncement, chk_desc: 
             send_mbr_notif(mode, [log_desc], item, rec.ma_user, url)
 
 
-def extend_context(context, request, **kwargs):
+def extend_context(context, _request, **kwargs):
     """ extend context for view and plugin (bundled here to avoid redundancies) """
     context['EXC_ADD_MARKER'] = EXC_ADD_MARKER
     context['EXC_CAT_ACT_SEP'] = EXC_CAT_ACT_SEP
@@ -50,7 +50,7 @@ def extend_context(context, request, **kwargs):
     context['user_cat_acts'] = user_cat_acts = []  # in order to prevent duplicate member announcements per user
     current_user = get_current_user()
     if current_user.is_authenticated:
-        for ma_object in MemberAnnouncement.objects.filter(ma_user=current_user):
+        for ma_object in MemberAnnouncement.objects.filter(ma_user=current_user):   # pylint: disable=no-member
             user_cat_acts.append(ma_object.ma_announce_category.ac_name + EXC_CAT_ACT_SEP + ma_object.ma_action)
 
 
@@ -65,9 +65,10 @@ def get_queryset(request):
     if request.GET.get('u') == '1':
         filters.update(ma_user=get_current_user())
     if filters:
+        # pylint: disable-next=no-member # false positive .objects
         obj_list = MemberAnnouncement.objects.filter(Q(**filters) | Q(ma_description__contains=EXC_ADD_MARKER))
     else:
-        obj_list = MemberAnnouncement.objects  # .all()
+        obj_list = MemberAnnouncement.objects                           # pylint: disable=no-member # false positive
 
     return obj_list.order_by("ma_announce_category__ac_name", "ma_action", "-ma_last_updated")
 
@@ -86,11 +87,12 @@ class AnnouncementsListView(ListView):
         """ filter by currently selected language and order by category-name, action and newest changes first. """
         return get_queryset(self.request)
 
-    def post(self, request, *args, **kwargs):
+    def post(self, request, *_args, **kwargs):
         """ handle member announcements add, delete and change of description. """
         ma_id: int = kwargs.get('id')
         if not ma_id:
             cat_name, ma_action, ma_user = kwargs['cat'], kwargs['act'], get_current_user()
+            # pylint: disable=no-member # false positive .objects
             row = MemberAnnouncement.objects.create(
                 ma_user=ma_user,
                 ma_announce_category=AnnounceCategory.objects.get(ac_name=cat_name),
@@ -98,13 +100,14 @@ class AnnouncementsListView(ListView):
                 ma_action=ma_action,
                 ma_description=f"{ma_user}@{datetime.datetime.now()}+{cat_name}/{ma_action}={EXC_ADD_MARKER}",
             )
+            # pylint: enable=no-member # false positive .objects
             ma_id = row.pk
             url = reverse('announcement-edit', kwargs={'cat': slugify(cat_name), 'id': ma_id})
 
         else:
             cat_slug = kwargs['cat']
             if request.path.split("/")[-3] == 'delete':
-                del_rec = MemberAnnouncement.objects.get(id=ma_id)
+                del_rec = MemberAnnouncement.objects.get(id=ma_id)  # pylint: disable=no-member # false positive
                 pre_rec = self.get_queryset().filter(ma_last_updated__lt=del_rec.ma_last_updated).first()
                 if pre_rec:
                     ma_id = pre_rec.pk
@@ -118,7 +121,7 @@ class AnnouncementsListView(ListView):
 
             else:  # update
                 url = reverse('announcement-show', kwargs={'cat': cat_slug, 'id': ma_id})
-                upd_rec = MemberAnnouncement.objects.get(id=ma_id)
+                upd_rec = MemberAnnouncement.objects.get(id=ma_id)  # pylint: disable=no-member # false positive
                 old_desc = upd_rec.ma_description       # old rec desc gets changed by .update(ma_description=...)
                 new_desc = request.POST['ma_description'].strip()
                 if new_desc:

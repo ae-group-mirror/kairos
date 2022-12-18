@@ -1,11 +1,11 @@
 """ member meetings plugin """
-from django.conf import settings
+from django.conf import settings                                    # type: ignore
 
-from cms.models import CMSPlugin
-from cms.plugin_base import CMSPluginBase
-from cms.plugin_pool import plugin_pool
+from cms.models import CMSPlugin                                    # type: ignore
+from cms.plugin_base import CMSPluginBase                           # type: ignore
+from cms.plugin_pool import plugin_pool                             # type: ignore
 
-from ae.django_utils import requested_language
+from ae.django_utils import requested_language                      # type: ignore
 
 from mbr_meeting_plugin.models import MemberMeeting
 from mbr_meeting_plugin.views import MBR_MEET_ANCHOR_ID_PREFIX
@@ -25,6 +25,7 @@ class MemberMeetingsPlugin(CMSPluginBase):
         context['MBR_MEET_ANCHOR_ID_PREFIX'] = MBR_MEET_ANCHOR_ID_PREFIX
         context['mt_texts'] = mtt = {}
         for lang, _lang_name in settings.LANGUAGES:
+            # pylint: disable-next=no-member # false positive for .objects
             mts = MemberMeeting.objects.filter(mt_language=lang).order_by('-mt_created').first()
             mtt[lang] = mts.mt_text if mts else ""
         context['mt_lang_text'] = mtt[requested_language()]

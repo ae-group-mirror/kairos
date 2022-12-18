@@ -1,7 +1,7 @@
 """ member messages plugin """
-from cms.models import CMSPlugin
-from cms.plugin_base import CMSPluginBase
-from cms.plugin_pool import plugin_pool
+from cms.models import CMSPlugin                                # type: ignore
+from cms.plugin_base import CMSPluginBase                       # type: ignore
+from cms.plugin_pool import plugin_pool                         # type: ignore
 
 from mbr_messages.views import extend_context, get_queryset
 

@@ -1,8 +1,8 @@
 """ model of page link plugin """
-from django.db import models
-from cms.models.fields import PageField
-from cms.models.pluginmodel import CMSPlugin
-from filer.fields.image import FilerImageField
+from django.db import models                                    # type: ignore
+from cms.models.fields import PageField                         # type: ignore
+from cms.models.pluginmodel import CMSPlugin                    # type: ignore
+from filer.fields.image import FilerImageField                  # type: ignore
 
 
 class PageLinkBoxModel(CMSPlugin):

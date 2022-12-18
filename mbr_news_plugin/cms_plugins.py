@@ -1,10 +1,10 @@
 """ plugin to display member news. """
 import datetime
 
-from cms.plugin_base import CMSPluginBase
-from cms.plugin_pool import plugin_pool
-from cms.models.pluginmodel import CMSPlugin
-from django.db.models import CharField, F, Q, Value
+from cms.plugin_base import CMSPluginBase                                   # type: ignore
+from cms.plugin_pool import plugin_pool                                     # type: ignore
+from cms.models.pluginmodel import CMSPlugin                                # type: ignore
+from django.db.models import CharField, F, Q, Value                         # type: ignore
 
 from mbr_announcements.models import MemberAnnouncement
 from mbr_announcements.views import EXC_ADD_MARKER, EXC_ANCHOR_ID_PREFIX
@@ -27,6 +27,7 @@ class MemberNewsPlugin(CMSPluginBase):
         """ add object_list to context """
         context = super().render(context, instance, placeholder)
 
+        # pylint: disable-next=no-member # false positive with .objects
         mes = MemberAnnouncement.objects.filter(~Q(ma_description__contains=EXC_ADD_MARKER))  # filter(~Q.. == exclude(Q
         mes = mes \
             .annotate(news_id=F('pk'), member_pk=F('ma_user__pk'), phone=F('ma_user__last_name'),
@@ -34,6 +35,7 @@ class MemberNewsPlugin(CMSPluginBase):
                       cat_name=F('ma_announce_category__ac_name')) \
             .values('news_id', 'member_pk', 'phone', 'news_date', 'description', 'cat_name')
 
+        # pylint: disable-next=no-member # false positive
         mms = MemberMessage.objects \
             .filter(Q(mm_expired__gt=datetime.date.today()) | Q(mm_expired__isnull=True)) \
             .exclude(Q(mm_text__contains=MSG_ADD_MARKER))

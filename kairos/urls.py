@@ -1,15 +1,15 @@
 """ project urls registration """
-from cms.sitemaps import CMSSitemap
-from django.conf import settings
-from django.conf.urls.i18n import i18n_patterns
-from django.conf.urls.static import static
-from django.contrib import admin
-from django.contrib.auth.views import LogoutView
-from django.contrib.sitemaps.views import sitemap
-from django.contrib.staticfiles.storage import staticfiles_storage
-from django.contrib.staticfiles.urls import staticfiles_urlpatterns
-from django.urls import include, path
-from django.views.generic import RedirectView
+from cms.sitemaps import CMSSitemap                                         # type: ignore
+from django.conf import settings                                            # type: ignore
+from django.conf.urls.i18n import i18n_patterns                             # type: ignore
+from django.conf.urls.static import static                                  # type: ignore
+from django.contrib import admin                                            # type: ignore
+from django.contrib.auth.views import LogoutView                            # type: ignore
+from django.contrib.sitemaps.views import sitemap                           # type: ignore
+from django.contrib.staticfiles.storage import staticfiles_storage          # type: ignore
+from django.contrib.staticfiles.urls import staticfiles_urlpatterns         # type: ignore
+from django.urls import include, path                                       # type: ignore
+from django.views.generic import RedirectView                               # type: ignore
 
 from mbr_announcements.views import AnnouncementsListView
 from mbr_meeting_plugin.views import MemberMeetingAddView

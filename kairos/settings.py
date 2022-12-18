@@ -5,10 +5,9 @@ For more information on this file, see https://docs.djangoproject.com/en/3.1/top
 For the full list of settings and their values, see https://docs.djangoproject.com/en/3.1/ref/settings/.
 """
 import os
-import sys
 
 from pathlib import Path
-from django.contrib.messages import constants as messages
+from django.contrib.messages import constants as messages               # type: ignore
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -184,7 +183,7 @@ CMS_LANGUAGES = {
         'hide_untranslated': False,
     },
 }
-LANGUAGES = tuple((language['code'], language['name']) for language in CMS_LANGUAGES[SITE_ID])
+LANGUAGES = tuple((language['code'], language['name']) for language in CMS_LANGUAGES[SITE_ID])  # type: ignore
 
 CMS_TEMPLATES = (
     ('base.html', 'Default'),
@@ -194,7 +193,7 @@ X_FRAME_OPTIONS = 'SAMEORIGIN'
 
 CMS_PERMISSION = True
 
-CMS_PLACEHOLDER_CONF = {}
+# CMS_PLACEHOLDER_CONF = {}
 
 DATABASES = {
     'default': {
@@ -232,7 +231,7 @@ MESSAGE_TAGS = {
     messages.SUCCESS: 'alert-success',
     messages.WARNING: 'alert-warning',
     messages.ERROR: 'alert-danger',
- }
+}
 
 
 # crispy forms settings
