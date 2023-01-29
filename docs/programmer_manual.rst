@@ -218,12 +218,18 @@ the deployment of this website differs on the used hosting service company.
 initial deployment on pythonanywhere
 ------------------------------------
 
+the following steps are explained in more detail in the django tutorials of pythonanywhere, which are available
+as a `guided tour (the eu version)
+<https://eu.pythonanywhere.com/task_helpers/start/2-following-the-django-tutorial/>`_ as well as in a
+`separate web-page <https://help.pythonanywhere.com/pages/FollowingTheDjangoTutorial>`_:
+
 * add static and media folders to repo by running locally:
 
     .. code-block:: shell
 
         git add -f media
         git add -f static
+        git add -f project.db
 
  (if you see warning on CRLF/LF conversions then correct them conversion e.g. with:
   :code:`git add -f -u --renormalize static`)
@@ -235,7 +241,8 @@ initial deployment on pythonanywhere
         git clone https://gitlab.com/ae-group/kairos
         cd kairos
         mkvirtualenv --python=/usr/bin/python3.9 kairos-web39
-        pip install -r requirements_221211.txt
+        pip install -r requirements.txt
+        pip freeze > requirements_yymmdd.txt
 
 * create new app and WSGI file (see "Setting up your Web app and WSGI file" in
   https://help.pythonanywhere.com/pages/DeployExistingDjangoProject/)
@@ -269,8 +276,8 @@ initial deployment on pythonanywhere
         HISTFILESIZE=6000
 
 
-deployment of update from version Vx.x.xx to Vx.x.yy on pythonanywhere
-----------------------------------------------------------------------
+update from version Vx.x.xx to Vx.x.yy on pythonanywhere
+--------------------------------------------------------
 
 * update develop branch on github by running:
 
@@ -295,7 +302,20 @@ deployment of update from version Vx.x.xx to Vx.x.yy on pythonanywhere
         git clone https://gitlab.com/ae-group/kairos
         cp kairos_Vx.x.yy/project.db kairos
 
+    .. hint:: ``x.x.xx`` is the penultimate and ``x.x.yy`` is the ultimate/last version.
+
 * go to the Web tab in pythonanywhere and reload the app (especially if you updated the gettext translation .mo files).
+
+
+backup database, static and media files
+---------------------------------------
+
+to backup the resources of this web project, open a shell on your host, change into the root folder of this project,
+and run the following command:
+
+    .. code-block:: shell
+
+        zip -r project.db media_ini media static
 
 
 configure or switch domain from siteground to pythonanywhere host

@@ -25,11 +25,12 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'f!toczfj-qv(60j0nn-n7-ok@@zl7q
 
 THUMBNAIL_DEBUG = DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
 
-ALLOWED_HOSTS = ['127.0.0.1',
+ALLOWED_HOSTS = ['kairos-gomera.org',
+                 'kairosgomera.eu.pythonanywhere.com',
                  'pythonanywhere.com',
+                 '127.0.0.1',
                  '127.0.1.1',
                  '192.168.1.12',
-                 'kairos-gomera.org',
                  'aus',
                  'kairos-gomera.wooo.com']
 
@@ -72,9 +73,11 @@ MEDIA_ROOT = os.path.join(DATA_DIR, 'media')
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/3.1/howto/static-files/
 STATIC_URL = '/static/'
+# noinspection PyUnresolvedReferences
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'kairos', 'static'),
 ]
+# noinspection PyUnresolvedReferences
 STATIC_ROOT = os.path.join(DATA_DIR, 'static')
 
 SITE_ID = 1

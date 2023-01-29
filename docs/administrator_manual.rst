@@ -2,17 +2,21 @@
 administrator manual
 ********************
 
-website administrators are members with additional rights granted to maintain:
+administrators are members with additional rights granted to maintain:
 
-    * members data
     * pages content, menus and tooltips
+    * members data
     * announcement categories, actions and any requests/offers
     * member messages
     * member meetings
+    * initial fee collection in the built-in member registration process
 
-as an administrators you are using an extra account to sign-in to get access to the
-`Django admin toolbar and menus <https://docs.djangoproject.com/en/dev/ref/contrib/admin/>`_. the ``admin toolbar`` gets
-then displayed at the top of your browser window as a fixed overlay:
+most of these tasks can only be done by page content administrators, whereas the last two tasks can be done
+by members with individual additional rights granted (see further down in the :ref:`member permissions` section).
+
+as a page content administrator you are using an extra account to sign-in to get access to the
+`Django admin toolbar and menus <https://docs.djangoproject.com/en/dev/ref/contrib/admin/>`_.
+the ``admin toolbar`` gets then displayed at the top of your browser window as a fixed overlay:
 
 .. figure:: img/admin_toolbar.png
     :alt: configure administrator language
@@ -51,11 +55,8 @@ see the :ref:`programmer manual` on how to bulk load member data into your websi
 member permissions
 ------------------
 
-a separate user account has to be created for members with an admin role, to manage the website pages and their content.
-only these admin accounts should have the `is_staff` field of the user record set to True. the username field should
-contain the first name of the member (instead of a member id).
-
-adding a member to the `members` user group results in the following permissions:
+the built-in user registration process and bulk load process are adding a member automatically to the `members`
+user group, which results in the following member permissions:
 
 * `perms.mbr_announcements.add_memberannouncement`: add an announcement.
 * `perms.mbr_announcements.change_memberannouncement`: edit an announcement.
@@ -69,6 +70,12 @@ individual member accounts can have the following additional admin permissions:
 * `perms.auth.add_user` (auth | users | add): collect the admission fees in the sign-up process for new members.
 * `perms.mbr_meeting_plugin.add_membermeeting` (mbr_meeting_plugin | member meeting | add): maintain the information
   shown by the ``members meeting box`` plugin regarding the next association meeting.
+
+
+a second/separate user account has to be created for members with an admin role, to manage the website pages and their
+content. only these admin accounts should have the `is_staff` field of the user record set to True. in contrary to
+"normal" members the username field of a page content admin account should contain the first name of the member
+(instead of a member id).
 
 
 page content administration

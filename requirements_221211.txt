@@ -3,7 +3,7 @@ ae-console==0.3.63
 ae-core==0.3.54
 ae-django-utils==0.3.1
 ae-files==0.3.19
-ae-inspector==0.3.13
+ae-dynamicod==0.3.14
 ae-literal==0.3.32
 ae-notify==0.3.1
 ae-parse-date==0.3.4
