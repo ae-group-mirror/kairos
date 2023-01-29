@@ -4,8 +4,7 @@ import os
 from ae.base import TESTS_FOLDER                # type: ignore
 
 from kairos import __version__ as kairos_package_version, __doc__ as kairos_doc_string
-# noinspection PyProtectedMember
-from kairos.management.commands import members_upserter, _members_and_announcements_data_loader
+from kairos.management.commands import members_upserter
 from kairos.templatetags.kairos_tags import flag_icon, full_name
 
 from kairos.asgi import application as asgi_app
@@ -42,8 +41,9 @@ class TestCommands:
     def test_members_upserter_command_instance(self):
         assert members_upserter.Command()
 
-    def test_members_announcements_data_loader_declared(self):
-        assert _members_and_announcements_data_loader
+    # COMMENTED OUT BECAUSE BeautifulSoup4 is no longer in requirements.txt
+    # def test_members_announcements_data_loader_declared(self):
+    #     assert _members_and_announcements_data_loader
 
 
 class TestTemplateTags:
