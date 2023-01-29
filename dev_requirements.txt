@@ -1,2 +1,2 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_project V0.3.21
 aedev_tpl_project
+beautifulsoup4      # needed for _members_and_announcements_data_loader.py

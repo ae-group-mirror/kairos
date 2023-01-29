@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 from django.contrib import messages                                             # type: ignore
 from django.contrib.auth import get_user_model                                  # type: ignore
+from django.contrib.auth.models import Group                                    # type: ignore # noqa: E402
 from django.contrib.auth.tokens import PasswordResetTokenGenerator              # type: ignore
 from django.contrib.auth.views import LoginView                                 # type: ignore
 from django.db.models import IntegerField, Q                                    # type: ignore
@@ -84,6 +85,7 @@ def _activate_member(member_pk: int, request, token: Optional[str] = None):
     elif not _dup_member_messages(dup_members, request, msg_prefix, username, member_rec.last_name, member_rec.email):
         member_rec.is_active = True
         member_rec.username = username
+        member_rec.groups.add(Group.objects.get(name='members'))
         member_rec.save()
 
         # pylint: disable-next=no-member # false positive on .objects
