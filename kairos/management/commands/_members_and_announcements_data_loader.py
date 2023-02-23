@@ -9,9 +9,6 @@ from typing import Optional
 
 import requests                                                                 # type: ignore
 
-# noinspection PyUnresolvedReferences
-from bs4 import BeautifulSoup, PageElement                                      # type: ignore
-
 from django.contrib.auth import get_user_model                                  # type: ignore
 from django.core.files import File                                              # type: ignore
 
@@ -50,6 +47,11 @@ MEDIA_INI_PATH = "media_ini"
 
 def main():
     """ import members and announcements. """
+
+    # import bs4 locally to prevent failure of pytest/doctests in GitLab CI
+    # noinspection PyUnresolvedReferences
+    from bs4 import BeautifulSoup, PageElement  # type: ignore
+
     # read 154 members ################################################################################################
     with open(os.environ['MEMBERS_DATA_FILE_PATH'], newline="") as file_handle:
         field_names, members = load_members(file_handle, print_fn=print)

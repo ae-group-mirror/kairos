@@ -1,4 +1,4 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_project V0.3.21
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_project V0.3.26
 # noinspection GrazieInspection
 """
 configuration file for the Sphinx documentation builder
@@ -15,19 +15,24 @@ recommended section header underlines (see also `https://devguide.python.org/doc
     =, for sections
     -, for subsections
     ^, for sub-subsections
-    ", for paragraphs
+    _, for paragraphs (changed because the double-high-comma cannot be used in docstrings).
 
 
 ReadTheDocs Server Infrastructure Configuration
 ===============================================
 
-go to `https://readthedocs.org/dashboard/kairos/advanced`__ (Admin) to configure the following settings:
+configure on the ReadTheDocs server (`https://readthedocs.org/dashboard/kairos/advanced`__)
+in the Admin area the following default settings:
 
     * Settings/Programming Language: **Python**
     * Advanced Settings/Global settings/Default branch: **develop**
     * Advanced Settings/Default settings/Requirements file: **docs/requirements.txt**
-    * Advanced Settings/Default settings/Install Project: **check**ec
+    * Advanced Settings/Default settings/Install Project: **check**
     * Advanced Settings/Default settings/Use system packages: **check**
+
+.. note::
+    use .readthedocs.yaml to get more actual versions of Python (>3.7 see https://blog.readthedocs.com/default-python-3)
+    and Sphinx (>1.8).
 
 """
 import os
@@ -67,6 +72,7 @@ version = pev_str(root_pev, 'package_version')
 extensions = [
     # 'sphinx.ext.autodoc',         # automatically added by autosummary
     'sphinx.ext.autosummary',
+    'sphinx.ext.doctest',           # check doctest (>>>) in docstrings
     'sphinx.ext.viewcode',          # include package module source code
     'sphinx.ext.intersphinx',
     'sphinx.ext.graphviz',

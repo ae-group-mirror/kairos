@@ -9,7 +9,7 @@ administrators are members with additional rights granted to maintain:
     * announcement categories, actions and any requests/offers
     * member messages
     * member meetings
-    * initial fee collection in the built-in member registration process
+    * initial admission fee collection in the built-in member registration process
 
 most of these tasks can only be done by page content administrators, whereas the last two tasks can be done
 by members with individual additional rights granted (see further down in the :ref:`member permissions` section).
@@ -47,9 +47,32 @@ forms, via the `Administration...` menu item of the site menu. the second `Users
 admin group has additional fields used for administrators, which are not available in the first `Users` form under the
 `AUTHENTICATION AND AUTHORIZATION` admin group.
 
-the member id gets stored in the `USERNAME` field and the member's phone number in the `LAST NAME` field.
 
-see the :ref:`programmer manual` on how to bulk load member data into your website.
+create a new member
+-------------------
+
+to manually create a new in the `Users (page)` admin area first click on the blue `Add User` button (on the top right).
+
+.. note:: a new member entry gets automatically if the member did sign up, directly on the website.
+
+in the then upcoming `user input form`, enter the member id in the `USERNAME` field and the member password (twice).
+
+.. note::
+    if the user has not paid the fee, then add a hyphen character (`-`) in front of the member id and uncheck the
+    `Active` checkbox (in the later displayed `user edit form`), .
+
+after entering the user name and password in the `user input form`, click the blue `Save` on the bottom right, to
+display the `user edit form` (with all the other user fields).
+
+then, in the `user edit form`, enter the member's phone number in the `LAST NAME` field (in the format ``+cc nnn``,
+where ``cc`` is the country code and ``nnn`` is the national phone number).
+
+deactivate also the `Staff status` checkbox (to prevent that a member account gets access to the admin area).
+
+then, in the `GROUPS` section of the `user edit form`, associate the `members` group to the new member, by selecting
+the group in the `AVAILABLE GROUPS` list and click on the right-arrow to move it to the `CHOSEN GROUPS` list.
+
+.. hint:: see the :ref:`programmer manual` on how to bulk create and update members on your website.
 
 
 member permissions
