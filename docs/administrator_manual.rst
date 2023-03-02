@@ -70,9 +70,80 @@ where ``cc`` is the country code and ``nnn`` is the national phone number).
 deactivate also the `Staff status` checkbox (to prevent that a member account gets access to the admin area).
 
 then, in the `GROUPS` section of the `user edit form`, associate the `members` group to the new member, by selecting
-the group in the `AVAILABLE GROUPS` list and click on the right-arrow to move it to the `CHOSEN GROUPS` list.
+the group in the `AVAILABLE GROUPS` list and click on the right-arrow to move it to the `CHOSEN GROUPS` list. more
+member permissions can be granted individually (see next section)
 
 .. hint:: see the :ref:`programmer manual` on how to bulk create and update members on your website.
+
+after a new member gets activated we normally sending a message to the member with his initial password
+and some information on how to use our website - an example::
+
+    A warm Welcome to Kairos!
+
+    My name is Andi and I look after our website at Kairos, which can be accessed
+    at https://kairos-gomera.org.
+
+    To authenticate yourself, click on the bust symbol (top right of our website, in the menu).
+    Then, in the form that appears, please enter your membership number (___) in the Username
+    field, and in the field below your initial password (_______) (case sensitive!).
+
+    After your authentication you can add your offers and requests in the menus 'Messages' and
+    'Announcements' and view the contact details of all other members in the menu 'Members'.
+    Please do not forget to change your initial password.
+
+    Further information on how to use our website can be found here:
+    https://kairos.readthedocs.io/en/latest/member_manual.html.
+
+    If you have any problems, questions or suggestions about the website, I would be very happy
+    to receive a message/call (+34 608 697 146) or email (aecker2@gmail.com).
+
+
+an example of a welcome message in Spanish::
+
+    ¡Bienvenido a Kairos!
+
+    Mi nombre es Andi y me ocupo de nuestro sitio web en Kairos,
+    a la que puedes acceder en https://kairos-gomera.org.
+
+    Para autentificarte, primero haz clic en el símbolo del busto/maniquí
+    (en la parte superior derecha de nuestro sitio web, en el menú).
+    A continuación, en el formulario que aparece, introduzca en el campo Nombre de usuario tu
+    número de socio (___) y en el campo debajo tu contraseña inicial (_______)
+    (tenga en cuenta que distingue entre mayúsculas y minúsculas).
+
+    Una vez autentificado, podrás añadir tus ofertas y solicitudes en los menús "Mensajes"
+    y "Anuncios", y ver los datos de contacto de todos los demás miembros en el
+    menú "Miembros". No olvides cambiar tu contraseña inicial.
+
+    Encontrarás más información para el usuario - lamentablemente hasta ahora sólo en
+    inglés - aquí: https://kairos.readthedocs.io/en/latest/member_manual.html.
+
+    Si tienes algún problema, una pregunta o una sugerencia sobre el sitio web le agradecería si
+    me envias un mensaje/llamada (+34 608 69 71 46) o un correo electrónico (aecker2@gmail.com).
+
+
+an example of a welcome message in German::
+
+    Herzlich willkommen zu Kairos!
+
+    Mein Name ist Andi und ich kümmere mich bei Kairos um unsere Website,
+    die unter https://kairos-gomera.org erreichbar ist.
+
+    Zur Authentifizierung klicke zuerst auf das Büste-/Männchen-Symbol
+    (oben rechts auf unserer Website, im Menü).
+    Gib dann bitte im daraufhin erscheinenden Formular, in das Feld Benutzername, deine
+    Mitgliedsnummer (___) und darunter Dein initiales Passwort (_______)
+    ein (bitte Groß-/Kleinschreibung beachten!).
+
+    Nach Deiner Authentifizierung kannst Du in den Menüs `Mitteilungen` und `Inserate`
+    Deine Angebote und Nachfragen hinzufügen und im Menü `Mitglieder` die Kontaktdaten
+    aller anderen Mitglieder einsehen. Vergiss bitte nicht Dein initiales Passwort zu ändern.
+
+    Weitere Benutzer-Infos findest Du - leider bisher nur in Englisch - hier:
+    https://kairos.readthedocs.io/en/latest/member_manual.html.
+
+    Falls Du Probleme, Fragen oder Anregungen zur Website hast, würde ich mich über eine
+    Nachricht/Anruf (+34 608 69 71 46) oder Email (aecker2@gmail.com) sehr freuen.
 
 
 member permissions
@@ -127,6 +198,8 @@ to change the content and structure of a displayed CMS page, you first have to a
 only in the edit mode the page structure button |page_structure_button|, situated at the very right of the
 ``admin toolbar``, gets enabled. after a click on this button a drop-down window is displaying the structure
 of the page content and allows you to reorder and edit the parts of the currently selected CMS page.
+
+.. note:: don't forget to publish the changes from within the `pages` admin page.
 
 check out the `page admin documentation of the Django CMS
 <https://djangocms.readthedocs.io/en/latest/user/reference/page_admin/>`__ for more information on changing the

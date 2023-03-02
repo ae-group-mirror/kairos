@@ -53,8 +53,8 @@ the navigation bar of this website:
     :scale: 120 %
 
 
-member announces
-================
+member announcements
+====================
 
 all announcements are grouped into categories, like for example `Care`, `Coaching`, `Everyday Help` or `Handicraft`.
 
