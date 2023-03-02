@@ -26,6 +26,7 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'f!toczfj-qv(60j0nn-n7-ok@@zl7q
 THUMBNAIL_DEBUG = DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
 
 ALLOWED_HOSTS = ['kairos-gomera.org',
+                 'www.kairos-gomera.org',
                  'kairosgomera.eu.pythonanywhere.com',
                  'pythonanywhere.com',
                  '127.0.0.1',
