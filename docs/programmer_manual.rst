@@ -301,10 +301,18 @@ update from version Vx.x.xx to Vx.x.yy on pythonanywhere
         mv kairos kairos_Vx.x.yy
         git clone https://gitlab.com/ae-group/kairos
         cp kairos_Vx.x.yy/project.db kairos
+        cp -r kairos_Vx.x.yy/media kairos/media
+        cp -r kairos_Vx.x.yy/static kairos/static
 
-    .. hint:: ``x.x.xx`` is the penultimate and ``x.x.yy`` is the ultimate/last version.
+    .. note:: ``x.x.xx`` is the penultimate and ``x.x.yy`` is the ultimate/last web project version.
 
-* go to the Web tab in pythonanywhere and reload the app (especially if you updated the gettext translation .mo files).
+    .. hint::
+        optionally, to save disk space on your host, change the cwd to the project root folder and then
+        run the script ``./cleanup_dev_files.sh``. if you get a permission error then first make
+        the script executable with ``chmod +x cleanup_dev_files.sh``. when the script runs, you may need
+        to confirm the deletion of write-protected files (mostly under the .git/ folder) by hitting the `y` key.
+
+* go to the Web tab in pythonanywhere and reload the app.
 
 
 backup database, static and media files
