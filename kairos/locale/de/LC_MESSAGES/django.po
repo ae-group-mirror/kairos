@@ -64,7 +64,7 @@ msgid "Sending verification email to {email}..."
 msgstr "Verifizierungs-Nachricht wird an {email} gesendet..."
 
 msgid "Member Sign-Up"
-msgstr "Anmeldung als Mitglied"
+msgstr "Anmeldung als neues Mitglied"
 
 msgid "Email Address Verification"
 msgstr "Verifizierung der E-Mail-Adresse"

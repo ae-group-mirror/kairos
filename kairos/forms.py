@@ -71,5 +71,5 @@ class MemberLoginForm(AuthenticationForm):
         self.helper.add_input(Submit(
             'submit', lazy_("Log in"), css_class="btn btn-outline-warning mt-3 w-100",
             title=lazy_("authenticate with your member id, entered into the 'Username' field")))
-        if self.request and 'HTTP_REFERER' in self.request.META:
+        if self.request and 'HTTP_REFERER' in self.request.META and 'login' not in self.request.META['HTTP_REFERER']:
             self.helper.add_input(Hidden('next', self.request.META['HTTP_REFERER']))
