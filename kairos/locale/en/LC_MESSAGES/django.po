@@ -272,8 +272,9 @@ msgstr ""
 msgid "Update and/or Notify"
 msgstr ""
 
+# msgstr was ""
 msgid "notification from kairos website"
-msgstr ""
+msgstr " "
 
 msgid "by {admin}"
 msgstr ""

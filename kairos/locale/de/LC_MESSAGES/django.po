@@ -271,8 +271,9 @@ msgstr "Mitglieder benachrichtigen"
 msgid "Update and/or Notify"
 msgstr "Aktualisieren und/oder Benachrichtigen"
 
+# msgstr was "Benachrichtigung von der kairos website"
 msgid "notification from kairos website"
-msgstr "Benachrichtigung von der kairos website"
+msgstr " "
 
 msgid "by {admin}"
 msgstr "von {admin}"
