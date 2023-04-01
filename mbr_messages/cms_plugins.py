@@ -16,6 +16,7 @@ class MemberMessagesPlugin(CMSPluginBase):
     def render(self, context, instance, placeholder):
         """ add context (simulating MemberMessageListView.get_context_data()/.get_queryset()) """
         context = super().render(context, instance, placeholder)
-        context['object_list'] = get_queryset()
-        extend_context(context, context['request'])
+        request = context['request']
+        context['object_list'] = get_queryset(request)
+        extend_context(context, request)
         return context

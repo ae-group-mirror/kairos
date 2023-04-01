@@ -88,14 +88,16 @@ def _activate_member(member_pk: int, request, token: Optional[str] = None):
         member_rec.groups.add(Group.objects.get(name='members'))
         member_rec.save()
 
+        current_user = request.user
         # pylint: disable-next=no-member # false positive on .objects
         rec = MemberMessage.objects.create(
-            mm_author=request.user,
+            mm_author=current_user,
             mm_text=_("A 'warm welcome' to our new member {name}").format(name=member_full_name(member_rec)),
             mm_public=False,
         )
         url = reverse('message-show', kwargs={'id': rec.pk}) + '#' + MSG_ANCHOR_ID_PREFIX + str(rec.pk)
-        send_mbr_notif('added', [rec.mm_text], _("private message"), request.user, request.build_absolute_uri(url))
+        send_mbr_notif('added', [rec.mm_text], current_user,
+                       owner=current_user, item=_("private message"), url=request.build_absolute_uri(url))
 
         activated = True
 

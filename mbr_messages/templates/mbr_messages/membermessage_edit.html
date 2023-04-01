@@ -32,11 +32,11 @@
                     {% translate "Text" %}
                 </label>
                 <!--suppress HtmlFormInputWithoutLabel -->
-                <textarea id="message_text" name="mm_text" required style="min-width: 100%"
-                          class="form-control text-area-auto-height"
+                <textarea id="message_text" name="mm_text" class="form-control text-area-auto-height"
                           title="{% translate "text of this member message" %}"
                           placeholder="{% translate "(enter new member message text)" %}"
-                >{% if MSG_ADD_MARKER not in msg.mm_text %}{{ msg.mm_text }}{% endif %}</textarea>
+                          style="min-width: 100%"
+                >{% if MSG_ADD_MARKER not in msg.mm_text or user.is_staff %}{{ msg.mm_text }}{% endif %}</textarea>
             </div>
         </div>
         <div class="row pt-1">
