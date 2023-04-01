@@ -3,14 +3,13 @@ import datetime
 
 from urllib.parse import urlparse
 
+from django.contrib.auth.models import User                             # type: ignore
 from django.db.models import Q                                          # type: ignore
 from django.http import HttpResponseRedirect                            # type: ignore
 from django.urls import reverse                                         # type: ignore
 from django.utils.text import slugify                                   # type: ignore
 from django.utils.translation import gettext as _, override             # type: ignore
 from django.views.generic import ListView                               # type: ignore
-
-from cms.utils.permissions import get_current_user                      # type: ignore
 
 from ae.django_utils import set_url_part, requested_language            # type: ignore
 
@@ -23,24 +22,26 @@ EXC_ADD_MARKER = 'EmptyMemberAnnouncement'
 EXC_ANCHOR_ID_PREFIX = "MAnnAIdP"
 
 
-def check_change_notification(log_desc: str, rec: MemberAnnouncement, chk_desc: str = "", url: str = ""):
+def check_change_notification(log_desc: str, rec: MemberAnnouncement, current_user: User,
+                              chk_desc: str = "", url: str = ""):
     """ check changes on MemberAnnouncement record and send notifications if yes.
 
     :param log_desc:            announcement description text to be logged/send-in-notification, which is on update the
                                 new one and on deletion the actual one.
     :param rec:                 added/updated/deleted announcement record data (author, category and action).
-    :param chk_desc:            old announcement description text on update or "" on deletion.
-    :param url:                 absolute url to show the announcement ("" on deletion).
+    :param current_user:        record of current user.
+    :param chk_desc:            old announcement description text on update, unspecified or "" on deletion.
+    :param url:                 absolute url to show the announcement (unspecified or "" on deletion).
     """
     if log_desc != chk_desc:
         with override(rec.ma_language):
             item = _("{ma_cat_name}-{ma_action}-announcement").format(ma_cat_name=rec.ma_announce_category.ac_name,
                                                                       ma_action=rec.ma_action)
             mode = 'deleted' if chk_desc == "" else 'added' if EXC_ADD_MARKER in chk_desc else 'updated'
-            send_mbr_notif(mode, [log_desc], item, rec.ma_user, url)
+            send_mbr_notif(mode, [log_desc], current_user, owner=rec.ma_user, item=item, url=url)
 
 
-def extend_context(context, _request, **kwargs):
+def extend_context(context, request, **kwargs):
     """ extend context for view and plugin (bundled here to avoid redundancies) """
     context['EXC_ADD_MARKER'] = EXC_ADD_MARKER
     context['EXC_CAT_ACT_SEP'] = EXC_CAT_ACT_SEP
@@ -48,7 +49,7 @@ def extend_context(context, _request, **kwargs):
     context['url_kwargs'] = kwargs
 
     context['user_cat_acts'] = user_cat_acts = []  # in order to prevent duplicate member announcements per user
-    current_user = get_current_user()
+    current_user = request.user
     if current_user.is_authenticated:
         for ma_object in MemberAnnouncement.objects.filter(ma_user=current_user):   # pylint: disable=no-member
             user_cat_acts.append(ma_object.ma_announce_category.ac_name + EXC_CAT_ACT_SEP + ma_object.ma_action)
@@ -56,19 +57,27 @@ def extend_context(context, _request, **kwargs):
 
 def get_queryset(request):
     """ get full/filtered queryset of announcements/objects for view and plugin, bundled here to avoid redundancies. """
-    filters = {}
+    current_user = request.user
+    obj_list = MemberAnnouncement.objects                               # pylint: disable=no-member # false positive
+
+    user_filter = {}
     search_txt = request.GET.get('q')
     if search_txt:
-        filters.update(ma_description__contains=search_txt)
+        user_filter['ma_description__contains'] = search_txt
     if request.GET.get('l') == '1':
-        filters.update(ma_language=requested_language())
+        user_filter['ma_language'] = requested_language()
     if request.GET.get('u') == '1':
-        filters.update(ma_user=get_current_user())
-    if filters:
-        # pylint: disable-next=no-member # false positive .objects
-        obj_list = MemberAnnouncement.objects.filter(Q(**filters) | Q(ma_description__contains=EXC_ADD_MARKER))
-    else:
-        obj_list = MemberAnnouncement.objects                           # pylint: disable=no-member # false positive
+        user_filter['ma_user'] = current_user
+    if user_filter:
+        if current_user.is_staff:   # admins are seeing all the empty records added/owned by other users
+            obj_list = obj_list.filter(Q(**user_filter) | Q(ma_description__contains=EXC_ADD_MARKER))
+        else:
+            obj_list = obj_list.filter(**user_filter)
+
+    if current_user.is_anonymous:   # not current_user.is_authenticated (prevent 'AnonymousUser' object is not iterable)
+        obj_list = obj_list.exclude(ma_description__contains=EXC_ADD_MARKER)
+    elif not current_user.is_staff:  # only admins are seeing records added/owned by other users
+        obj_list = obj_list.exclude(Q(ma_description__contains=EXC_ADD_MARKER) & ~Q(ma_user=current_user))
 
     return obj_list.order_by("ma_announce_category__ac_name", "ma_action", "-ma_last_updated")
 
@@ -80,6 +89,7 @@ class AnnouncementsListView(ListView):
     def get_context_data(self, **kwargs):
         """ context data """
         context = super().get_context_data(**kwargs)
+        # noinspection PyTypeChecker
         extend_context(context, self.request, **self.kwargs)
         return context
 
@@ -89,9 +99,10 @@ class AnnouncementsListView(ListView):
 
     def post(self, request, *_args, **kwargs):
         """ handle member announcements add, delete and change of description. """
+        current_user = request.user
         ma_id: int = kwargs.get('id')
         if not ma_id:
-            cat_name, ma_action, ma_user = kwargs['cat'], kwargs['act'], get_current_user()
+            cat_name, ma_action, ma_user = kwargs['cat'], kwargs['act'], current_user
             # pylint: disable=no-member # false positive .objects
             row = MemberAnnouncement.objects.create(
                 ma_user=ma_user,
@@ -116,7 +127,7 @@ class AnnouncementsListView(ListView):
                     ma_id = 0
                     url = reverse('announcements-list')
                 if EXC_ADD_MARKER not in (desc := del_rec.ma_description) and desc.strip():
-                    check_change_notification(desc, del_rec)
+                    check_change_notification(desc, del_rec, current_user)
                 del_rec.delete()
 
             else:  # update
@@ -128,8 +139,9 @@ class AnnouncementsListView(ListView):
                     upd_rec.ma_description = new_desc
                     upd_rec.save()
                     check_change_notification(
-                        new_desc, upd_rec,
-                        old_desc, set_url_part(request.build_absolute_uri(url), EXC_ANCHOR_ID_PREFIX + str(ma_id)))
+                        new_desc, upd_rec, current_user,
+                        chk_desc=old_desc,
+                        url=set_url_part(request.build_absolute_uri(url), EXC_ANCHOR_ID_PREFIX + str(ma_id)))
 
         url = set_url_part(url, EXC_ANCHOR_ID_PREFIX + str(ma_id), urlparse(request.META.get('HTTP_REFERER')).query)
 

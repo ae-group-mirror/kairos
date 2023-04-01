@@ -12,7 +12,8 @@
         </div>
     </div>
 {% cycle 'bg-success' 'bg-primary' 'bg-warning' as act_col silent %}
-{% for exc in object_list %}{% with cat_name=exc.ma_announce_category.ac_name ma_act=exc.ma_action%}
+{% for exc in object_list %}
+{% with cat_name=exc.ma_announce_category.ac_name ma_act=exc.ma_action ma_desc=exc.ma_description %}
     {% ifchanged cat_name %}
         {% if not forloop.first %}
         </div>                                                                      {# #excCat{{ cat_name|slugify }} #}
@@ -78,11 +79,11 @@
                 <form method="post">
                     {% csrf_token %}
                     <!--suppress HtmlFormInputWithoutLabel -->
-                    <textarea name="ma_description" class="form-control text-area-auto-height" required
+                    <textarea name="ma_description" class="form-control text-area-auto-height"
                               title="{% blocktranslate %}text of {{ ma_act }} in {{ cat_name }}{% endblocktranslate %}"
                               placeholder="{% blocktranslate %}({{ ma_act }} in {{ cat_name }}){% endblocktranslate %}"
                               style="min-width: 100%"
-                    >{% if EXC_ADD_MARKER not in exc.ma_description %}{{ exc.ma_description }}{% endif %}</textarea>
+                    >{% if EXC_ADD_MARKER not in ma_desc or user.is_staff %}{{ ma_desc }}{% endif %}</textarea>
                     {% if can_del %}
                         <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate "Delete" %}"
                                formaction="{% url 'announcement-delete' cat_name|slugify exc.id %}"
@@ -94,7 +95,7 @@
                 </form>
             {% else %}
                 <div class="border-bottom"
-                     style="white-space: pre-wrap;">{{ exc.ma_description|linebreaksbr }}</div>
+                     style="white-space: pre-wrap;">{{ ma_desc|linebreaksbr }}</div>
             {% endif %}
         </div>
     </div>
