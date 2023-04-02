@@ -4,7 +4,7 @@ from crispy_forms.layout import Hidden, Submit                                  
 from django import forms                                                        # type: ignore
 from django.conf import settings                                                # type: ignore
 from django.contrib.auth import get_user_model                                  # type: ignore
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm      # type: ignore
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm, UsernameField  # type: ignore
 from django.core.validators import RegexValidator                               # type: ignore
 # noinspection PyProtectedMember
 from django.utils.regex_helper import _lazy_re_compile                          # type: ignore
@@ -61,6 +61,11 @@ class MemberLoginForm(AuthenticationForm):
     # .. browser error tooltips (e.g. "Please fill out this field" in Firefox, which are not visible on mobile devices).
     use_required_attribute = False
 
+    username = UsernameField(
+        label=lazy_("Member Id"),
+        widget=forms.TextInput(attrs={'autofocus': True})
+    )
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.helper = FormHelper(self)
@@ -70,7 +75,7 @@ class MemberLoginForm(AuthenticationForm):
 
         self.helper.add_input(Submit(
             'submit', lazy_("Log in"), css_class="btn btn-outline-warning mt-3 w-100",
-            title=lazy_("authenticate with your member id, entered into the 'Username' field")))
+            title=lazy_("authenticate with your member id (without leading zeroes)")))
         # noinspection PyUnboundLocalVariable
         if self.request and 'HTTP_REFERER' in (meta := self.request.META) and 'login' not in meta['HTTP_REFERER']:
             self.helper.add_input(Hidden('next', meta['HTTP_REFERER']))
