@@ -54,8 +54,8 @@ msgid "'Phone' consists of a plus sign, a 2-digit country code, and a space, fol
 msgstr "'Telefon' beginnt mit einem Pluszeichen, gefolgt von der 2-stelligen Landesvorwahl und einem Leerzeichen,"
 " gefolgt von weiteren Ziffern, evtl. mit Leerzeichen gruppiert."
 
-msgid "authenticate with your member id, entered into the 'Username' field"
-msgstr "authentifiziere Dich durch die Eingabe Deiner Mitgliedsnummer in das Feld 'Benutzername'"
+msgid "authenticate with your member id (without leading zeroes)"
+msgstr "authentifiziere Dich durch die Eingabe Deiner Mitgliedsnummer"
 
 msgid "Your sign-up got initiated and your member account created..."
 msgstr "Deine Anmeldung wurde registriert und Dein Mitgliederkonto angelegt..."
@@ -133,9 +133,8 @@ msgstr "Wir haben Deine Anmeldegebühr erhalten. Dein Mitgliederkonto wurde nun 
 msgid "Click on this link to log-/sign-in to our website"
 msgstr "Klicke hier um Dich auf unserer Web-Seite anzumelden"
 
-msgid "Important! Your username to log into our website is not your first name, but your member id which is: "
-msgstr "Wichtig! Gib bei der Anmeldung als Benutzername nicht Deinen Vornamen ein, sondern Deine folgende"
-" Mitgliedsnummer: "
+msgid "Important! To log into our website don't use your first name, but your member id which is: "
+msgstr "Wichtig! Gib bei der Anmeldung nicht Deinen Vornamen ein, sondern Deine folgende Mitgliedsnummer: "
 
 msgid "Use the password you entered in the sign-up."
 msgstr "Benutze das von Dir bei der Anmeldung angegebene Passwort."

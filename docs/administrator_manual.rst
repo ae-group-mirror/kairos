@@ -55,7 +55,7 @@ to manually create a new in the `Users (page)` admin area first click on the blu
 
 .. note:: a new member entry gets automatically if the member did sign up, directly on the website.
 
-in the then upcoming `user input form`, enter the member id in the `USERNAME` field and the member password (twice).
+in the then upcoming `user input form`, enter the member id and (twice) the member password.
 
 .. note::
     if the user has not paid the fee, then add a hyphen character (`-`) in front of the member id and uncheck the
@@ -84,8 +84,8 @@ and some information on how to use our website - an example::
     at https://kairos-gomera.org.
 
     To authenticate yourself, click on the bust symbol (top right of our website, in the menu).
-    Then, in the form that appears, please enter your membership number (___) in the Username
-    field, and in the field below your initial password (_______) (case sensitive!).
+    Then, in the form that appears, please enter your membership number (___), and in the
+    field below your initial password (_______) (case sensitive!).
 
     After your authentication you can add your offers and requests in the menus 'Messages' and
     'Announcements' and view the contact details of all other members in the menu 'Members'.
@@ -131,7 +131,7 @@ an example of a welcome message in German::
 
     Zur Authentifizierung klicke zuerst auf das Büste-/Männchen-Symbol
     (oben rechts auf unserer Website, im Menü).
-    Gib dann bitte im daraufhin erscheinenden Formular, in das Feld Benutzername, deine
+    Gib dann bitte im daraufhin erscheinenden Formular, in das obere Feld, deine
     Mitgliedsnummer (___) und darunter Dein initiales Passwort (_______)
     ein (bitte Groß-/Kleinschreibung beachten!).
 

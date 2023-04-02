@@ -6,7 +6,7 @@ command into a csv file::
     libreoffice --headless --convert-to csv "Liste Kontaktdaten 2022-10-10.ods"
 
 after the conversion make sure that the csv is only containing lines with data and that the first line is specifying the
-username and the field/column names to be updated. make sure no line seperator is at the last data line.
+username (member id) and the field/column names to be updated. make sure no line seperator is at the last data line.
 example csv file content::
 
     username,first_name,last_name
@@ -113,7 +113,7 @@ def _ensure_password(field_names: FieldNames, member: Member) -> tuple[FieldName
 
 
 def load_members(file_handle: Union[TextIOWrapper, TextIO], print_fn: Callable) -> tuple[FieldNames, Members]:
-    """ load member data from CSV file (first row specifying the field/column-names, first column is username).
+    """ load member data from CSV file (first row specifying the field/column-names, first column is username/memberId).
 
     :param file_handle:         file handle of CSV file to import.
     :param print_fn:            print function to output to console.

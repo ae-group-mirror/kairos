@@ -23,7 +23,7 @@ can be opened by tapping on the |burger_menu| button.
            :align: right
 
 after clicking or tapping on the above log-in button the form (shown at the right) gets displayed.
-to authenticate you as a member enter your member id (in the username field) and password.
+to authenticate you as a member enter your member id (instead of your name) and password.
 
 after you entered your credentials and hit the `Log in` button you will get authenticated and recognized as a member,
 which provides additional functionality to you, depending on the permissions and rights you got granted.

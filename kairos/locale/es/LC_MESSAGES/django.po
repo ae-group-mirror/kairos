@@ -56,8 +56,8 @@ msgstr "'Nombre' consiste sólo en letras, dígitos, espacios y guiones."
 msgid "'Phone' consists of a plus sign, a 2-digit country code, and a space, followed by digits and spaces."
 msgstr "'Teléfono' consiste en un signo más, un código de país de 2 dígitos y un espacio seguido de dígitos y espacios."
 
-msgid "authenticate with your member id, entered into the 'Username' field"
-msgstr "authentificarte por la introducción de tu número de miembro en el campo 'Nombre de usuario'"
+msgid "authenticate with your member id (without leading zeroes)"
+msgstr "authentificarte por la introducción de tu número de miembro"
 
 msgid "Your sign-up got initiated and your member account created..."
 msgstr "El registro tuyo está iniciada y tu cuenta de miembro está creada..."
@@ -134,8 +134,8 @@ msgstr "Hemos recibido tu cuota de inscripción. Tu cuenta de miembro ya está a
 msgid "Click on this link to log-/sign-in to our website"
 msgstr "Haze click aqui para entrar como miembro en nuestro sitio de web"
 
-msgid "Important! Your username to log into our website is not your first name, but your member id which is: "
-msgstr "¡Importante! En entrar no uses tu nombre como nombre de usuario, si no tu número de miembro, que es: "
+msgid "Important! To log into our website don't use your first name, but your member id which is: "
+msgstr "¡Importante! Para autentificarte en la web no uses tu nombre, si no tu número de miembro, que es: "
 
 msgid "Use the password you entered in the sign-up."
 msgstr "Usa la contraseña que has introducido en tu registración."

@@ -40,6 +40,6 @@
         {% endfor %}
     {% else %}
         <a href="{% url 'login' %}">
-            {% translate "authenticate with your member id, entered into the 'Username' field" %}</a>
+            {% translate "authenticate with your member id (without leading zeroes)" %}</a>
     {% endif %}
 {% endblock %}
