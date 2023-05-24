@@ -1,7 +1,7 @@
 """ member messages views """
 import datetime
 import re
-
+from typing import Optional
 from urllib.parse import urlparse
 
 from django.contrib.auth.models import User                     # type: ignore
@@ -23,16 +23,16 @@ MSG_ANCHOR_ID_PREFIX = "MMsgAIdP"
 MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
 
 
-def check_change_notification(old_public: bool, old_expired: datetime.date, old_text: str,
-                              new_public: bool, new_expired: datetime.date, new_text: str,
+def check_change_notification(old_public: bool, old_expired: Optional[datetime.date], old_text: str,
+                              new_public: bool, new_expired: Optional[datetime.date], new_text: str,
                               current_user: User, author: User, url: str):
     """ check for changes and if yes then send notifications to receivers.
 
     :param old_public:          old publication status of message.
-    :param old_expired:         old message expiry date.
+    :param old_expired:         old message expiry date or None.
     :param old_text:            old message text.
     :param new_public:          new publication status.
-    :param new_expired:         new expire date.
+    :param new_expired:         new expire date or None.
     :param new_text:            new message text.
     :param current_user:        user record of currently authenticated user.
     :param author:              user record of message author.
@@ -133,10 +133,11 @@ class MemberMessageListView(ListView):
             else:   # == 'update'
                 url = reverse('message-show', kwargs={'id': mm_id})
                 rec = MemberMessage.objects.get(id=mm_id)       # pylint: disable=no-member # false positive
-                old_public, old_expired, old_text, author = rec.mm_public, rec.mm_expired, rec.mm_text, rec.mm_author
-                new_public, new_expired, new_text = (request.POST.get('mm_public') == 'on',
-                                                     request.POST['mm_expired'] or None,
-                                                     request.POST['mm_text'].strip())
+                old_public, old_expired, old_text = rec.mm_public, rec.mm_expired, rec.mm_text
+                new_public, new_expired, new_text = (
+                    request.POST.get('mm_public') == 'on',
+                    request.POST['mm_expired'] and datetime.date.fromisoformat(request.POST['mm_expired']) or None,
+                    request.POST['mm_text'].strip())
 
                 if new_text:    # prevent to wipe the text
                     rec.mm_public, rec.mm_expired, rec.mm_text = new_public, new_expired, new_text
@@ -144,7 +145,7 @@ class MemberMessageListView(ListView):
                     check_change_notification(
                         old_public, old_expired, old_text,
                         new_public, new_expired, new_text,
-                        current_user, author,
+                        current_user, rec.mm_author,
                         set_url_part(request.build_absolute_uri(url), MSG_ANCHOR_ID_PREFIX + str(mm_id)))
 
         url = set_url_part(url, MSG_ANCHOR_ID_PREFIX + str(mm_id), urlparse(request.META.get('HTTP_REFERER')).query)
