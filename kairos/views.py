@@ -22,6 +22,7 @@ from kairos.utils import member_full_name, notification_service, send_mbr_notif
 from mbr_messages.models import MemberMessage
 from mbr_messages.views import MSG_ANCHOR_ID_PREFIX
 
+MAX_MEMBER_ID = 999
 SIGNUP_ADMINS = os.environ.get(
     "SIGNUP_ADMINS", "mailto:aecker2@gmail.com=96-Andi,telegram:5294745680=96-Andi").split(',')
 
@@ -36,7 +37,9 @@ _member_signup_token = _MemberSignupTokenGenerator()
 
 
 def _duplicate_members(username: str, phone: str, email: str, exclude_pk: int = 0):
-    dup_filter = Q(username=username)
+    dup_filter = Q(pk__in=[])   # https://forum.djangoproject.com/t/improving-q-objects-with-true-false-and-none/851
+    if username:
+        dup_filter |= Q(username=username)
     if phone:
         dup_filter |= Q(last_name=phone)
     if email:
@@ -49,11 +52,11 @@ def _dup_member_messages(dup_members, request, msg_prefix: str, username: str, p
     for dup_mbr in dup_members or []:
         messages.error(request, f"{msg_prefix}: " + _("Member data duplicate error(s) with {name}:").format(
             name=member_full_name(dup_mbr)))
-        if dup_mbr.username == username:
+        if username and dup_mbr.username == username:
             messages.warning(request, _("Member Id") + ": " + username)
-        if dup_mbr.last_name == phone:
+        if phone and dup_mbr.last_name == phone:
             messages.warning(request, _("Phone") + ": " + phone)
-        if dup_mbr.email == email:
+        if email and dup_mbr.email == email:
             messages.warning(request, _("Email") + ": " + email)
 
     return bool(dup_members)
@@ -66,7 +69,7 @@ def _activate_member(member_pk: int, request, token: Optional[str] = None):
     try:
         member_rec = user_model.objects.get(pk=member_pk)
 
-        username = str(-int(member_rec.username))
+        username = str(-int(member_rec.username))   # == member_rec.username[1:]
         dup_members = _duplicate_members(username, member_rec.last_name, member_rec.email, member_pk)
 
     except (TypeError, ValueError, OverflowError, user_model.DoesNotExist, Exception):  # pylint: disable=broad-except
@@ -136,19 +139,29 @@ class MemberEmailSignupView(View):
             messages.error(request, form.errors)
             return render(request, self.template_name, {'form': form})
 
-        username = str(-(get_user_model().objects.exclude(is_staff=True).count() + 1))
         phone = form.cleaned_data.get('phone')
         email = form.cleaned_data.get('email')
-        dup_members = _duplicate_members(username, phone, email)
-        if _dup_member_messages(dup_members, request, _("Member Sign-Up"), username, phone, email):
+        dup_members = _duplicate_members("", phone, email)
+        if _dup_member_messages(dup_members, request, _("Member Sign-Up"), "", phone, email):
             return render(request, self.template_name, {'form': form})
 
         # create locked account and mark it as waiting to be verified/confirmed (negative username and is_active==False)
+        usr_model = get_user_model()
+        member_id = usr_model.objects.exclude(Q(is_staff=True) | Q(is_active=False)).count()
         member_rec = form.save(commit=False)
-        member_rec.username = username
         member_rec.last_name = phone
         member_rec.is_active = False
-        member_rec.save()
+        while True:
+            member_id += 1
+            if member_id > MAX_MEMBER_ID:
+                messages.error(request, _("Invalid member ids {}!").format(str(member_id) + " > " + str(MAX_MEMBER_ID)))
+                return render(request, self.template_name, {'form': form})
+            if usr_model.objects.filter(username=str(-member_id)) or usr_model.objects.filter(username=str(member_id)):
+                continue
+            member_rec.username = str(-member_id)
+            member_rec.save()
+            break
+
         messages.info(request, _("Your sign-up got initiated and your member account created..."))
 
         email = member_rec.email      # == form.cleaned_data.get('email')
