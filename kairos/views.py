@@ -121,6 +121,50 @@ def _activate_and_confirm_member(member_pk: int, request, token: Optional[str] =
     return redirect(reverse('members-list') + ('#' + member_rec.username if activated else ""))
 
 
+def signup_email_confirm(request, key: str, token: str):
+    """ view from link in signup confirmation email to check. """
+    user_model = get_user_model()
+    try:
+        member_pk: Optional[int] = int(force_str(urlsafe_base64_decode(key)))
+        member_rec: Optional[Any] = user_model.objects.get(pk=member_pk)
+    except (TypeError, ValueError, OverflowError, user_model.DoesNotExist, Exception):  # pylint: disable=broad-except
+        member_pk = member_rec = None
+
+    subject = _("Email Address Verification")
+    if member_rec is None:
+        messages.error(request, subject + ": " + _("Invalid member ids {}!").format(key + "->" + str(member_pk)))
+    elif not _member_signup_token.check_token(member_rec, token):
+        messages.error(request, subject + ": " + _("Registration {} expired error!").format(token))
+    else:
+        mbr_url = request.build_absolute_uri(reverse('members-list') + '#' + member_rec.username)
+        for admin_data in SIGNUP_ADMINS:
+            admin_addr, admin_name = admin_data.split('=')
+            url = request.build_absolute_uri(reverse('signup-paid', kwargs={
+                'keys': urlsafe_base64_encode(force_bytes(admin_name + ',' + str(member_pk))),
+                'token': _member_signup_token.make_token(member_rec),
+            }))
+            msg = render_to_string('registration/payment_request_email_body.html',
+                                   {'admin_name': admin_name, 'member': member_rec, 'act_url': url, 'mbr_url': mbr_url})
+            err_msg = notification_service.send_notification(msg, admin_data, _("Admission Fee Payment Confirmation"))
+            if err_msg:
+                messages.warning(request, _("Message-Send-Error to '{admin}' on sign-up of '{name}': {err_msg}").format(
+                    admin=f"{admin_name} ({admin_addr.split(':')[0]})", name=member_rec.first_name, err_msg=err_msg))
+
+    return render(request, 'registration/email_verification.html', {'member': member_rec})
+
+
+def signup_paid_confirm(request, keys: str, token: str):
+    """ confirmation of signup admin that the new signup member has paid. """
+    admin_name, member_key = force_str(urlsafe_base64_decode(keys)).split(',')
+    if not request.user.is_authenticated or member_full_name(request.user) != admin_name:
+        msg = _("Hi {admin}, please first log in, then try again to confirm the receive of this admission fee payment."
+                ).format(admin=admin_name)
+        messages.error(request, msg)
+        return redirect('login')
+
+    return _activate_and_confirm_member(int(member_key), request, token=token)
+
+
 class MemberEmailSignupView(View):
     """ handle member signup/registration. """
     form_class = MemberEmailSignupForm
@@ -180,50 +224,6 @@ class MemberEmailSignupView(View):
             messages.success(request, _("Please click on the confirmation link in the email we just sent to you!"))
 
         return redirect("/")
-
-
-def signup_email_confirm(request, key: str, token: str):
-    """ view from link in signup confirmation email to check. """
-    user_model = get_user_model()
-    try:
-        member_pk: Optional[int] = int(force_str(urlsafe_base64_decode(key)))
-        member_rec: Optional[Any] = user_model.objects.get(pk=member_pk)
-    except (TypeError, ValueError, OverflowError, user_model.DoesNotExist, Exception):  # pylint: disable=broad-except
-        member_pk = member_rec = None
-
-    subject = _("Email Address Verification")
-    if member_rec is None:
-        messages.error(request, subject + ": " + _("Invalid member ids {}!").format(key + "->" + str(member_pk)))
-    elif not _member_signup_token.check_token(member_rec, token):
-        messages.error(request, subject + ": " + _("Registration {} expired error!").format(token))
-    else:
-        mbr_url = request.build_absolute_uri(reverse('members-list') + '#' + member_rec.username)
-        for admin_data in SIGNUP_ADMINS:
-            admin_addr, admin_name = admin_data.split('=')
-            url = request.build_absolute_uri(reverse('signup-paid', kwargs={
-                'keys': urlsafe_base64_encode(force_bytes(admin_name + ',' + str(member_pk))),
-                'token': _member_signup_token.make_token(member_rec),
-            }))
-            msg = render_to_string('registration/payment_request_email_body.html',
-                                   {'admin_name': admin_name, 'member': member_rec, 'act_url': url, 'mbr_url': mbr_url})
-            err_msg = notification_service.send_notification(msg, admin_data, _("Admission Fee Payment Confirmation"))
-            if err_msg:
-                messages.warning(request, _("Message-Send-Error to '{admin}' on sign-up of '{name}': {err_msg}").format(
-                    admin=f"{admin_name} ({admin_addr.split(':')[0]})", name=member_rec.first_name, err_msg=err_msg))
-
-    return render(request, 'registration/email_verification.html', {'member': member_rec})
-
-
-def signup_paid_confirm(request, keys: str, token: str):
-    """ confirmation of signup admin that the new signup member has paid. """
-    admin_name, member_key = force_str(urlsafe_base64_decode(keys)).split(',')
-    if not request.user.is_authenticated or member_full_name(request.user) != admin_name:
-        msg = _("Hi {admin}, please first log in, then try again to confirm the receive of this admission fee payment."
-                ).format(admin=admin_name)
-        messages.error(request, msg)
-        return redirect('login')
-
-    return _activate_and_confirm_member(int(member_key), request, token=token)
 
 
 class MembersListView(ListView):
