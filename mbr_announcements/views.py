@@ -63,7 +63,10 @@ def get_queryset(request):
     user_filter = {}
     search_txt = request.GET.get('q')
     if search_txt:
-        user_filter['ma_description__contains'] = search_txt
+        if search_txt.isnumeric():  # entered member id?
+            user_filter['ma_user__username'] = search_txt
+        else:
+            user_filter['ma_description__contains'] = search_txt
     if request.GET.get('l') == '1':
         user_filter['ma_language'] = requested_language()
     if request.GET.get('u') == '1':

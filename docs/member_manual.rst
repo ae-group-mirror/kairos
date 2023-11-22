@@ -129,7 +129,8 @@ to only display the announcements entered by yourself, click on the left button 
     :scale: 60 %
 
 enter a search text into the field of the second row to display only the announcements that are containing the entered
-text fragment.
+text fragment. if the entered text represents a number then it will be interpreted as a member id and only the
+announcements published by the member with this member id will be displayed.
 
 the following three buttons, shown at the bottom of all announcements, allow to expand or collapse the announcement
 categories all together:
