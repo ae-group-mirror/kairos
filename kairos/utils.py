@@ -19,8 +19,8 @@ def member_full_name(member_rec) -> str:
 
 
 # get optional MCN_* (MemberChangesNotifications) service config env vars, loaded by settings.py if not in exported
-CHANGE_RECEIVERS = os.environ.get(
-    "MCN_RECEIVERS", "mailto:aecker2@gmail.com=96-Andi").split(',')
+LOGGER_RECEIVERS = os.environ.get("MCN_LOGGERS", "mailto:aecker2@gmail.com=96-Andi").split(',')
+MEMBER_RECEIVERS = os.environ.get("MCN_RECEIVERS", "mailto:aecker2@gmail.com=96-Andi").split(',')
 notification_service = Notifications(
     smtp_server_uri=os.environ.get("MCN_MAIL_URI", ""), mail_from=os.environ.get("MCN_MAIL_FROM", "website@kairos.org"),
     telegram_token=os.environ.get("MCN_TG_TOK", ""),
@@ -28,9 +28,10 @@ notification_service = Notifications(
 )
 
 
-def send_mbr_notif(mode: str, changes: Iterable[str], current_user: User,
-                   owner: Optional[User] = None, item: str = "", url: str = "", subject: Optional[str] = None):
-    """ send out member notifications for meetings or changed data items.
+def send_chg_notif(mode: str, changes: Iterable[str], current_user: User,
+                   owner: Optional[User] = None, item: str = "", url: str = "", subject: Optional[str] = None,
+                   notify_members: Optional[bool] = True):
+    """ send out change notifications of meeting/data-changes to log (MCN_LOGGERS) and all members (MCN_RECEIVERS).
 
     :param mode:                data item change type: 'added', 'updated' or 'deleted' or 'meeting' for member meetings.
     :param changes:             list/tuple of changes done to the data item / meeting text.
@@ -39,6 +40,7 @@ def send_mbr_notif(mode: str, changes: Iterable[str], current_user: User,
     :param item:                name/description of the changed item (ignored if mode == 'meeting').
     :param url:                 absolute url to show data item (ignored/not-used if mode in ('deleted', 'meeting')).
     :param subject:             overwrite default notification subject text.
+    :param notify_members:      pass False to NOT send notifications to all members (only send to MCN_LOGGERS).
     """
     if subject is None:
         subject = _("notification from kairos website")
@@ -63,7 +65,7 @@ def send_mbr_notif(mode: str, changes: Iterable[str], current_user: User,
     for change in changes:
         msg += f"<br><br>{change}"
 
-    for change_receiver in CHANGE_RECEIVERS:
+    for change_receiver in LOGGER_RECEIVERS + (MEMBER_RECEIVERS if notify_members else []):
         err_msg = notification_service.send_notification(msg, change_receiver, subject)
         if err_msg:
-            print(f"***   send_mbr_notif() error with message '{msg}' to '{change_receiver}': {err_msg}")
+            print(f"***   send_chg_notif() error with message '{msg}' to '{change_receiver}': {err_msg}")

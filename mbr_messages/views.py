@@ -13,7 +13,7 @@ from django.views.generic import ListView                       # type: ignore
 
 from ae.django_utils import set_url_part                        # type: ignore
 
-from kairos.utils import send_mbr_notif
+from kairos.utils import send_chg_notif
 from .models import MemberMessage
 
 
@@ -25,7 +25,7 @@ MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
 
 def check_change_notification(old_public: bool, old_expired: Optional[datetime.date], old_text: str,
                               new_public: bool, new_expired: Optional[datetime.date], new_text: str,
-                              current_user: User, author: User, url: str):
+                              current_user: User, author: User, url: str, notify_members: bool):
     """ check for changes and if yes then send notifications to receivers.
 
     :param old_public:          old publication status of message.
@@ -37,10 +37,11 @@ def check_change_notification(old_public: bool, old_expired: Optional[datetime.d
     :param current_user:        user record of currently authenticated user.
     :param author:              user record of message author.
     :param url:                 absolute url to show the changed message on the website.
+    :param notify_members:      pass False to not send notifications to all members (only send to MCN_LOGGERS).
     """
-    added = MSG_ADD_MARKER in old_text
+    action = 'added' if MSG_ADD_MARKER in old_text else 'updated'
     changes = []
-    if added:
+    if action == 'added':
         item = _("public message") if new_public else _("private message")
         if new_expired:
             item += " " + _("expiring {new_expired}").format(new_expired=new_expired)
@@ -64,8 +65,8 @@ def check_change_notification(old_public: bool, old_expired: Optional[datetime.d
         if old_text != new_text:
             changes.append(new_text)
 
-    if changes:
-        send_mbr_notif('added' if added else 'updated', changes, current_user, owner=author, item=item, url=url)
+    if changes or not notify_members:
+        send_chg_notif(action, changes, current_user, owner=author, item=item, url=url, notify_members=notify_members)
 
 
 def extend_context(context, request, **kwargs):
@@ -115,6 +116,7 @@ class MemberMessageListView(ListView):
             url = reverse('message-edit', kwargs={'id': mm_id})
 
         else:
+            notify_members = request.POST.get('notify_members') == 'on'
             if request.path.split("/")[-2] == 'delete':
                 rec = MemberMessage.objects.get(id=mm_id)       # pylint: disable=no-member # false positive
                 pre_rec = self.get_queryset().filter(mm_created__lt=rec.mm_created).first()
@@ -125,9 +127,10 @@ class MemberMessageListView(ListView):
                     mm_id = 0
                     url = reverse('messages-list')
                 if MSG_ADD_MARKER not in (txt := rec.mm_text) and txt.strip():
-                    send_mbr_notif('deleted', ([f"- {rec.mm_expired}"] if rec.mm_expired else []) + [txt], current_user,
+                    send_chg_notif('deleted', ([f"- {rec.mm_expired}"] if rec.mm_expired else []) + [txt], current_user,
                                    owner=rec.mm_author,
-                                   item=_("public message") if rec.mm_public else _("private message"))
+                                   item=_("public message") if rec.mm_public else _("private message"),
+                                   notify_membersr=notify_members)
                 rec.delete()
 
             else:   # == 'update'
@@ -135,7 +138,7 @@ class MemberMessageListView(ListView):
                 rec = MemberMessage.objects.get(id=mm_id)       # pylint: disable=no-member # false positive
                 old_public, old_expired, old_text = rec.mm_public, rec.mm_expired, rec.mm_text
                 new_public, new_expired, new_text = (
-                    request.POST.get('mm_public') == 'on',
+                    request.POST.get('mm_public') == 'on',      # if checked: 'on', None/not-in-POST-dict if unchecked
                     request.POST['mm_expired'] and datetime.date.fromisoformat(request.POST['mm_expired']) or None,
                     request.POST['mm_text'].strip())
 
@@ -146,7 +149,8 @@ class MemberMessageListView(ListView):
                         old_public, old_expired, old_text,
                         new_public, new_expired, new_text,
                         current_user, rec.mm_author,
-                        set_url_part(request.build_absolute_uri(url), MSG_ANCHOR_ID_PREFIX + str(mm_id)))
+                        set_url_part(request.build_absolute_uri(url), MSG_ANCHOR_ID_PREFIX + str(mm_id)),
+                        notify_members)
 
         url = set_url_part(url, MSG_ANCHOR_ID_PREFIX + str(mm_id), urlparse(request.META.get('HTTP_REFERER')).query)
 

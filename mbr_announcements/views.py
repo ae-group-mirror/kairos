@@ -13,7 +13,7 @@ from django.views.generic import ListView                               # type: 
 
 from ae.django_utils import set_url_part, requested_language            # type: ignore
 
-from kairos.utils import send_mbr_notif
+from kairos.utils import send_chg_notif
 from .models import AnnounceCategory, MemberAnnouncement
 
 
@@ -23,7 +23,7 @@ EXC_ANCHOR_ID_PREFIX = "MAnnAIdP"
 
 
 def check_change_notification(log_desc: str, rec: MemberAnnouncement, current_user: User,
-                              chk_desc: str = "", url: str = ""):
+                              chk_desc: str = "", url: str = "", notify_members=True):
     """ check changes on MemberAnnouncement record and send notifications if yes.
 
     :param log_desc:            announcement description text to be logged/send-in-notification, which is on update the
@@ -32,13 +32,15 @@ def check_change_notification(log_desc: str, rec: MemberAnnouncement, current_us
     :param current_user:        record of current user.
     :param chk_desc:            old announcement description text on update, unspecified or "" on deletion.
     :param url:                 absolute url to show the announcement (unspecified or "" on deletion).
+    :param notify_members:      pass False to not send notifications to all members (only send to MCN_LOGGERS).
     """
-    if log_desc != chk_desc:
+    if log_desc != chk_desc or not notify_members:
         with override(rec.ma_language):
             item = _("{ma_cat_name}-{ma_action}-announcement").format(ma_cat_name=rec.ma_announce_category.ac_name,
                                                                       ma_action=rec.ma_action)
             mode = 'deleted' if chk_desc == "" else 'added' if EXC_ADD_MARKER in chk_desc else 'updated'
-            send_mbr_notif(mode, [log_desc], current_user, owner=rec.ma_user, item=item, url=url)
+            send_chg_notif(mode, [log_desc], current_user, owner=rec.ma_user, item=item, url=url,
+                           notify_members=notify_members)
 
 
 def extend_context(context, request, **kwargs):
@@ -120,6 +122,7 @@ class AnnouncementsListView(ListView):
 
         else:
             cat_slug = kwargs['cat']
+            notify_members = request.POST.get('notify_members') == 'on'
             if request.path.split("/")[-3] == 'delete':
                 del_rec = MemberAnnouncement.objects.get(id=ma_id)  # pylint: disable=no-member # false positive
                 pre_rec = self.get_queryset().filter(ma_last_updated__lt=del_rec.ma_last_updated).first()
@@ -130,7 +133,7 @@ class AnnouncementsListView(ListView):
                     ma_id = 0
                     url = reverse('announcements-list')
                 if EXC_ADD_MARKER not in (desc := del_rec.ma_description) and desc.strip():
-                    check_change_notification(desc, del_rec, current_user)
+                    check_change_notification(desc, del_rec, current_user, notify_members=notify_members)
                 del_rec.delete()
 
             else:  # update
@@ -144,7 +147,8 @@ class AnnouncementsListView(ListView):
                     check_change_notification(
                         new_desc, upd_rec, current_user,
                         chk_desc=old_desc,
-                        url=set_url_part(request.build_absolute_uri(url), EXC_ANCHOR_ID_PREFIX + str(ma_id)))
+                        url=set_url_part(request.build_absolute_uri(url), EXC_ANCHOR_ID_PREFIX + str(ma_id)),
+                        notify_members=notify_members)
 
         url = set_url_part(url, EXC_ANCHOR_ID_PREFIX + str(ma_id), urlparse(request.META.get('HTTP_REFERER')).query)
 

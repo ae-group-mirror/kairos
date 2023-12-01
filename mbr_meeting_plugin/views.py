@@ -7,7 +7,7 @@ from django.views import View                                       # type: igno
 from ae.django_utils import requested_language                      # type: ignore
 
 from mbr_meeting_plugin.models import MemberMeeting
-from kairos.utils import send_mbr_notif
+from kairos.utils import send_chg_notif
 
 
 MBR_MEET_ANCHOR_ID_PREFIX = 'MMeetAIdP'
@@ -30,9 +30,9 @@ class MemberMeetingAddView(View):
                 )
                 updated_languages.append(lang)
 
-            if request.POST.get(lang + '_notify'):
-                with override(lang):
-                    send_mbr_notif('meeting', [updated_text], current_user)
+            with override(lang):
+                send_chg_notif('meeting', [updated_text], current_user,
+                               notify_members=request.POST.get(lang + '_notify') == 'on')
 
         return redirect(request.META.get('HTTP_REFERER', '/') + '#' + MBR_MEET_ANCHOR_ID_PREFIX
                         + (updated_languages and updated_languages[0] or requested_language()))

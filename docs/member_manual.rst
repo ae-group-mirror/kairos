@@ -75,7 +75,10 @@ the announcement action (in the above example `Offer`) gets displayed underneath
 announcement text edit controls
 -------------------------------
 
-an authenticated member can add, update and delete rental, offer and request announcements directly on the website.
+an authenticated member can create exactly one entry under each announcement category action.
+
+rental, offer and request announcements can be added, updated and deleted directly by the member on the website with the
+two forms displayed underneath:
 
 .. figure:: img/announcement_add_button.png
     :alt: button to add a new announcement into the respective category and action
@@ -95,7 +98,10 @@ the text of an announcement can be entered or edited within the form as displaye
 hit the `Save` button to add or edit/update the announcement text, or the `Delete` button to remove the announcement
 from the website.
 
-a member can create exactly one entry under each announcement category action.
+.. hint::
+    remove the tick from the `Notify members` checkbox before you click on one of these two buttons to prevent the
+    notification of the members after a change or deletion of an announcement, e.g. to not spam the configured member
+    changes notifications channels / messenger group(s) on small/trivial corrections/changes of an announcement.
 
 
 announcement display controls
@@ -174,6 +180,10 @@ new and edited member messages get also displayed within the news box (most rece
 visitors will see only the message texts, whereas authenticated members see also the id, name and phone number of the
 member who wrote the message.
 
+.. hint::
+    remove the tick from the `Notify members` checkbox to prevent the notification of the members on small/trivial
+    corrections of a message, e.g. to not spam the configured member changes notifications channels / messenger groups.
+
 
 news box
 ========
@@ -211,5 +221,5 @@ control and a checkbox for each supported language:
 to highlight parts of the information text a few html tags (like b, a, i, pre or code) are supported (see
 the doc-string of the method :meth:`ae.notify.Notifications.send_telegram`).
 
-all languages can be edited and saved with the button at the bottom of this plug-in. tick the checkbox to send a
-notification message to the messenger group of your association in the respective language.
+all languages can be edited and saved with the button at the bottom of this plug-in. tick the `Notify members` checkbox
+to send a notification message to the messenger group of your association in the respective language.
