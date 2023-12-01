@@ -13,7 +13,7 @@ from kairos.cms_plugins import MembersListLinkPlugin, MemberSignupFormPlugin, Me
 from kairos.forms import (
     first_name_conf, first_name_validators, phone_conf, phone_validators, MemberEmailSignupForm, MemberLoginForm)
 from kairos.urls import favicon_url, urlpatterns
-from kairos.utils import member_full_name, CHANGE_RECEIVERS, notification_service, send_mbr_notif
+from kairos.utils import member_full_name, MEMBER_RECEIVERS, notification_service, send_chg_notif
 from kairos.views import (
     SIGNUP_ADMINS, MemberEmailSignupView, MembersListView, signup_email_confirm, signup_paid_confirm)
 from kairos.wsgi import application as wsgi_app
@@ -88,9 +88,9 @@ class TestUrls:
 class TestUtils:
     def test_utils_declared(self):
         assert member_full_name
-        assert CHANGE_RECEIVERS
+        assert MEMBER_RECEIVERS
         assert notification_service
-        assert send_mbr_notif
+        assert send_chg_notif
 
 
 class TestViews:

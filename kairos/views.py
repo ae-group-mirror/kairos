@@ -18,7 +18,7 @@ from django.utils.translation import gettext as _                               
 from django.views.generic import ListView, View                                 # type: ignore
 
 from kairos.forms import MemberEmailSignupForm, MemberLoginForm
-from kairos.utils import member_full_name, notification_service, send_mbr_notif
+from kairos.utils import member_full_name, notification_service, send_chg_notif
 from mbr_messages.models import MemberMessage
 from mbr_messages.views import MSG_ANCHOR_ID_PREFIX
 
@@ -99,7 +99,7 @@ def _activate_member(member_pk: int, request, token: Optional[str] = None):
             mm_public=False,
         )
         url = reverse('message-show', kwargs={'id': rec.pk}) + '#' + MSG_ANCHOR_ID_PREFIX + str(rec.pk)
-        send_mbr_notif('added', [rec.mm_text], current_user,
+        send_chg_notif('added', [rec.mm_text], current_user,
                        owner=current_user, item=_("private message"), url=request.build_absolute_uri(url))
 
         activated = True

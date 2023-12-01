@@ -124,7 +124,9 @@ member sign-up on this website.
 the configuration of the used channels, services and receivers for the announcements is done by the following
 OS environment variables (with fallback values provided by a dotenv file named ``.env``):
 
-* `MCN_RECEIVERS`: comma-separated list of your messenger groups and admin members in the format
+* `MCN_LOGGERS`: comma-separated list of external member changes logger sinks/destinations in the format
+  service:address=name, where name is either the name of the logger or the full_name of a member.
+* `MCN_RECEIVERS`: comma-separated list of messenger groups and admin members in the format
   service:address=name, where name is either the name of the messenger group or the full_name of a member.
 * `MCN_MAIL_URI`: email service, host, username and password in the format
   [service://][user[:password]@]mail_server_host[:mail_server_port]
@@ -141,14 +143,14 @@ configure field validations
 ---------------------------
 
 the format of data fields and the corresponding validation error messages can be configured via the settings dict
-FIELD_VALIDATOR_RE_MSG, where the key is the field name and the value is a tuple with the regular expression in the
+`FIELD_VALIDATOR_RE_MSG`, where the key is the field name and the value is a tuple with the regular expression in the
 first item and the error message in the second item.
 
 the following fields are configurable for your association:
 
 * `first_name`: the first name of a member in the User model. the regular expression has to prevent the comma, colon
   and equal characters (,:=) for the correct parsing of the notification and sign-up admin names/channels (configured in
-  the `MCN_RECEIVERS` and `SIGNUP_ADMINS` environment variables.)
+  the `MCN_LOGGERS`, `MCN_RECEIVERS` and `SIGNUP_ADMINS` environment variables.)
 * `phone`: the phone number of a member, which gets stored in the User model field `last_name`.
 
 
