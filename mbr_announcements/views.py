@@ -122,7 +122,7 @@ class AnnouncementsListView(ListView):
 
         else:
             cat_slug = kwargs['cat']
-            notify_members = request.POST.get('notify_members') == 'on'
+            notify_members = request.POST.get(f'notify_members_{ma_id}') == 'on'
             if request.path.split("/")[-3] == 'delete':
                 del_rec = MemberAnnouncement.objects.get(id=ma_id)  # pylint: disable=no-member # false positive
                 pre_rec = self.get_queryset().filter(ma_last_updated__lt=del_rec.ma_last_updated).first()
