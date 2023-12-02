@@ -116,7 +116,7 @@ class MemberMessageListView(ListView):
             url = reverse('message-edit', kwargs={'id': mm_id})
 
         else:
-            notify_members = request.POST.get('notify_members') == 'on'
+            notify_members = request.POST.get(f'notify_members_{mm_id}') == 'on'
             if request.path.split("/")[-2] == 'delete':
                 rec = MemberMessage.objects.get(id=mm_id)       # pylint: disable=no-member # false positive
                 pre_rec = self.get_queryset().filter(mm_created__lt=rec.mm_created).first()
@@ -130,7 +130,7 @@ class MemberMessageListView(ListView):
                     send_chg_notif('deleted', ([f"- {rec.mm_expired}"] if rec.mm_expired else []) + [txt], current_user,
                                    owner=rec.mm_author,
                                    item=_("public message") if rec.mm_public else _("private message"),
-                                   notify_membersr=notify_members)
+                                   notify_members=notify_members)
                 rec.delete()
 
             else:   # == 'update'

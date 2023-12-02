@@ -84,8 +84,8 @@
                               placeholder="{% blocktranslate %}({{ ma_act }} in {{ cat_name }}){% endblocktranslate %}"
                               style="min-width: 100%"
                     >{% if EXC_ADD_MARKER not in ma_desc or user.is_staff %}{{ ma_desc }}{% endif %}</textarea>
-                    <input id="notify_members" type="checkbox" name="notify_members" checked>
-                    <label for="notify_members" class="col-form-label">{% translate "Notify members" %}</label>
+                    <input id="notify_members_{{ exc.pk }}" type="checkbox" name="notify_members" checked><label
+                       for="notify_members_{{ exc.pk }}" class="col-form-label">{% translate "Notify members" %}</label>
                     {% if can_del %}
                         <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate "Delete" %}"
                                formaction="{% url 'announcement-delete' cat_name|slugify exc.id %}"
