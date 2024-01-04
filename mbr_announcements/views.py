@@ -7,6 +7,7 @@ from django.contrib.auth.models import User                             # type: 
 from django.db.models import Q                                          # type: ignore
 from django.http import HttpResponseRedirect                            # type: ignore
 from django.urls import reverse                                         # type: ignore
+from django.utils import timezone                                       # type: ignore
 from django.utils.text import slugify                                   # type: ignore
 from django.utils.translation import gettext as _, override             # type: ignore
 from django.views.generic import ListView                               # type: ignore
@@ -83,6 +84,10 @@ def get_queryset(request):
         obj_list = obj_list.exclude(ma_description__contains=EXC_ADD_MARKER)
     elif not current_user.is_staff:  # only admins are seeing records added/owned by other users
         obj_list = obj_list.exclude(Q(ma_description__contains=EXC_ADD_MARKER) & ~Q(ma_user=current_user))
+
+    # hide announcements of members that either were not logged in within the last year or were never logged in
+    last_year_datetime = timezone.now() - datetime.timedelta(days=365)
+    obj_list = obj_list.exclude(Q(ma_user__last_login=None) | Q(ma_user__last_login__lt=last_year_datetime))
 
     return obj_list.order_by("ma_announce_category__ac_name", "ma_action", "-ma_last_updated")
 
