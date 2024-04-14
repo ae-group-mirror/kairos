@@ -7,7 +7,7 @@ import os
 import re
 from typing import Optional
 
-import requests                                                                 # type: ignore
+import requests
 
 from django.contrib.auth import get_user_model                                  # type: ignore
 from django.core.files import File                                              # type: ignore

@@ -227,14 +227,17 @@ as a `guided tour (the eu version)
 
 * add static and media folders to repo by running locally:
 
+    this step is only needed if added new CMS pages and new media files (pictures, PDFs, ...) to your website
+    and you want to include them into your own repository.
+
     .. code-block:: shell
 
         git add -f media
         git add -f static
         git add -f project.db
 
- (if you see warning on CRLF/LF conversions then correct them conversion e.g. with:
-  :code:`git add -f -u --renormalize static`)
+    (if you see warning on CRLF/LF conversions then correct them conversion e.g. with:
+    :code:`git add -f -u --renormalize static`)
 
 * log into your pythonanywhere account and then open bash console to run:
 
@@ -255,9 +258,7 @@ as a `guided tour (the eu version)
   the change notification settings (MCN_*) and the data import (MEMBERS_DATA_FILE_PATH, ...).
 
 * add at the top of your WSGI file (available via the Web tab) the following lines
-  (see also `<https://help.pythonanywhere.com/pages/environment-variables-for-web-apps/>`__):
-
-    .. code-block:: python
+  (see also `<https://help.pythonanywhere.com/pages/environment-variables-for-web-apps/>`__)::
 
         from dotenv import load_dotenv
         load_dotenv()
@@ -290,9 +291,18 @@ update from version Vx.x.xx to Vx.x.yy on pythonanywhere
         grm commit
         grm push
         grm request
+        grm deploy LATEST
         grm release LATEST
 
-    (add :code:`-f -u ae-group` to :code:`grm request` if you don't use a forked repository)
+    .. hint::
+        use the grm options --domain
+
+    .. note::
+        the :code:`grm deploy WORKTREE` command can be run at any time (even before :code:`grm prepare`) e.g. to deploy
+        unstaged/untracked changes to your test web server. only directly after the execution of the
+        :code:`grm release` there will be no deployable changes.
+
+    .. hint:: add :code:`--force --user ae-group` to :code:`grm request` if you don't use a forked repository.
 
 * to backup the last version and db, open bash console and run from the home directory (~):
 
