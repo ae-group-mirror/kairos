@@ -3,7 +3,7 @@ import os
 
 from ae.base import TESTS_FOLDER                # type: ignore
 
-from kairos import __version__ as kairos_package_version, __doc__ as kairos_doc_string
+from kairos import __version__ as kairos_project_version, __doc__ as kairos_doc_string
 from kairos.management.commands import members_upserter
 from kairos.templatetags.kairos_tags import flag_icon, full_name
 
@@ -22,8 +22,8 @@ from kairos.wsgi import application as wsgi_app
 class TestInit:
     def test_version(self):
         """ test existence of package version. """
-        assert isinstance(kairos_package_version, str)
-        assert kairos_package_version.count(".") == 2
+        assert isinstance(kairos_project_version, str)
+        assert kairos_project_version.count(".") == 2
 
     def test_docstring(self):
         """ test existence of package docstring. """
