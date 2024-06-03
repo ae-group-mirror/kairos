@@ -1,3 +1,4 @@
+ae_base
 ae_django_utils
 ae_notify
 django-cms>=3.8,<3.9
@@ -21,7 +22,6 @@ django-crispy-forms<2.0     # bootstrap 4 will get removed in 2.0
 easy_thumbnails
 html5lib>=1.0.1
 Pillow>=3.0
-python-dotenv
 pytz
 requests
 six

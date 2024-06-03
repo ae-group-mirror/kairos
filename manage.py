@@ -3,9 +3,9 @@
 import os
 import sys
 
-from dotenv import load_dotenv
+from ae.base import load_dotenvs                        # type: ignore
 
-load_dotenv()
+load_dotenvs()
 
 
 def main():

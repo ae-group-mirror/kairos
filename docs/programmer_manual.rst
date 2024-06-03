@@ -260,8 +260,8 @@ as a `guided tour (the eu version)
 * add at the top of your WSGI file (available via the Web tab) the following lines
   (see also `<https://help.pythonanywhere.com/pages/environment-variables-for-web-apps/>`__)::
 
-        from dotenv import load_dotenv
-        load_dotenv()
+        from ae.base import load_dotenvs
+        load_dotenvs()
 
 * add to the virtualenv script at ~/.virtualenvs/kairos-web39/bin/postactivate the following line (and Save it):
 

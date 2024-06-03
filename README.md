@@ -2,7 +2,7 @@
 
 this is a django CMS website project made for the
 [Non-profit Money-less, Time, Goods and Rental Exchange Association in La Gomera / Canary Islands](
-https://kairos-gomera.org/).
+https://kairosgomera.eu.pythonanywhere.com/).
 
 this website got initially created with WordPress/Elementor. later it got migrated with this project to Django CMS
 using [JetBrains PyCharm](https://www.jetbrains.com/pycharm/), the fantastic and IMO world's best Python IDE.

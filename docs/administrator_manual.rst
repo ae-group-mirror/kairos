@@ -22,7 +22,7 @@ the ``admin toolbar`` gets then displayed at the top of your browser window as a
     :alt: configure administrator language
     :scale: 120 %
 
-the most important menu in the ``admin toolbar`` is the site menu (by default titled as `kairos-gomera.org`):
+the most important menu in the ``admin toolbar`` is the site menu (by default titled as `kairos-gomera.eu`):
 
 .. figure:: img/admin_site_menu.png
     :alt: toolbar site menu
@@ -81,7 +81,7 @@ and some information on how to use our website - an example::
     A warm Welcome to Kairos!
 
     My name is Andi and I look after our website at Kairos, which can be accessed
-    at https://kairos-gomera.org.
+    at https://kairosgomera.eu.pythonanywhere.com.
 
     To authenticate yourself, click on the bust symbol (top right of our website, in the menu).
     Then, in the form that appears, please enter your membership number (___), and in the
@@ -103,7 +103,7 @@ an example of a welcome message in Spanish::
     ¡Bienvenido a Kairos!
 
     Mi nombre es Andi y me ocupo de nuestro sitio web en Kairos,
-    a la que puedes acceder en https://kairos-gomera.org.
+    a la que puedes acceder en https://kairosgomera.eu.pythonanywhere.com.
 
     Para autentificarte, primero haz clic en el símbolo del busto/maniquí
     (en la parte superior derecha de nuestro sitio web, en el menú).
@@ -127,7 +127,7 @@ an example of a welcome message in German::
     Herzlich willkommen zu Kairos!
 
     Mein Name ist Andi und ich kümmere mich bei Kairos um unsere Website,
-    die unter https://kairos-gomera.org erreichbar ist.
+    die unter https://kairosgomera.eu.pythonanywhere.com erreichbar ist.
 
     Zur Authentifizierung klicke zuerst auf das Büste-/Männchen-Symbol
     (oben rechts auf unserer Website, im Menü).
