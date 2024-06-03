@@ -231,13 +231,11 @@ class MembersListView(ListView):
     model = get_user_model()
 
     def get_ordering(self):
-        """Return the field or fields to use for ordering the queryset."""
+        """ return the field or fields to use for ordering the queryset. """
         return self.request.GET.get('orderBy', 'member_int')
 
     def get_queryset(self):
-        """ select members hiding admins """
-        # members = self.model.objects.filter(is_staff=False).annotate(order_field=Cast('username', IntegerField()))
-        # return members.order_by('order_field')
+        """ select members hiding admins. """
         self.queryset = self.model.objects.filter(is_staff=False).annotate(member_int=Cast('username', IntegerField()))
         return super().get_queryset()
 

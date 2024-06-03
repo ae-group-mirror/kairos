@@ -1,12 +1,13 @@
 import os
 import sys
-from dotenv import load_dotenv
+
+from ae.base import load_dotenvs                        # type: ignore
 
 path = '/home/kairosgomera/kairos'
 if path not in sys.path:
     sys.path.append(path)
 
-load_dotenv()
+load_dotenvs()
 
 os.environ['DJANGO_SETTINGS_MODULE'] = 'kairos.settings'
 

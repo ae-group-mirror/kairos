@@ -3,6 +3,29 @@ website for barter rings to communicate, exchange and share goods and time
 ==========================================================================
 
 
+useful database queries
+_______________________
+
+-- search for text in texts
+SELECT body FROM djangocms_text_ckeditor_text
+ WHERE body LIKE '%kairos-gomera.org%'
+UNION ALL
+SELECT title FROM cms_title
+ WHERE title LIKE '%kairos-gomera.org%'
+
+
+--SELECT reverse_id, language, slug, path, cms_page.id as "PageId", node_id, title, menu_title
+--  FROM cms_title LEFT OUTER JOIN cms_page ON cms_title.page_id = cms_page.id
+--  ORDER BY reverse_id, language, slug, path
+
+-- UPDATE django_content_type SET app_label='mbr_announcements' WHERE app_label='mbr_exchanges';
+-- UPDATE django_migrations SET app='mbr_announcements' WHERE app='mbr_exchanges';
+-- SELECT * from django_migrations where app = 'mbr_exchanges'
+-- ALTER TABLE mbr_exchanges_memberannouncement RENAME TO mbr_announcements_memberannouncement
+-- delete from django_migrations -- 176 rows affected
+-- ALTER TABLE mbr_messages_membermessages RENAME TO mbr_messages_membermessage
+
+
 TODO:
 -----
 
@@ -63,4 +86,4 @@ TODO:
 
 """
 
-__version__ = '0.3.100'
+__version__ = '0.3.101'

@@ -35,11 +35,11 @@ from django.db.transaction import atomic                                # type: 
 from django.contrib.auth import get_user_model                          # type: ignore
 from django.contrib.auth.hashers import make_password                   # type: ignore
 
-from dotenv import load_dotenv
+from ae.base import load_dotenvs                                        # type: ignore
 
 # prepare django apps/env in order to import create_page_user() and the models from mbr_announcements and default
 # .. value of the command argument for the CSV filename to import (env var MEMBERS_DATA_FILE_PATH).
-load_dotenv()           # get import file paths from environment vars in .env file if not declared in local OS shell
+load_dotenvs()          # get import file paths from environment vars in .env file if not declared in local OS shell
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'kairos.settings')
 django.setup()
 

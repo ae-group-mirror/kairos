@@ -8,9 +8,10 @@ import os
 
 from pathlib import Path
 from django.contrib.messages import constants as messages               # type: ignore
-from dotenv import load_dotenv
 
-load_dotenv()
+from ae.base import load_dotenvs                                        # type: ignore
+
+load_dotenvs()
 
 
 DATA_DIR = os.path.dirname(os.path.dirname(__file__))
@@ -25,7 +26,8 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'f!toczfj-qv(60j0nn-n7-ok@@zl7q
 
 THUMBNAIL_DEBUG = DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
 
-ALLOWED_HOSTS = ['kairos-gomera.org',
+ALLOWED_HOSTS = ['kairos-gomera.eu',
+                 'kairos-gomera.org',
                  'www.kairos-gomera.org',
                  'kairosgomera.eu.pythonanywhere.com',
                  'pythonanywhere.com',
