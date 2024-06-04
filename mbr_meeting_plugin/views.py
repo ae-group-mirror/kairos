@@ -1,5 +1,6 @@
 """ view to add a new member meeting text. """
 from django.conf import settings                                    # type: ignore
+from django.http import HttpRequest                                 # type: ignore
 from django.shortcuts import redirect                               # type: ignore
 from django.utils.translation import override                       # type: ignore
 from django.views import View                                       # type: ignore
@@ -16,7 +17,7 @@ MBR_MEET_ANCHOR_ID_PREFIX = 'MMeetAIdP'
 class MemberMeetingAddView(View):
     """ add new member meeting with text block, language, author, created date. """
     @staticmethod
-    def post(request, *_args, **_kwargs):
+    def post(request: HttpRequest, *_args, **_kwargs):
         """ form post to add new member meeting text into the database. """
         current_user = request.user
         updated_languages = []
@@ -31,7 +32,7 @@ class MemberMeetingAddView(View):
                 updated_languages.append(lang)
 
             with override(lang):
-                send_chg_notif('meeting', [updated_text], current_user,
+                send_chg_notif('meeting', [updated_text], current_user, request,
                                notify_members=request.POST.get(lang + '_notify') == 'on')
 
         return redirect(request.META.get('HTTP_REFERER', '/') + '#' + MBR_MEET_ANCHOR_ID_PREFIX
