@@ -1,11 +1,12 @@
 """ announcements views. """
 import datetime
 
+from typing import Any, Optional
 from urllib.parse import urlparse
 
 from django.contrib.auth.models import User                             # type: ignore
 from django.db.models import Q                                          # type: ignore
-from django.http import HttpResponseRedirect                            # type: ignore
+from django.http import HttpRequest, HttpResponseRedirect               # type: ignore
 from django.urls import reverse                                         # type: ignore
 from django.utils import timezone                                       # type: ignore
 from django.utils.text import slugify                                   # type: ignore
@@ -23,14 +24,15 @@ EXC_ADD_MARKER = 'EmptyMemberAnnouncement'
 EXC_ANCHOR_ID_PREFIX = "MAnnAIdP"
 
 
-def check_change_notification(log_desc: str, rec: MemberAnnouncement, current_user: User,
-                              chk_desc: str = "", url: str = "", notify_members=True):
+def check_change_notification(log_desc: str, rec: MemberAnnouncement, current_user: User, request: HttpRequest,
+                              chk_desc: str = "", url: str = "", notify_members: Optional[bool] = True):
     """ check changes on MemberAnnouncement record and send notifications if yes.
 
     :param log_desc:            announcement description text to be logged/send-in-notification, which is on update the
                                 new one and on deletion the actual one.
     :param rec:                 added/updated/deleted announcement record data (author, category and action).
     :param current_user:        record of current user.
+    :param request:             http request, needed for error notification.
     :param chk_desc:            old announcement description text on update, unspecified or "" on deletion.
     :param url:                 absolute url to show the announcement (unspecified or "" on deletion).
     :param notify_members:      pass False to not send notifications to all members (only send to MCN_LOGGERS).
@@ -40,11 +42,11 @@ def check_change_notification(log_desc: str, rec: MemberAnnouncement, current_us
             item = _("{ma_cat_name}-{ma_action}-announcement").format(ma_cat_name=rec.ma_announce_category.ac_name,
                                                                       ma_action=rec.ma_action)
             mode = 'deleted' if chk_desc == "" else 'added' if EXC_ADD_MARKER in chk_desc else 'updated'
-            send_chg_notif(mode, [log_desc], current_user, owner=rec.ma_user, item=item, url=url,
-                           notify_members=notify_members)
+            send_chg_notif(mode, [log_desc], current_user, request,
+                           owner=rec.ma_user, item=item, url=url, notify_members=notify_members)
 
 
-def extend_context(context, request, **kwargs):
+def extend_context(context: dict[str, Any], request: HttpRequest, **kwargs):
     """ extend context for view and plugin (bundled here to avoid redundancies) """
     context['EXC_ADD_MARKER'] = EXC_ADD_MARKER
     context['EXC_CAT_ACT_SEP'] = EXC_CAT_ACT_SEP
@@ -58,7 +60,7 @@ def extend_context(context, request, **kwargs):
             user_cat_acts.append(ma_object.ma_announce_category.ac_name + EXC_CAT_ACT_SEP + ma_object.ma_action)
 
 
-def get_queryset(request):
+def get_queryset(request: HttpRequest):
     """ get full/filtered queryset of announcements/objects for view and plugin, bundled here to avoid redundancies. """
     current_user = request.user
     obj_list = MemberAnnouncement.objects                               # pylint: disable=no-member # false positive
@@ -107,10 +109,10 @@ class AnnouncementsListView(ListView):
         """ filter by currently selected language and order by category-name, action and newest changes first. """
         return get_queryset(self.request)
 
-    def post(self, request, *_args, **kwargs):
+    def post(self, request: HttpRequest, *_args, **kwargs):
         """ handle member announcements add, delete and change of description. """
         current_user = request.user
-        ma_id: int = kwargs.get('id')
+        ma_id: Optional[int] = kwargs.get('id')
         if not ma_id:
             cat_name, ma_action, ma_user = kwargs['cat'], kwargs['act'], current_user
             # pylint: disable=no-member # false positive .objects
@@ -138,7 +140,7 @@ class AnnouncementsListView(ListView):
                     ma_id = 0
                     url = reverse('announcements-list')
                 if EXC_ADD_MARKER not in (desc := del_rec.ma_description) and desc.strip():
-                    check_change_notification(desc, del_rec, current_user, notify_members=notify_members)
+                    check_change_notification(desc, del_rec, current_user, request, notify_members=notify_members)
                 del_rec.delete()
 
             else:  # update
@@ -150,7 +152,7 @@ class AnnouncementsListView(ListView):
                     upd_rec.ma_description = new_desc
                     upd_rec.save()
                     check_change_notification(
-                        new_desc, upd_rec, current_user,
+                        new_desc, upd_rec, current_user, request,
                         chk_desc=old_desc,
                         url=set_url_part(request.build_absolute_uri(url), EXC_ANCHOR_ID_PREFIX + str(ma_id)),
                         notify_members=notify_members)

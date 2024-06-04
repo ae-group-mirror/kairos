@@ -3,13 +3,15 @@ import os
 
 from typing import Iterable, Optional
 
+from django.contrib import messages                             # type: ignore
 from django.contrib.auth.models import User                     # type: ignore
+from django.http import HttpRequest                             # type: ignore
 from django.utils.translation import gettext as _               # type: ignore
 
 from ae.notify import Notifications                             # type: ignore
 
 
-def member_full_name(member_rec) -> str:
+def member_full_name(member_rec: User) -> str:
     """ return the full and unique display-name of a member.
 
     :param member_rec:          member user record.
@@ -28,7 +30,7 @@ notification_service = Notifications(
 )
 
 
-def send_chg_notif(mode: str, changes: Iterable[str], current_user: User,
+def send_chg_notif(mode: str, changes: Iterable[str], current_user: User, request: HttpRequest,
                    owner: Optional[User] = None, item: str = "", url: str = "", subject: Optional[str] = None,
                    notify_members: Optional[bool] = True):
     """ send out change notifications of meeting/data-changes to log (MCN_LOGGERS) and all members (MCN_RECEIVERS).
@@ -36,6 +38,7 @@ def send_chg_notif(mode: str, changes: Iterable[str], current_user: User,
     :param mode:                data item change type: 'added', 'updated' or 'deleted' or 'meeting' for member meetings.
     :param changes:             list/tuple of changes done to the data item / meeting text.
     :param current_user:        user record of the authenticated user (current user or admin).
+    :param request:             http request, needed for error notification.
     :param owner:               data item owner user record, current user or None (specifying current user as modifier).
     :param item:                name/description of the changed item (ignored if mode == 'meeting').
     :param url:                 absolute url to show data item (ignored/not-used if mode in ('deleted', 'meeting')).
@@ -60,7 +63,7 @@ def send_chg_notif(mode: str, changes: Iterable[str], current_user: User,
     msg = _(msg).format(owner=member_full_name(owner) if owner else username, item=item, url=url, mode=mode)
 
     if not owner or username != owner.username:
-        msg += " (" + _("by {admin}").format(admin=username) + ")"
+        msg += " (" + _("by {admin}").format(admin=member_full_name(current_user)) + ")"
 
     for change in changes:
         msg += f"<br><br>{change}"
@@ -69,3 +72,4 @@ def send_chg_notif(mode: str, changes: Iterable[str], current_user: User,
         err_msg = notification_service.send_notification(msg, change_receiver, subject)
         if err_msg:
             print(f"***   send_chg_notif() error with message '{msg}' to '{change_receiver}': {err_msg}")
+            messages.error(request, err_msg)

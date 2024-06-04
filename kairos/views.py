@@ -4,11 +4,12 @@ from typing import Any, Optional
 
 from django.contrib import messages                                             # type: ignore
 from django.contrib.auth import get_user_model                                  # type: ignore
-from django.contrib.auth.models import Group                                    # type: ignore # noqa: E402
+from django.contrib.auth.models import Group, User                              # type: ignore # noqa: E402
 from django.contrib.auth.tokens import PasswordResetTokenGenerator              # type: ignore
 from django.contrib.auth.views import LoginView                                 # type: ignore
 from django.db.models import IntegerField, Q                                    # type: ignore
 from django.db.models.functions import Cast                                     # type: ignore
+from django.http import HttpRequest                                             # type: ignore
 from django.shortcuts import render, redirect                                   # type: ignore
 from django.template.loader import render_to_string                             # type: ignore
 from django.urls import reverse                                                 # type: ignore
@@ -36,7 +37,7 @@ class _MemberSignupTokenGenerator(PasswordResetTokenGenerator):
 _member_signup_token = _MemberSignupTokenGenerator()
 
 
-def _duplicate_members(username: str, phone: str, email: str, exclude_pk: int = 0):
+def _duplicate_members(username: str, phone: str, email: str, exclude_pk: int = 0) -> list[User]:
     dup_filter = Q(pk__in=[])   # https://forum.djangoproject.com/t/improving-q-objects-with-true-false-and-none/851
     if username:
         dup_filter |= Q(username=username)
@@ -48,7 +49,8 @@ def _duplicate_members(username: str, phone: str, email: str, exclude_pk: int = 
     return get_user_model().objects.exclude(Q(pk=exclude_pk) | Q(is_staff=True)).filter(dup_filter)
 
 
-def _dup_member_messages(dup_members, request, msg_prefix: str, username: str, phone: str, email: str) -> bool:
+def _dup_member_messages(dup_members: list[User], request: HttpRequest,
+                         msg_prefix: str, username: str, phone: str, email: str) -> bool:
     for dup_mbr in dup_members or []:
         messages.error(request, f"{msg_prefix}: " + _("Member data duplicate error(s) with {name}:").format(
             name=member_full_name(dup_mbr)))
@@ -62,7 +64,7 @@ def _dup_member_messages(dup_members, request, msg_prefix: str, username: str, p
     return bool(dup_members)
 
 
-def _activate_member(member_pk: int, request, token: Optional[str] = None):
+def _activate_member(member_pk: int, request: HttpRequest, token: Optional[str] = None) -> tuple[bool, User, str]:
     """ activate member account identified by member_pk, returning activation status, member record and msg prefix. """
     user_model = get_user_model()
     username = "?"
@@ -78,7 +80,7 @@ def _activate_member(member_pk: int, request, token: Optional[str] = None):
     msg_prefix = _("Admission Fee Payment Confirmation")
     activated = False
 
-    if not member_rec:
+    if not member_rec or not dup_members:
         messages.error(request, f"{msg_prefix}: " + _("Invalid member ids {}!").format(str(member_pk) + "/" + username))
     elif token and not _member_signup_token.check_token(member_rec, token):
         messages.error(request, f"{msg_prefix}: " + _("Registration {} expired error!").format(token))
@@ -99,7 +101,7 @@ def _activate_member(member_pk: int, request, token: Optional[str] = None):
             mm_public=False,
         )
         url = reverse('message-show', kwargs={'id': rec.pk}) + '#' + MSG_ANCHOR_ID_PREFIX + str(rec.pk)
-        send_chg_notif('added', [rec.mm_text], current_user,
+        send_chg_notif('added', [rec.mm_text], current_user, request,
                        owner=current_user, item=_("private message"), url=request.build_absolute_uri(url))
 
         activated = True
@@ -107,7 +109,7 @@ def _activate_member(member_pk: int, request, token: Optional[str] = None):
     return activated, member_rec, msg_prefix
 
 
-def _activate_and_confirm_member(member_pk: int, request, token: Optional[str] = None):
+def _activate_and_confirm_member(member_pk: int, request: HttpRequest, token: Optional[str] = None):
     activated, member_rec, subject_prefix = _activate_member(member_pk, request, token)
     if activated:
         url = request.build_absolute_uri(reverse('login'))
@@ -121,7 +123,7 @@ def _activate_and_confirm_member(member_pk: int, request, token: Optional[str] =
     return redirect(reverse('members-list') + ('#' + member_rec.username if activated else ""))
 
 
-def signup_email_confirm(request, key: str, token: str):
+def signup_email_confirm(request: HttpRequest, key: str, token: str):
     """ view from link in signup confirmation email to check. """
     user_model = get_user_model()
     try:
@@ -147,13 +149,13 @@ def signup_email_confirm(request, key: str, token: str):
                                    {'admin_name': admin_name, 'member': member_rec, 'act_url': url, 'mbr_url': mbr_url})
             err_msg = notification_service.send_notification(msg, admin_data, _("Admission Fee Payment Confirmation"))
             if err_msg:
-                messages.warning(request, _("Message-Send-Error to '{admin}' on sign-up of '{name}': {err_msg}").format(
+                messages.error(request, _("Message-Send-Error to '{admin}' on sign-up of '{name}': {err_msg}").format(
                     admin=f"{admin_name} ({admin_addr.split(':')[0]})", name=member_rec.first_name, err_msg=err_msg))
 
     return render(request, 'registration/email_verification.html', {'member': member_rec})
 
 
-def signup_paid_confirm(request, keys: str, token: str):
+def signup_paid_confirm(request: HttpRequest, keys: str, token: str):
     """ confirmation of signup admin that the new signup member has paid. """
     admin_name, member_key = force_str(urlsafe_base64_decode(keys)).split(',')
     if not request.user.is_authenticated or member_full_name(request.user) != admin_name:
@@ -170,12 +172,12 @@ class MemberEmailSignupView(View):
     form_class = MemberEmailSignupForm
     template_name = 'registration/signup_form.html'
 
-    def get(self, request, *_args, **_kwargs):
+    def get(self, request: HttpRequest, *_args, **_kwargs):
         """ GET request displaying empty form. """
         form = self.form_class()
         return render(request, self.template_name, {'form': form})
 
-    def post(self, request, *_args, **_kwargs):
+    def post(self, request: HttpRequest, *_args, **_kwargs):
         """ POST request from signup form submitted by new member. """
         form = self.form_class(request.POST)
 
@@ -240,7 +242,7 @@ class MembersListView(ListView):
         return super().get_queryset()
 
     @staticmethod
-    def post(request, *_args, **_kwargs):
+    def post(request: HttpRequest, *_args, **_kwargs):
         """ activate member. """
         member_pk = int(request.POST.get('activate'))
         return _activate_and_confirm_member(member_pk, request)

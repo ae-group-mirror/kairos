@@ -1,12 +1,13 @@
 """ member messages views """
 import datetime
 import re
-from typing import Optional
+
+from typing import Any, Optional
 from urllib.parse import urlparse
 
 from django.contrib.auth.models import User                     # type: ignore
 from django.db.models import Q                                  # type: ignore
-from django.http import HttpResponseRedirect                    # type: ignore
+from django.http import HttpRequest, HttpResponseRedirect       # type: ignore
 from django.urls import reverse                                 # type: ignore
 from django.utils.translation import gettext as _               # type: ignore
 from django.views.generic import ListView                       # type: ignore
@@ -25,7 +26,7 @@ MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
 
 def check_change_notification(old_public: bool, old_expired: Optional[datetime.date], old_text: str,
                               new_public: bool, new_expired: Optional[datetime.date], new_text: str,
-                              current_user: User, author: User, url: str, notify_members: bool):
+                              current_user: User, author: User, url: str, notify_members: bool, request: HttpRequest):
     """ check for changes and if yes then send notifications to receivers.
 
     :param old_public:          old publication status of message.
@@ -38,6 +39,7 @@ def check_change_notification(old_public: bool, old_expired: Optional[datetime.d
     :param author:              user record of message author.
     :param url:                 absolute url to show the changed message on the website.
     :param notify_members:      pass False to not send notifications to all members (only send to MCN_LOGGERS).
+    :param request:             http request, needed for error notification.
     """
     action = 'added' if MSG_ADD_MARKER in old_text else 'updated'
     changes = []
@@ -66,10 +68,11 @@ def check_change_notification(old_public: bool, old_expired: Optional[datetime.d
             changes.append(new_text)
 
     if changes or not notify_members:
-        send_chg_notif(action, changes, current_user, owner=author, item=item, url=url, notify_members=notify_members)
+        send_chg_notif(action, changes, current_user, request,
+                       owner=author, item=item, url=url, notify_members=notify_members)
 
 
-def extend_context(context, request, **kwargs):
+def extend_context(context: dict[str, Any], request: HttpRequest, **kwargs):
     """ extend context for view and plugin (to avoid redundancies) """
     context['MSG_ADD_MARKER'] = MSG_ADD_MARKER
     context['MSG_ANCHOR_ID_PREFIX'] = MSG_ANCHOR_ID_PREFIX
@@ -77,7 +80,7 @@ def extend_context(context, request, **kwargs):
     context['url_kwargs'] = kwargs
 
 
-def get_queryset(request):
+def get_queryset(request: HttpRequest):
     """ get queryset of all objects for view and plugin (to avoid redundancies). """
     current_user = request.user
     obj_list = MemberMessage.objects                            # pylint: disable=no-member # false positive
@@ -102,10 +105,10 @@ class MemberMessageListView(ListView):
         """ filter by currently selected language and order by category-name, action and newest changes first. """
         return get_queryset(self.request)
 
-    def post(self, request, *_args, **kwargs):
+    def post(self, request: HttpRequest, *_args, **kwargs):
         """ handle member message edit. """
         current_user = request.user
-        mm_id: int = kwargs.get('id')
+        mm_id: Optional[int] = kwargs.get('id')
         if not mm_id:   # action == 'add'
             row = MemberMessage.objects.create(                     # pylint: disable=no-member # false positive
                 mm_author=current_user,
@@ -127,7 +130,8 @@ class MemberMessageListView(ListView):
                     mm_id = 0
                     url = reverse('messages-list')
                 if MSG_ADD_MARKER not in (txt := rec.mm_text) and txt.strip():
-                    send_chg_notif('deleted', ([f"- {rec.mm_expired}"] if rec.mm_expired else []) + [txt], current_user,
+                    send_chg_notif('deleted', ([f"- {rec.mm_expired}"] if rec.mm_expired else []) + [txt],
+                                   current_user, request,
                                    owner=rec.mm_author,
                                    item=_("public message") if rec.mm_public else _("private message"),
                                    notify_members=notify_members)
@@ -150,7 +154,7 @@ class MemberMessageListView(ListView):
                         new_public, new_expired, new_text,
                         current_user, rec.mm_author,
                         set_url_part(request.build_absolute_uri(url), MSG_ANCHOR_ID_PREFIX + str(mm_id)),
-                        notify_members)
+                        notify_members, request)
 
         url = set_url_part(url, MSG_ANCHOR_ID_PREFIX + str(mm_id), urlparse(request.META.get('HTTP_REFERER')).query)
 
