@@ -1,4 +1,6 @@
 """ add flag icons to your templates. """
+from typing import Union
+
 from django import template                                     # type: ignore
 from django.contrib.auth import get_user_model                  # type: ignore
 from django.contrib.auth.models import User                     # type: ignore
@@ -23,7 +25,7 @@ def flag_icon(language: str) -> str:
 
 
 @register.simple_tag
-def full_name(member_rec_or_pk: User) -> str:
+def full_name(member_rec_or_pk: Union[User, int]) -> str:
     """ return the full and unique name of a member.
 
     :param member_rec_or_pk:    member user record or the primary key of the user record.
