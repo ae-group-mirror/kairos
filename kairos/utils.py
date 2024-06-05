@@ -1,17 +1,18 @@
 """ helpers to show member name and to process notifications on change of member messages/announcements. """
 import os
 
-from typing import Iterable, Optional
+from typing import Iterable, Optional, Union
 
 from django.contrib import messages                             # type: ignore
 from django.contrib.auth.models import User                     # type: ignore
+from django.db import models                                    # type: ignore
 from django.http import HttpRequest                             # type: ignore
 from django.utils.translation import gettext as _               # type: ignore
 
 from ae.notify import Notifications                             # type: ignore
 
 
-def member_full_name(member_rec: User) -> str:
+def member_full_name(member_rec: Union[User, models.ForeignKey]) -> str:
     """ return the full and unique display-name of a member.
 
     :param member_rec:          member user record.

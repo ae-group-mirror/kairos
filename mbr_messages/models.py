@@ -14,7 +14,7 @@ class MemberMessage(models.Model):
     mm_created = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        # noinspection PyUnresolvedReferences
+        # used as record title in django admin views/lists
         return (f"{self.__class__.__name__}@{member_full_name(self.mm_author)}"
                 + (f"->{self.mm_expired}" if self.mm_expired else "")
                 + (" (public)" if self.mm_public else "")

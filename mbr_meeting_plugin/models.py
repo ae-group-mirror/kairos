@@ -1,8 +1,5 @@
 """ member meetings model """
-from typing import cast
-
 from django.conf import settings                                # type: ignore
-from django.contrib.auth.models import User                     # type: ignore
 from django.db import models                                    # type: ignore
 
 from kairos.utils import member_full_name
@@ -16,8 +13,7 @@ class MemberMeeting(models.Model):
     mt_created = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        # passing self.mt_author to member_full_name() results in
-        # .. AttributeError: 'ForwardManyToOneDescriptor' object has no attribute 'username'
+        # used as record title in django admin views/lists
         return (f"{self.__class__.__name__}-{self.mt_created}={self.mt_language}"
-                f"@{member_full_name(cast(User, self.mt_author))}"
+                f"@{member_full_name(self.mt_author)}"
                 f":{self.mt_text}")
