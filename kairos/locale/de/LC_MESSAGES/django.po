@@ -263,6 +263,9 @@ msgstr "Ablaufdatum {old_expired} entfernt"
 msgid "changed expiry date from {old_expired} to {new_expired}"
 msgstr "Ablaufdatum geändert von {old_expired} nach {new_expired}"
 
+msgid "changed language from {old_lang} to {new_lang}"
+msgstr "Sprache geändert von {old_lang} nach {new_lang}"
+
 #. Translators: for member/admin notifications, used in kairos/utils.py and membermeetings_plugin.html
 msgid "Notify members"
 msgstr "Mitglieder benachrichtigen"
@@ -288,3 +291,9 @@ msgstr "<i>{item}</i> von {owner} wurde gelöscht"
 
 msgid "<i>Member Meeting</i> notification"
 msgstr "<i>Mitglieder-Treffen</i>-Benachrichtigung"
+
+msgid "Hide Member Language Content"
+msgstr "Mitgliedsbeiträge in dieser Sprache verbergen"
+
+msgid "Show Member Language Content"
+msgstr "Mitgliedsbeiträge in dieser Sprache anzeigen"

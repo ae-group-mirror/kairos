@@ -7,6 +7,7 @@ from cms.plugin_pool import plugin_pool                             # type: igno
 
 from ae.django_utils import requested_language                      # type: ignore
 
+from kairos.middleware import HIDDEN_LANG_SESSION_KEY
 from mbr_meeting_plugin.models import MemberMeeting
 from mbr_meeting_plugin.views import MBR_MEET_ANCHOR_ID_PREFIX
 
@@ -24,10 +25,11 @@ class MemberMeetingsPlugin(CMSPluginBase):
 
         context['MBR_MEET_ANCHOR_ID_PREFIX'] = MBR_MEET_ANCHOR_ID_PREFIX
         context['mt_texts'] = mtt = {}
+        hidden_languages = context['request'].session[HIDDEN_LANG_SESSION_KEY]
         for lang, _lang_name in settings.LANGUAGES:
-            # pylint: disable-next=no-member # false positive for .objects
-            mts = MemberMeeting.objects.filter(mt_language=lang).order_by('-mt_created').first()
-            mtt[lang] = mts.mt_text if mts else ""
+            if lang not in hidden_languages:
+                mts = MemberMeeting.objects.filter(mt_language=lang).order_by('-mt_created').first()
+                mtt[lang] = mts.mt_text if mts else ""
         context['mt_lang_text'] = mtt[requested_language()]
 
         return context

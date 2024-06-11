@@ -221,7 +221,7 @@ association.
       - Menü-name
       - menu title
       - nombre de menu
-    * - 0
+    * - 0_hl
       - home (/)
       - Startseite
       - Home
@@ -241,17 +241,17 @@ association.
       - Philosophie
       - Philosophy
       - Filosofía
-    * - 70
+    * - 70_hl
       - announcements
       - Inserate
       - Announcements
       - Anuncios
-    * - 90
+    * - 90_hl
       - messages
       - Mitteilungen
       - Messages
       - Mensajes
-    * - 120
+    * - 96
       - mbr-list (members/list)
       - Mitglieder
       - Members
@@ -276,6 +276,19 @@ association.
       - Datenschutzerklärung
       - Privacy policy
       - Política de privacidad
+
+
+every cms page provides an attrbute `reverse_id` that can be specified in the admin user interface by
+an administrator in the ``ID`` field of the ``Advanced Settings`` of each cms page.
+
+the string value of this `reverse_id` has to be unique, and gets used to order the pages in the menu.
+
+adding the suffix marker ``_hl`` (hideable languages) to the reverse id of a cms page will display
+extra buttons in the navigation bar, to allow the user to hide member content in other/extra languages.
+
+in the above table the home page, as well as the member announcements and member messages pages are
+having this reverse id suffix because these pages can contain member content in other languages apart from
+the selected language.
 
 
 page content plug-ins

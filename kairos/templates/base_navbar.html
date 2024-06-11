@@ -19,16 +19,36 @@
               {% endif %}{% endwith %}{% endfor %}
             </div>
         </div>
-        <div class="order-2 mx-auto w-100 justify-content-center">
+      {% if request.session.page_has_hideable_mbr_languages %}
+        <div class="order-2 collapse navbar-collapse navMultiCollapse justify-content-start align-self-center"
+             id="mbrLangs">
+          {% for flt in LANGUAGES %}{% with clc=LANGUAGE_CODE fls=flt.0|slice:':2' %}{% if clc != fls %}
+            <a class="nav-link btn btn-floating btn-lg text-white p-0 m-0
+                      {% if fls not in request.session.hidden_mbr_languages %}shadow ae-glow-gold{% endif %}"
+               href="{% if fls in request.session.hidden_mbr_languages %}{% url 'member-lang-show' fls %}
+                     {% else %}{% url 'member-lang-hide' fls %}{% endif %}"
+               title="{% if fls in request.session.hidden_mbr_languages %}{% translate "Show Member Language Content" %}
+                      {% else %}{% translate "Hide Member Language Content" %}{% endif %}"
+               style="font-size: {% if fls in request.session.hidden_mbr_languages %}0.87{% else %}1.09{% endif %}rem">
+                <span class="fa-stack">
+                    <i class="{% flag_icon fls %}"></i>
+                    <i class="fa fa-2xs fa-stack-1x fa-user-group"></i>
+                </span>
+            </a>
+          {% endif %}{% endwith %}{% endfor %}
+        </div>
+      {% endif %}
+        <div class="order-3 mx-auto w-100 justify-content-center">
             <a class="navbar-brand" href="/" title="{% translate "Home" %}">
                 <h1 style="font-size: calc(min(3.9vw, 2.1rem));">{% translate "KairosBrandName" %}</h1></a>
             <button type="button" class="navbar-toggler ae-glow"  {# ae-glow needed in button AND span #}
                     title="{% translate "Menu" %}" data-toggle="collapse" data-target=".navMultiCollapse"
-                    aria-controls="cmsMenu langMenu userMenu" aria-expanded="false" aria-label="toggle navigation">
+                    aria-controls="cmsMenu langMenu mbrLangs userMenu" aria-expanded="false"
+                    aria-label="toggle navigation">
                 <span class="navbar-toggler-icon ae-glow" style="font-size: calc(min(3vw, 0.69rem));"></span>
             </button>
         </div>
-        <div class="order-3 collapse navbar-collapse navMultiCollapse justify-content-end align-self-center"
+        <div class="order-4 collapse navbar-collapse navMultiCollapse justify-content-end align-self-center"
              id="userMenu">
           {% if user.is_authenticated %}
             <a class="nav-link btn btn-floating btn-lg text-white" style="font-size: 0.9rem"

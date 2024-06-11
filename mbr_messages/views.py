@@ -14,8 +14,9 @@ from django.views.generic import ListView                       # type: ignore
 
 from ae.django_utils import set_url_part                        # type: ignore
 
+from kairos.middleware import HIDDEN_LANG_SESSION_KEY
 from kairos.utils import send_chg_notif
-from .models import MemberMessage
+from mbr_messages.models import MemberMessage
 
 
 MSG_ADD_MARKER = "EmptyMemberMessage"
@@ -24,16 +25,18 @@ MSG_ANCHOR_ID_PREFIX = "MMsgAIdP"
 MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
 
 
-def check_change_notification(old_public: bool, old_expired: Optional[datetime.date], old_text: str,
-                              new_public: bool, new_expired: Optional[datetime.date], new_text: str,
+def check_change_notification(old_public: bool, old_expired: Optional[datetime.date], old_lang: str, old_text: str,
+                              new_public: bool, new_expired: Optional[datetime.date], new_lang: str, new_text: str,
                               current_user: User, author: User, url: str, notify_members: bool, request: HttpRequest):
     """ check for changes and if yes then send notifications to receivers.
 
     :param old_public:          old publication status of message.
     :param old_expired:         old message expiry date or None.
+    :param old_lang:            old message language.
     :param old_text:            old message text.
     :param new_public:          new publication status.
     :param new_expired:         new expire date or None.
+    :param new_lang:            new message language.
     :param new_text:            new message text.
     :param current_user:        user record of currently authenticated user.
     :param author:              user record of message author.
@@ -64,6 +67,10 @@ def check_change_notification(old_public: bool, old_expired: Optional[datetime.d
                 changes.append(prefix + _("changed expiry date from {old_expired} to {new_expired}").format(
                     old_expired=old_expired, new_expired=new_expired))
 
+        if old_lang != new_lang:
+            changes.append(prefix + _("changed language from {old_lang} to {new_lang}").format(
+                old_lang=old_lang, new_lang=new_lang))
+
         if old_text != new_text:
             changes.append(new_text)
 
@@ -82,12 +89,17 @@ def extend_context(context: dict[str, Any], request: HttpRequest, **kwargs):
 
 def get_queryset(request: HttpRequest):
     """ get queryset of all objects for view and plugin (to avoid redundancies). """
+    obj_list = MemberMessage.objects
+
     current_user = request.user
-    obj_list = MemberMessage.objects                            # pylint: disable=no-member # false positive
     if current_user.is_anonymous:   # not current_user.is_authenticated (prevent 'AnonymousUser' object is not iterable)
         obj_list = obj_list.exclude(mm_text__contains=MSG_ADD_MARKER).filter(mm_public=True)
     elif not current_user.is_staff:  # only admins are seeing records added/owned by other users
         obj_list = obj_list.exclude(Q(mm_text__contains=MSG_ADD_MARKER) & ~Q(mm_author=current_user))
+
+    if hidden_languages := request.session[HIDDEN_LANG_SESSION_KEY]:
+        obj_list = obj_list.exclude(mm_language__in=hidden_languages)
+
     return obj_list.order_by("-mm_created")
 
 
@@ -110,10 +122,11 @@ class MemberMessageListView(ListView):
         current_user = request.user
         mm_id: Optional[int] = kwargs.get('id')
         if not mm_id:   # action == 'add'
-            row = MemberMessage.objects.create(                     # pylint: disable=no-member # false positive
+            row = MemberMessage.objects.create(
                 mm_author=current_user,
-                mm_text=f"{current_user}@{datetime.datetime.now()}={MSG_ADD_MARKER}",
+                mm_language=request.LANGUAGE_CODE,
                 mm_public=False,
+                mm_text=f"{current_user}@{datetime.datetime.now()}={MSG_ADD_MARKER}",
             )
             mm_id = row.pk
             url = reverse('message-edit', kwargs={'id': mm_id})
@@ -121,7 +134,7 @@ class MemberMessageListView(ListView):
         else:
             notify_members = request.POST.get(f'notify_members_{mm_id}') == 'on'
             if request.path.split("/")[-2] == 'delete':
-                rec = MemberMessage.objects.get(id=mm_id)       # pylint: disable=no-member # false positive
+                rec = MemberMessage.objects.get(id=mm_id)
                 pre_rec = self.get_queryset().filter(mm_created__lt=rec.mm_created).first()
                 if pre_rec:
                     mm_id = pre_rec.pk
@@ -139,19 +152,22 @@ class MemberMessageListView(ListView):
 
             else:   # == 'update'
                 url = reverse('message-show', kwargs={'id': mm_id})
-                rec = MemberMessage.objects.get(id=mm_id)       # pylint: disable=no-member # false positive
-                old_public, old_expired, old_text = rec.mm_public, rec.mm_expired, rec.mm_text
-                new_public, new_expired, new_text = (
+                rec = MemberMessage.objects.get(id=mm_id)
+                old_public, old_expired, old_lang, old_text = (
+                    rec.mm_public, rec.mm_expired, rec.mm_language, rec.mm_text)
+                new_public, new_expired, new_lang, new_text = (
                     request.POST.get('mm_public') == 'on',      # if checked: 'on', None/not-in-POST-dict if unchecked
                     request.POST['mm_expired'] and datetime.date.fromisoformat(request.POST['mm_expired']) or None,
+                    request.POST['mm_language'],
                     request.POST['mm_text'].strip())
 
                 if new_text:    # prevent to wipe the text
-                    rec.mm_public, rec.mm_expired, rec.mm_text = new_public, new_expired, new_text
+                    rec.mm_public, rec.mm_expired, rec.mm_language, rec.mm_text = (
+                        new_public, new_expired, new_lang, new_text)
                     rec.save()
                     check_change_notification(
-                        old_public, old_expired, old_text,
-                        new_public, new_expired, new_text,
+                        old_public, old_expired, old_lang, old_text,
+                        new_public, new_expired, new_lang, new_text,
                         current_user, rec.mm_author,
                         set_url_part(request.build_absolute_uri(url), MSG_ANCHOR_ID_PREFIX + str(mm_id)),
                         notify_members, request)

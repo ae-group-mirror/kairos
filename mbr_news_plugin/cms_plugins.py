@@ -7,6 +7,7 @@ from cms.models.pluginmodel import CMSPlugin                                # ty
 from django.db.models import CharField, F, Q, Value                         # type: ignore
 from django.db.models.functions import Concat                               # type: ignore
 
+from kairos.middleware import HIDDEN_LANG_SESSION_KEY
 from mbr_announcements.models import MemberAnnouncement
 from mbr_announcements.views import EXC_ADD_MARKER, EXC_ANCHOR_ID_PREFIX
 from mbr_messages.models import MemberMessage
@@ -28,24 +29,25 @@ class MemberNewsPlugin(CMSPluginBase):
         """ add object_list to context """
         context = super().render(context, instance, placeholder)
 
-        # pylint: disable-next=no-member # false positive with .objects
-        mes = MemberAnnouncement.objects.filter(~Q(ma_description__contains=EXC_ADD_MARKER))  # filter(~Q.. == exclude(Q
+        hidden_languages = context['request'].session[HIDDEN_LANG_SESSION_KEY]
+
+        mes = MemberAnnouncement.objects \
+            .exclude(Q(ma_language__in=hidden_languages) | Q(ma_description__contains=EXC_ADD_MARKER))
         mes = mes \
             .annotate(news_id=F('pk'), member_pk=F('ma_user__pk'), phone=F('ma_user__last_name'),
-                      news_date=F('ma_last_updated'),
+                      news_date=F('ma_last_updated'), language=F('ma_language'),
                       description=Concat('ma_action', Value(": "), 'ma_description', output_field=CharField()),
                       cat_name=F('ma_announce_category__ac_name')) \
-            .values('news_id', 'member_pk', 'phone', 'news_date', 'description', 'cat_name')
+            .values('news_id', 'member_pk', 'phone', 'news_date', 'language', 'description', 'cat_name')
 
-        # pylint: disable-next=no-member # false positive
         mms = MemberMessage.objects \
-            .filter(Q(mm_expired__gt=datetime.date.today()) | Q(mm_expired__isnull=True)) \
-            .exclude(Q(mm_text__contains=MSG_ADD_MARKER))
+            .exclude(Q(mm_language__in=hidden_languages) | Q(mm_text__contains=MSG_ADD_MARKER)) \
+            .filter(Q(mm_expired__gt=datetime.date.today()) | Q(mm_expired__isnull=True))
         if not context.get('user').is_authenticated:
             mms = mms.filter(mm_public=True)
         mms = mms \
             .annotate(member_pk=F('mm_author__pk'), cat_name=Value("", output_field=CharField())) \
-            .values('pk', 'mm_author__pk', 'mm_author__last_name', 'mm_created', 'mm_text', 'cat_name')
+            .values('pk', 'mm_author__pk', 'mm_author__last_name', 'mm_created', 'mm_language', 'mm_text', 'cat_name')
 
         context['object_list'] = mes.union(mms).order_by('-news_date')[:9]
         context['EXC_ANCHOR_ID_PREFIX'] = EXC_ANCHOR_ID_PREFIX

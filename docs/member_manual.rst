@@ -41,15 +41,29 @@ website.
 member language
 ===============
 
-this project is by default supporting the three member languages ``english``, ``spanish`` and ``german``. on your first
-visit of this website, it will try to use the language of your device's operating system, or if not supported the
-language will fallback to english.
+the page texts of this website, as well as the messages and announcements content added by members, are multilingual.
+by default the three languages ``english``, ``spanish`` and ``german`` are supported.
 
-visitors and members can switch the current language with the following dropdown buttons, situated at the top left of
-the navigation bar of this website:
+on the first visit of this website, the page texts will be displayed in the language of your device's operating system.
+visitors and members can switch the language of the page texts with the following dropdown button,
+situated at the top left of the navigation bar:
 
 .. figure:: img/navbar_language_selector.png
-    :alt: navigation bar buttons to change/switch the website language
+    :alt: dropdown button to change/switch the language of the page texts
+    :scale: 120 %
+
+on pages that also display content added by members, like the member messages and announcements,
+are appearing extra buttons aside of the current language selector button. use these toggle
+buttons to hide/show member content written in extra languages (apart from the selected page text language).
+if a member content language got hidden then the related toggle button will appear a bit
+smaller and the language flag doesn't show any glow effects.
+
+the following screenshot does show an example of the language dropdown and toggle buttons in the navigation bar,
+where the user selected the spanish page texts (represented by dropdown button with the spanish flag on the left),
+and did hide the member content written in english, still showing the german member content:
+
+.. figure:: img/navbar_hideable_languages.png
+    :alt: page text dropdown button and show/hide member content language toggle buttons
     :scale: 120 %
 
 
@@ -128,6 +142,8 @@ currently chosen language click on the smaller country flag.
 .. |language_filter_radio| image:: img/announcement_language_filter.png
     :scale: 60 %
 
+.. hint:: to only hide announcements in a single :ref:`member language` use toggle buttons in the navigation bar.
+
 to only display the announcements entered by yourself, click on the left button of the radio button group
 |member_filter_radio| shown on the right of the first row.
 
@@ -190,7 +206,9 @@ news box
 
 the scrollable news box (mostly placed at the top of the home CMS page) displays the nine most recent
 news of your association members (the very newest first). this includes newly added or edited and not expired member
-messages and any newly added or updated announcement.
+messages and any newly added or updated member announcements.
+
+.. hint:: use the :ref:`member language` toggle buttons in the navigation bar to hide member content in other languages.
 
 the handle icon |resize_handle|, situated at the bottom right corner of the news box, allows to resize it vertically.
 
