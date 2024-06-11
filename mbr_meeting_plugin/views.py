@@ -24,7 +24,7 @@ class MemberMeetingAddView(View):
         for lang, _lang_name in settings.LANGUAGES:
             updated_text = request.POST.get(lang + '_text')
             if updated_text != request.POST.get(lang + '_old_text'):
-                MemberMeeting.objects.create(                           # pylint: disable=no-member # false positive
+                MemberMeeting.objects.create(
                     mt_author=current_user,
                     mt_language=lang,
                     mt_text=updated_text,

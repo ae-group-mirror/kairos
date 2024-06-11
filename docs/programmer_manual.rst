@@ -184,16 +184,34 @@ CMS page integrity checks can be done with the following query:
 
     SELECT reverse_id, language, slug, path, cms_page.id as "PageId", node_id, title, menu_title
       FROM cms_title LEFT OUTER JOIN cms_page ON cms_title.page_id = cms_page.id
-      ORDER BY reverse_id, language, slug, path
+      ORDER BY reverse_id, language, slug, path;
 
 
 queries to rename a Django app and model:
 
 .. code-block:: sql
 
-    UPDATE django_content_type SET app_label='new_app_name' WHERE app_label='old_app_name';
-    UPDATE django_migrations SET app='new_app_name' WHERE app='old_app_name';
-    ALTER TABLE old_app_name_old_model_name RENAME TO new_app_name_new_model_name
+    UPDATE django_content_type SET app_label = 'new_app_name' WHERE app_label = 'old_app_name';
+    UPDATE django_migrations SET app = 'new_app_name' WHERE app = 'old_app_name';
+    ALTER TABLE old_app_name_old_model_name RENAME TO new_app_name_new_model_name;
+
+
+search for text in cns pages:
+
+.. code-block:: sql
+
+    SELECT body FROM djangocms_text_ckeditor_text
+     WHERE body LIKE '%kairos-gomera.org%'
+    UNION ALL
+    SELECT title FROM cms_title
+     WHERE title LIKE '%kairos-gomera.org%';
+
+
+delete all database migrations:
+
+.. code-block:: sql
+
+    DELETE from django_migrations
 
 
 modules and django apps

@@ -26,7 +26,19 @@
                        class="form-control"
                        title="{% translate "enter the date until this message will be visible in the website news" %}">
             </div>
-            <div class="col-12 col-lg-6 mx-1">
+            <div class="col-12 col-lg-1 mx-1">
+                <label for="message_language"
+                       class="col-form-label font-italic font-weight-lighter" style="font-size: 81%">
+                    {% translate "Language" %}
+                </label>
+                <select id="message_language" name="mm_language" class="form-control" required
+                       title="{% translate "Language" %}">
+                  {% for flt in LANGUAGES %}{% with mlc=msg.mm_language fls=flt.0|slice:':2' %}
+                    <option value="{{ fls }}" {% if mlc == fls %}selected{% endif %}>{{ flt.1 }}</option>
+                  {% endwith %}{% endfor %}
+                </select>
+            </div>
+            <div class="col-12 col-lg-5 mx-1">
                 <label for="message_text"
                        class="col-form-label font-italic font-weight-lighter" style="font-size: 81%">
                     {% translate "Text" %}

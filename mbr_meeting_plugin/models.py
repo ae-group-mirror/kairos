@@ -14,6 +14,9 @@ class MemberMeeting(models.Model):
 
     def __str__(self):
         # used as record title in django admin views/lists
-        return (f"{self.__class__.__name__}-{self.mt_created}={self.mt_language}"
+        return (f"{self.__class__.__name__}"
                 f"@{member_full_name(self.mt_author)}"
-                f":{self.mt_text}")
+                f"={self.mt_language}"
+                f"-{self.mt_created}"
+                f":{self.mt_text}"
+                )

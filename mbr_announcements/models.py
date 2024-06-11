@@ -34,5 +34,11 @@ class MemberAnnouncement(models.Model):
 
     def __str__(self):
         # used as record title in django admin views/lists
-        return f"{self.__class__.__name__}@{member_full_name(self.ma_user)}" \
-               f"/{self.ma_announce_category.ac_name}_{self.ma_action}_{self.ma_language}"
+        return (f"{self.__class__.__name__}"
+                f"@{member_full_name(self.ma_user)}"
+                f"={self.ma_language}"
+                f"-{self.ma_last_updated}"
+                f"/{self.ma_announce_category.ac_name}"
+                f"_{self.ma_action}"
+                f":{self.ma_description}"
+                )

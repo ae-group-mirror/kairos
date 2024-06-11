@@ -20,7 +20,6 @@ from filer.models import Image                                                  
 from filer.management.commands.import_files import FileImporter                 # type: ignore
 from mbr_announcements.models import AnnounceCategory, MemberAnnouncement
 
-# pylint: disable=no-member                 # false positive for .objects
 # pylint: disable=unspecified-encoding      # false positive for open
 # pylint: disable=too-many-locals,invalid-name,too-many-branches,too-many-statements,unused-variable
 

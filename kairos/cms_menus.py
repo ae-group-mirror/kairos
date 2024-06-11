@@ -28,7 +28,7 @@ class SelectionAndOrdering(Modifier):                                           
             elif '/announcements/' in path:
                 _select_node(nodes, 'announcements')
 
-            nodes = list(sorted(nodes, key=lambda _: int(_.attr.get('reverse_id') or _.id)))
+            nodes = list(sorted(nodes, key=lambda _: _.attr.get('reverse_id') or str(_.id)))
 
         return nodes
 

@@ -28,7 +28,7 @@
              title="{{ msg.mm_created }}"
           {% endif %}>
             {% if is_mbr %}
-                <div class="col-4 col-lg-2" title="{{ msg.mm_author.last_name }}" style="overflow: hidden">
+                <div class="col-3 col-lg-2" title="{{ msg.mm_author.last_name }}" style="overflow: hidden">
                     <a href="tel:{{ msg.mm_author.last_name }}"><strong>{% full_name msg.mm_author %}</strong></a>
                 </div>
                 <div class="col-2 col-lg-1">
@@ -36,6 +36,9 @@
                 </div>
                 <div class="col-3 col-lg-2 text-right" style="overflow: hidden">
                     <span>{{ msg.mm_expired|default:"" }}</span>
+                </div>
+                <div class="col-1 col-lg-1">
+                    <span class="{% flag_icon msg.mm_language %}" style="font-size: 1.2rem;"></span>
                 </div>
                 {% if is_mobile and can_chg and user.pk == msg_usr_pk %}
                 <div class="col-3 col-lg-2">
@@ -46,7 +49,7 @@
                 </div>
                 {% endif %}
             {% endif %}
-            <div class="col-12 col-lg-{% if is_mbr %}{% if is_mobile %}5{% else %}7{% endif %}{% else %}12{% endif %}">
+            <div class="col-12 col-lg-{% if is_mbr %}{% if is_mobile %}4{% else %}6{% endif %}{% else %}12{% endif %}">
                 <div class="border-bottom" style="white-space: pre-wrap;">{{ msg.mm_text|linebreaksbr }}</div>
             </div>
         </div>

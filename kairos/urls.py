@@ -15,7 +15,8 @@ from mbr_announcements.views import AnnouncementsListView
 from mbr_meeting_plugin.views import MemberMeetingAddView
 from mbr_messages.views import MemberMessageListView
 from kairos.views import (
-    MemberEmailSignupView, MembersListView, MemberLoginView, signup_email_confirm, signup_paid_confirm)
+    MemberEmailSignupView, MembersListView, MemberLoginView,
+    member_lang_hide, member_lang_show, signup_email_confirm, signup_paid_confirm)
 
 
 admin.autodiscover()
@@ -57,6 +58,9 @@ urlpatterns += i18n_patterns(
     path('messages/show/<int:id>', MemberMessageListView.as_view(), name='message-show'),
 
     path('members/list/', MembersListView.as_view(), name='members-list'),
+
+    path('member_language_hide/<str:lang>/', member_lang_hide, name='member-lang-hide'),
+    path('member_language_show/<str:lang>/', member_lang_show, name='member-lang-show'),
 
     path('', include('cms.urls')),
 )

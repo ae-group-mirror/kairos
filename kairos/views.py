@@ -2,6 +2,7 @@
 import os
 from typing import Any, Optional
 
+from django.conf import settings                                                # type: ignore
 from django.contrib import messages                                             # type: ignore
 from django.contrib.auth import get_user_model                                  # type: ignore
 from django.contrib.auth.models import Group, User                              # type: ignore # noqa: E402
@@ -19,13 +20,40 @@ from django.utils.translation import gettext as _                               
 from django.views.generic import ListView, View                                 # type: ignore
 
 from kairos.forms import MemberEmailSignupForm, MemberLoginForm
+from kairos.middleware import HIDDEN_LANG_SESSION_KEY
 from kairos.utils import member_full_name, notification_service, send_chg_notif
 from mbr_messages.models import MemberMessage
 from mbr_messages.views import MSG_ANCHOR_ID_PREFIX
 
+
 MAX_MEMBER_ID = 999
 SIGNUP_ADMINS = os.environ.get(
     "SIGNUP_ADMINS", "mailto:aecker2@gmail.com=96-Andi,telegram:5294745680=96-Andi").split(',')
+
+
+def _member_lang_toggle(request: HttpRequest, lang: str, show: bool):
+    hidden_languages = request.session[HIDDEN_LANG_SESSION_KEY]
+    last_url = request.META.get('HTTP_REFERER', '/')
+    if show:
+        hidden_languages = [l_ for l_ in hidden_languages if l_ != lang]
+        last_url = last_url.replace("&l=1", "")     # last request.GET.get('l') == '1'
+    else:
+        hidden_languages.append(lang)
+        if "&l=0" in last_url and len(hidden_languages) == len(settings.LANGUAGES) - 1:
+            last_url = last_url.replace("&l=0", "&l=1")
+    request.session[HIDDEN_LANG_SESSION_KEY] = hidden_languages
+
+    return redirect(last_url)
+
+
+def member_lang_hide(request: HttpRequest, lang: str):
+    """ hide content written in the specified language """
+    return _member_lang_toggle(request, lang, False)
+
+
+def member_lang_show(request: HttpRequest, lang: str):
+    """ show content written in the specified language """
+    return _member_lang_toggle(request, lang, True)
 
 
 class _MemberSignupTokenGenerator(PasswordResetTokenGenerator):
@@ -94,7 +122,6 @@ def _activate_member(member_pk: int, request: HttpRequest, token: Optional[str] 
         member_rec.save()
 
         current_user = request.user
-        # pylint: disable-next=no-member # false positive on .objects
         rec = MemberMessage.objects.create(
             mm_author=current_user,
             mm_text=_("A 'warm welcome' to our new member {name}").format(name=member_full_name(member_rec)),
