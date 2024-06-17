@@ -242,7 +242,7 @@ MESSAGE_TAGS = {
 
 
 # crispy forms settings
-CRISPY_TEMPLATE_PACK = 'bootstrap4'     # needed although bootstrap4 is the default
+CRISPY_TEMPLATE_PACK = 'bootstrap4'         # needed because the default is 'bootstrap' (V2)
 CRISPY_FAIL_SILENTLY = not DEBUG
 
 
