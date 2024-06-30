@@ -108,7 +108,7 @@ def _activate_member(member_pk: int, request: HttpRequest, token: Optional[str] 
     msg_prefix = _("Admission Fee Payment Confirmation")
     activated = False
 
-    if not member_rec or not dup_members:
+    if not member_rec or dup_members is None:
         messages.error(request, f"{msg_prefix}: " + _("Invalid member ids {}!").format(str(member_pk) + "/" + username))
     elif token and not _member_signup_token.check_token(member_rec, token):
         messages.error(request, f"{msg_prefix}: " + _("Registration {} expired error!").format(token))
