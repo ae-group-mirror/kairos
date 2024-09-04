@@ -92,7 +92,7 @@ def get_queryset(request: HttpRequest):
     last_year_datetime = timezone.now() - datetime.timedelta(days=365)
     obj_list = obj_list.exclude(Q(ma_user__last_login=None) | Q(ma_user__last_login__lt=last_year_datetime))
 
-    if hidden_languages := request.session[HIDDEN_LANG_SESSION_KEY]:
+    if hidden_languages := request.session.get(HIDDEN_LANG_SESSION_KEY, []):
         obj_list = obj_list.exclude(ma_language__in=hidden_languages)
 
     return obj_list.order_by("ma_announce_category__ac_name", "ma_action", "-ma_last_updated")

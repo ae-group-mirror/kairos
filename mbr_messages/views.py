@@ -97,7 +97,7 @@ def get_queryset(request: HttpRequest):
     elif not current_user.is_staff:  # only admins are seeing records added/owned by other users
         obj_list = obj_list.exclude(Q(mm_text__contains=MSG_ADD_MARKER) & ~Q(mm_author=current_user))
 
-    if hidden_languages := request.session[HIDDEN_LANG_SESSION_KEY]:
+    if hidden_languages := request.session.get(HIDDEN_LANG_SESSION_KEY, []):
         obj_list = obj_list.exclude(mm_language__in=hidden_languages)
 
     return obj_list.order_by("-mm_created")

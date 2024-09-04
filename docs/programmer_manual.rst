@@ -5,27 +5,35 @@ programmer manual
 the programmer manual describes not only how to install, setup, deploy this website project. you also find here the
 programming conventions of this website project and how to adapt it to the needs of your association.
 
+to simplify the maintenance and deployment of this website project install the ``grm`` tool on your local machine.
 
-installation/setup
-==================
+.. hint::
+    install the ``grm`` tool with pip (`pip install aedev-git-repo-manager`). check their documentation in
+    `the grm user manual <https://aedev.readthedocs.io/en/latest/man/git_repo_manager.html>`__.
+
+
+installation
+============
 
 Django CMS 3.8
 --------------
 
-inspired by youtube video tutorial https://www.youtube.com/watch?v=NbsRVfLCE1U
+the following installation steps are inspired by the youtube video tutorial at
+`<https://www.youtube.com/watch?v=NbsRVfLCE1U>`__
 
 * on a new OS/system ensure the system/apt/non-python libs needed by Django CMS are installed (see
-  https://djangocms-installer.readthedocs.io/en/latest/libraries.html).
-* create a new python virtual environment (web39) and activate it
+  `<https://djangocms-installer.readthedocs.io/en/latest/libraries.html>`__).
+* create a new python virtual environment (e.g. kairos-web39) and activate it
 * pip install djangocms-installer (version 2.0)
 * cd to your projects parent folder then run:
 * djangocms --permissions=yes --languages=en,es,de --bootstrap=yes --parent-dir=kairos kairos
 * cd kairos
-* pyenv local web39
-* open the project in PyCharm and then:
-* set the projects python interpreter to the virtual env (web39)
+* pyenv local kairos-web39
+* open the project in PyCharm, and then:
+* set the projects python interpreter to the virtual env (kairos-web39)
 * edit requirements.txt downgrading the version of django-treebeard to 4.4 to prevent an exception on publishing
-  (VeshRaazThapa recommends even using 4.3.1 instead of 4.4 in https://github.com/django-cms/django-cms/issues/6980)
+  (VeshRaazThapa recommends even using 4.3.1 instead of 4.4 in
+  `<https://github.com/django-cms/django-cms/issues/6980>`__)
 * open kairos/settings.py and to (1) fix the 4 inspections “Missed locally stored library for HTTP link” by downloading
   the external libraries and (2) reformat long lines with the hot-fix “Put attributes on separate lines”
 * open kairos/templates/base.html and replace the tag <html> with <html lang="{{ LANGUAGE_CODE }}">
@@ -68,14 +76,16 @@ Reset database and migrations
 
 * stop the server
 
-* run the script kairos/management/commands/_members_and_announcements_data_loader.py.
+* if you want to migrate members, their notifications and announcements, adapt and run the script
+  kairos/management/commands/_members_and_announcements_data_loader.py.
 
 * run ./manage.py generate_thumbnails (not sure on that, because they are not displayed in filer admin).
 
 * run the server again and start adding the CMS pages.
 
-inspired by https://stackoverflow.com/questions/34576004 and
-https://simpleisbetterthancomplex.com/tutorial/2016/07/26/how-to-reset-migrations.html
+.. hint::
+    for more details on database reset see by `<https://stackoverflow.com/questions/34576004>`__ and
+    `<https://simpleisbetterthancomplex.com/tutorial/2016/07/26/how-to-reset-migrations.html>`__.
 
 
 configuration and maintenance
@@ -103,7 +113,7 @@ adding or removing languages, to adapt it to the needs of your association, can 
 `GNU gettext message file <https://docs.djangoproject.com/en/dev/topics/i18n/translation/#message-files>`__ has to be
 provided (stored in this project underneath the kairos/locale folder).
 
-some examples of multi-language messages, that may be set for your association individually in each language, are:
+multi-language messages that may be adapted for your association individually in each language, are:
 
 * `"KairosBrandName"`: brand name of your association.
 * `"Time exchange * Goods exchange * Rental exchange"`: sub title of the website.
@@ -214,6 +224,23 @@ delete all database migrations:
     DELETE from django_migrations
 
 
+add static and media folders to repo by running locally
+-------------------------------------------------------
+
+this is only needed if you have added new CMS pages and new media files (pictures, PDFs, ...) to your website
+and you want to include them into your own repository. for that execute the following shell commands::
+
+.. code-block:: shell
+
+    git add -f media
+    git add -f static
+    git add -f project.db
+
+(if you see warning on CRLF/LF conversions then correct them conversion e.g. with:
+:code:`git add -f -u --renormalize static`)
+
+
+
 modules and django apps
 =======================
 
@@ -232,69 +259,122 @@ modules and django apps
 deployment
 ==========
 
-the deployment of this website differs on the used hosting service company.
+the following instructions describing the deployment of this website to pythonanywhere.com.
 
 
-initial deployment on pythonanywhere
+authentication
+--------------
+
+on the pythonanywhere host navigate to ``account`` and ``API Token`` to create a new API token for the authentication.
+this token has then to be provided to the ``grm`` tool either via the ``--token`` command line option,
+or in the OS environment variable AE_OPTIONS_WEB_TOKEN.
+
+.. hint::
+    to support the specification of multiple tokens on your local machine, the name of the AE_OPTIONS_WEB_TOKEN
+    environment variable name can be extended with hosting domain, sub-domain names and user name, in the format
+    ``AE_OPTIONS_WEB_TOKEN[_AT_<sub.domain>[_<user>]]``. domain and user names are converted to a valid variable
+    name with the :func:`~ae.base.env_str` function (to upper-case, replacing invalid characters with underscore
+    and prefixing upper-case characters with an underscore).
+
+.. note::
+    the instructions in this section are using ``kairosgomera`` as the user name and ``kairos-web39`` as
+    the name of the virtual environment. these names can be changed to your needs.
+
+
+initial deployment and configuration
 ------------------------------------
 
-the following steps are explained in more detail in the django tutorials of pythonanywhere, which are available
-as a `guided tour (the eu version)
-<https://eu.pythonanywhere.com/task_helpers/start/2-following-the-django-tutorial/>`_ as well as in a
-`separate web-page <https://help.pythonanywhere.com/pages/FollowingTheDjangoTutorial>`_:
+this section is explaining the initial steps to prepare the new fresh pythonanywhere server for this Django project.
+for more details see the django tutorials of pythonanywhere, available at
+`<https://help.pythonanywhere.com/pages/FollowingTheDjangoTutorial>`__:
 
-* add static and media folders to repo by running locally:
+* to create a new virtual environment (e.g. kairos-web39), open a bash shell on your host and execute::
 
-    this step is only needed if added new CMS pages and new media files (pictures, PDFs, ...) to your website
-    and you want to include them into your own repository.
-
-    .. code-block:: shell
-
-        git add -f media
-        git add -f static
-        git add -f project.db
-
-    (if you see warning on CRLF/LF conversions then correct them conversion e.g. with:
-    :code:`git add -f -u --renormalize static`)
-
-* log into your pythonanywhere account and then open bash console to run:
-
-    .. code-block:: shell
-
-        git clone https://gitlab.com/ae-group/kairos
-        cd kairos
         mkvirtualenv --python=/usr/bin/python3.9 kairos-web39
-        pip install -r requirements.txt
-        pip freeze > requirements_yymmdd.txt
 
-* create new app and WSGI file (see "Setting up your Web app and WSGI file" in
-  https://help.pythonanywhere.com/pages/DeployExistingDjangoProject/)
-
-* add a superuser/admin to your django database by running: python manage.py createsuperuser
-
-* upload/create a .env file to/in hosts home folder (~ or /home/user_name) containing the env vars for django (DJANGO_*)
-  the change notification settings (MCN_*) and the data import (MEMBERS_DATA_FILE_PATH, ...).
-
-* add at the top of your WSGI file (available via the Web tab) the following lines
-  (see also `<https://help.pythonanywhere.com/pages/environment-variables-for-web-apps/>`__)::
-
-        from ae.base import load_dotenvs
-        load_dotenvs()
-
-* add to the virtualenv script at ~/.virtualenvs/kairos-web39/bin/postactivate the following line (and Save it):
-
-    .. code-block:: shell
+* open via the ``Files`` tab the virtualenv script at ~/.virtualenvs/kairos-web39/bin/postactivate on your host
+  and add the following line to it (and Save it)::
 
         set -a; source ~/.env; set +a
 
-* correct/complete ~/.bashrc with:
-
-    .. code-block:: shell
+* optionally correct/complete the file ~/.bashrc on your host with::
 
         HISTCONTROL=ignorespace:erasedups
         shopt -s histappend
         HISTSIZE=3000
         HISTFILESIZE=6000
+
+* there are various ways to deploy the kairos web app server code onto your hosting server.
+
+  if you plan to maintain, debug or change the server code, then first
+  :ref:`follow the instructions above to install this project onto your local machine <installation>`.
+  the deployment of the server code onto your host will then be done by executing the following command
+  in a local bash shell and the projects working tree root folder::
+
+      grm deploy WORKTREE
+
+  .. hint::
+      other project versions can be deployed by specifying instead of ``WORKTREE``
+      a project version git tag (e.g. ``v1.2.3``) or ``LATEST`` (for the latest stable project version).
+
+  alternatively you could initially deploy this web app project by cloning the
+  project repository directly onto your host. for this execute
+  in a bash shell on your host the following commands:
+
+  .. code-block:: shell
+
+      cd /home/kairosgomera
+      git clone https://gitlab.com/ae-group/kairos
+      cd kairos
+      pip install -r requirements_frozen.txt
+
+  .. hint:: the first installation method will occupy much less space on your host.
+
+* open the ``Web`` tab in the interface of your pythonanywhere host and click the button
+  ``manual configuration (including virtualenvs)`` to start a new web app.
+
+* in the now upcoming page under the ``Web`` tab, navigate to the ``Code`` section and specify there the
+  paths of the ``Source code`` to ``/home/kairosgomera/kairos`` and
+  of the ``Working directory`` to ``/home/kairosgomera``. also specify there the used ``Python version`` (3.9).
+
+* in the same page (``Web``), in the section ``Code`` click on the link next to ``WSGI configuration file`` to adapt the
+  WSGI file template. replace file content with the following::
+
+        import os
+        import sys
+
+        from ae.base import load_dotenvs            # type: ignore
+
+
+        path = os.path.expanduser('~/kairos')       # results in '/home/your-username/kairos'
+        if path not in sys.path:
+            sys.path.append(path)
+
+        load_dotenvs()
+
+        os.environ['DJANGO_SETTINGS_MODULE'] = 'kairos.settings'
+
+        from django.core.wsgi import get_wsgi_application
+        application = get_wsgi_application()
+
+
+  .. hint::
+    more info see the section "Setting up your Web app and WSGI file" in
+    `<https://help.pythonanywhere.com/pages/DeployExistingDjangoProject/>`__.
+
+* specify the path of your new virtual environment in the ``Web`` tab under the section ``Virtualenv``
+  as ``/home/kairosgomera/.virtualenvs/kairos-web39``.
+
+* add a superuser/admin to your django database by running on your host in bash shell
+  with virtual environment activated the command::
+
+    python manage.py createsuperuser
+
+* upload/create a .env file to/in hosts home folder (~ or /home/user_name) containing the env vars for django (DJANGO_*)
+  the change notification settings (MCN_*) and the data import (MEMBERS_DATA_FILE_PATH, ...).
+
+
+after finishing all these steps your Django site will be available at your-username.pythonanywhere.com.
 
 
 update from version Vx.x.xx to Vx.x.yy on pythonanywhere
@@ -309,8 +389,8 @@ update from version Vx.x.xx to Vx.x.yy on pythonanywhere
         grm commit
         grm push
         grm request
-        grm deploy LATEST
         grm release LATEST
+        grm deploy LATEST
 
     .. hint::
         use the grm options --domain

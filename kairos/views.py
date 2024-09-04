@@ -32,7 +32,7 @@ SIGNUP_ADMINS = os.environ.get(
 
 
 def _member_lang_toggle(request: HttpRequest, lang: str, show: bool):
-    hidden_languages = request.session[HIDDEN_LANG_SESSION_KEY]
+    hidden_languages = request.session.get(HIDDEN_LANG_SESSION_KEY, [])
     last_url = request.META.get('HTTP_REFERER', '/')
     if show:
         hidden_languages = [l_ for l_ in hidden_languages if l_ != lang]
@@ -124,6 +124,7 @@ def _activate_member(member_pk: int, request: HttpRequest, token: Optional[str] 
         current_user = request.user
         rec = MemberMessage.objects.create(
             mm_author=current_user,
+            mm_language=request.LANGUAGE_CODE,
             mm_text=_("A 'warm welcome' to our new member {name}").format(name=member_full_name(member_rec)),
             mm_public=False,
         )

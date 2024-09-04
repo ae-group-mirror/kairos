@@ -25,7 +25,7 @@ class MemberMeetingsPlugin(CMSPluginBase):
 
         context['MBR_MEET_ANCHOR_ID_PREFIX'] = MBR_MEET_ANCHOR_ID_PREFIX
         context['mt_texts'] = mtt = {}
-        hidden_languages = context['request'].session[HIDDEN_LANG_SESSION_KEY]
+        hidden_languages = context['request'].session.get(HIDDEN_LANG_SESSION_KEY, [])
         for lang, _lang_name in settings.LANGUAGES:
             if lang not in hidden_languages:
                 mts = MemberMeeting.objects.filter(mt_language=lang).order_by('-mt_created').first()
