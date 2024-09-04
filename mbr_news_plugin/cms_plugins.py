@@ -29,7 +29,7 @@ class MemberNewsPlugin(CMSPluginBase):
         """ add object_list to context """
         context = super().render(context, instance, placeholder)
 
-        hidden_languages = context['request'].session[HIDDEN_LANG_SESSION_KEY]
+        hidden_languages = context['request'].session.get(HIDDEN_LANG_SESSION_KEY, [])
 
         mes = MemberAnnouncement.objects \
             .exclude(Q(ma_language__in=hidden_languages) | Q(ma_description__contains=EXC_ADD_MARKER))

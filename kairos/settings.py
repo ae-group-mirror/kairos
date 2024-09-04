@@ -11,6 +11,7 @@ from django.contrib.messages import constants as messages               # type: 
 
 from ae.base import load_dotenvs                                        # type: ignore
 
+
 load_dotenvs()
 
 
