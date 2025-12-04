@@ -21,7 +21,7 @@ from django.views.generic import ListView, View                                 
 
 from kairos.forms import MemberEmailSignupForm, MemberLoginForm
 from kairos.middleware import HIDDEN_LANG_SESSION_KEY
-from kairos.utils import member_full_name, notification_service, send_chg_notif
+from kairos.utils import member_filter, member_full_name, notification_service, send_chg_notif
 from mbr_messages.models import MemberMessage
 from mbr_messages.views import MSG_ANCHOR_ID_PREFIX
 
@@ -265,8 +265,10 @@ class MembersListView(ListView):
         return self.request.GET.get('orderBy', 'member_int')
 
     def get_queryset(self):
-        """ select members hiding admins. """
-        self.queryset = self.model.objects.filter(is_staff=False).annotate(member_int=Cast('username', IntegerField()))
+        """ select members hiding admins and half-/wrong-registered users depending on the authenticated user. """
+        mbr_list = member_filter(self.request, self.model.objects)
+        # assign queryset to self instead of returning it (get_ordering() has to be called by super().get_queryset())
+        self.queryset = mbr_list.annotate(member_int=Cast('username', IntegerField()))
         return super().get_queryset()
 
     @staticmethod

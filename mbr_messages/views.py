@@ -15,7 +15,7 @@ from django.views.generic import ListView                       # type: ignore
 from ae.django_utils import set_url_part                        # type: ignore
 
 from kairos.middleware import HIDDEN_LANG_SESSION_KEY
-from kairos.utils import send_chg_notif
+from kairos.utils import member_filter, send_chg_notif
 from mbr_messages.models import MemberMessage
 
 
@@ -97,10 +97,14 @@ def get_queryset(request: HttpRequest):
     elif not current_user.is_staff:  # only admins are seeing records added/owned by other users
         obj_list = obj_list.exclude(Q(mm_text__contains=MSG_ADD_MARKER) & ~Q(mm_author=current_user))
 
+        # hide messages of&to members that either were not logged in within the last year or were never logged in
+        last_year_datetime = datetime.datetime.now() - datetime.timedelta(days=365)
+        obj_list = obj_list.exclude(Q(mm_author__last_login=None) | Q(mm_author__last_login__lt=last_year_datetime))
+
     if hidden_languages := request.session.get(HIDDEN_LANG_SESSION_KEY, []):
         obj_list = obj_list.exclude(mm_language__in=hidden_languages)
 
-    return obj_list.order_by("-mm_created")
+    return member_filter(request, obj_list, user_model_rel="mm_author__").order_by("-mm_created")
 
 
 class MemberMessageListView(ListView):

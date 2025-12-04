@@ -5,11 +5,12 @@ programmer manual
 the programmer manual describes not only how to install, setup, deploy this website project. you also find here the
 programming conventions of this website project and how to adapt it to the needs of your association.
 
-to simplify the maintenance and deployment of this website project install the ``grm`` tool on your local machine.
+to simplify the maintenance and deployment of this website project install the ``pjm`` tool on your local machine.
 
 .. hint::
-    install the ``grm`` tool with pip (`pip install aedev-git-repo-manager`). check their documentation in
-    `the grm user manual <https://aedev.readthedocs.io/en/latest/man/git_repo_manager.html>`__.
+    install the ``pjm`` tool, documented in
+    `the pjm user manual <https://aedev.readthedocs.io/en/latest/man/project_manager.html>`__,
+    with pip (`pip install aedev-project-manager`).
 
 
 installation
@@ -18,7 +19,7 @@ installation
 Django CMS 3.8
 --------------
 
-the following installation steps are inspired by the youtube video tutorial at
+the following installation steps are inspired by the YouTube video tutorial at
 `<https://www.youtube.com/watch?v=NbsRVfLCE1U>`__
 
 * on a new OS/system ensure the system/apt/non-python libs needed by Django CMS are installed (see
@@ -49,8 +50,6 @@ Reset database and migrations
 
 * delete migration files by running the following 2 commands in shell:
 
-    .. code-block:: shell
-
         find . -path "*/migrations/*.py" -not -name "__init__.py" -delete
         find . -path "*/migrations/*.pyc"  -delete
 
@@ -58,14 +57,10 @@ Reset database and migrations
 
 * create the initial migrations and generate the database schema by running these 2 commands:
 
-    .. code-block:: shell
-
         python manage.py makemigrations
         python manage.py migrate
 
 * create supervisor by running:
-
-    .. code-block:: shell
 
         python manage.py createsuperuser
 
@@ -190,8 +185,6 @@ the following queries are useful to check, migrate or repair the content of the 
 
 CMS page integrity checks can be done with the following query:
 
-.. code-block:: sql
-
     SELECT reverse_id, language, slug, path, cms_page.id as "PageId", node_id, title, menu_title
       FROM cms_title LEFT OUTER JOIN cms_page ON cms_title.page_id = cms_page.id
       ORDER BY reverse_id, language, slug, path;
@@ -199,16 +192,12 @@ CMS page integrity checks can be done with the following query:
 
 queries to rename a Django app and model:
 
-.. code-block:: sql
-
     UPDATE django_content_type SET app_label = 'new_app_name' WHERE app_label = 'old_app_name';
     UPDATE django_migrations SET app = 'new_app_name' WHERE app = 'old_app_name';
     ALTER TABLE old_app_name_old_model_name RENAME TO new_app_name_new_model_name;
 
 
 search for text in cns pages:
-
-.. code-block:: sql
 
     SELECT body FROM djangocms_text_ckeditor_text
      WHERE body LIKE '%kairos-gomera.org%'
@@ -219,25 +208,21 @@ search for text in cns pages:
 
 delete all database migrations:
 
-.. code-block:: sql
-
     DELETE from django_migrations
 
 
-add static and media folders to repo by running locally
--------------------------------------------------------
+add static and media folders to the code repository by running locally
+----------------------------------------------------------------------
 
 this is only needed if you have added new CMS pages and new media files (pictures, PDFs, ...) to your website
 and you want to include them into your own repository. for that execute the following shell commands::
 
-.. code-block:: shell
-
-    git add -f media
     git add -f static
+    git add -f media
     git add -f project.db
 
-(if you see warning on CRLF/LF conversions then correct them conversion e.g. with:
-:code:`git add -f -u --renormalize static`)
+(if you see warning on CRLF/LF conversions then extend the commands above with additional options, e.g. the first
+command line into :code:`git add -f -u --renormalize static`)
 
 
 
@@ -266,7 +251,7 @@ authentication
 --------------
 
 on the pythonanywhere host navigate to ``account`` and ``API Token`` to create a new API token for the authentication.
-this token has then to be provided to the ``grm`` tool either via the ``--token`` command line option,
+this token has then to be provided to the ``pjm`` tool either via the ``--web_token`` command line option,
 or in the OS environment variable AE_OPTIONS_WEB_TOKEN.
 
 .. hint::
@@ -311,7 +296,7 @@ for more details see the django tutorials of pythonanywhere, available at
   the deployment of the server code onto your host will then be done by executing the following command
   in a local bash shell and the projects working tree root folder::
 
-      grm deploy WORKTREE
+      pjm deploy WORKTREE
 
   .. hint::
       other project versions can be deployed by specifying instead of ``WORKTREE``
@@ -321,14 +306,15 @@ for more details see the django tutorials of pythonanywhere, available at
   project repository directly onto your host. for this execute
   in a bash shell on your host the following commands:
 
-  .. code-block:: shell
-
       cd /home/kairosgomera
       git clone https://gitlab.com/ae-group/kairos
-      cd kairos
-      pip install -r requirements_frozen.txt
 
   .. hint:: the first installation method will occupy much less space on your host.
+
+  finally switch into the project root folder and install all the requirements:
+
+      cd kairos
+      pip install -r requirements_frozen.txt
 
 * open the ``Web`` tab in the interface of your pythonanywhere host and click the button
   ``manual configuration (including virtualenvs)`` to start a new web app.
@@ -365,7 +351,7 @@ for more details see the django tutorials of pythonanywhere, available at
 * specify the path of your new virtual environment in the ``Web`` tab under the section ``Virtualenv``
   as ``/home/kairosgomera/.virtualenvs/kairos-web39``.
 
-* add a superuser/admin to your django database by running on your host in bash shell
+* add a superuser/admin to your django database by running on your host in the project root folder in a bash shell
   with virtual environment activated the command::
 
     python manage.py createsuperuser
@@ -373,8 +359,12 @@ for more details see the django tutorials of pythonanywhere, available at
 * upload/create a .env file to/in hosts home folder (~ or /home/user_name) containing the env vars for django (DJANGO_*)
   the change notification settings (MCN_*) and the data import (MEMBERS_DATA_FILE_PATH, ...).
 
+* collect static files and put them in the folder specified by settings.STATIC_ROOT by running on your host in
+  the project root in a bash shell with virtual env activated::
 
-after finishing all these steps your Django site will be available at your-username.pythonanywhere.com.
+    python manage.py collectstatic
+
+after finishing all these steps your Django site will be available at your-username.eu.pythonanywhere.com.
 
 
 update from version Vx.x.xx to Vx.x.yy on pythonanywhere
@@ -382,37 +372,35 @@ update from version Vx.x.xx to Vx.x.yy on pythonanywhere
 
 * update develop branch on github by running:
 
-    .. code-block:: shell
-
-        grm -b <branch> renew
-        grm prepare
-        grm commit
-        grm push
-        grm request
-        grm release LATEST
-        grm deploy LATEST
+    pjm -b <branch> renew
+    pjm prepare
+    pjm commit
+    pjm push
+    pjm request
+    pjm release LATEST
+    pjm deploy LATEST
 
     .. hint::
-        use the grm options --domain
+        use the pjm options --web_domain
 
     .. note::
-        the :code:`grm deploy WORKTREE` command can be run at any time (even before :code:`grm prepare`) e.g. to deploy
+        the :code:`pjm deploy WORKTREE` command can be run at any time (even before :code:`pjm prepare`) e.g. to deploy
         unstaged/untracked changes to your test web server. only directly after the execution of the
-        :code:`grm release` there will be no deployable changes.
+        :code:`pjm release` there will be no deployable changes.
 
-    .. hint:: add :code:`--force --user ae-group` to :code:`grm request` if you don't use a forked repository.
+    .. hint::
+        specify :code:`--force --web_user ae-group` with the :code:`request` action if you don't use a forked
+        repository.
 
 * to backup the last version and db, open bash console and run from the home directory (~):
 
-    .. code-block:: shell
-
-        mv kairos_Vx.x.xx/project.db backups/project.db_Vx.x.xx
-        rm -r kairos_Vx.x.xx
-        mv kairos kairos_Vx.x.yy
-        git clone https://gitlab.com/ae-group/kairos
-        cp kairos_Vx.x.yy/project.db kairos
-        cp -r kairos_Vx.x.yy/media kairos/media
-        cp -r kairos_Vx.x.yy/static kairos/static
+    mv kairos_Vx.x.xx/project.db backups/project.db_Vx.x.xx
+    rm -r kairos_Vx.x.xx
+    mv kairos kairos_Vx.x.yy
+    git clone https://gitlab.com/ae-group/kairos
+    cp kairos_Vx.x.yy/project.db kairos
+    cp -r kairos_Vx.x.yy/media kairos/media
+    cp -r kairos_Vx.x.yy/static kairos/static
 
     .. note:: ``x.x.xx`` is the penultimate and ``x.x.yy`` is the ultimate/last web project version.
 
@@ -431,9 +419,7 @@ backup database, static and media files
 to backup the resources of this web project, open a shell on your host, change into the root folder of this project,
 and run the following command:
 
-    .. code-block:: shell
-
-        zip -r project.db media_ini media static
+    zip -r project.db media_ini media static
 
 
 configure or switch domain from siteground to pythonanywhere host

@@ -1,18 +1,171 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_project V0.3.30
-""" setup this project with setuptools and aedev.setup_project. """
-import pprint
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.3.71
+""" setup of kairos django: website for barter rings to communicate, exchange and share goods and time. """
 import sys
-
+# noinspection PyUnresolvedReferences
+import pathlib
+# noinspection PyUnresolvedReferences
 import setuptools
 
-from aedev.setup_project import project_env_vars    # type: ignore
 
-pev = project_env_vars(from_setup=True)
+print("SetUp " + __name__ + ": " + sys.executable + str(sys.argv) + f" {sys.path=}")
+
+setup_kwargs = {
+    'author': 'AndiEcker',
+    'author_email': 'aecker2@gmail.com',
+    'classifiers': [
+        'Development Status :: 3 - Alpha',
+        'Natural Language :: English',
+        'Operating System :: OS Independent',
+        'Programming Language :: Python',
+        'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3.12',
+        'Topic :: Software Development',
+        'Typing :: Typed',
+    ],
+    'description': 'kairos django: website for barter rings to communicate, exchange and share goods and time',
+    'extras_require': {
+        'dev': [
+            'aedev_tpl_project',
+            'beautifulsoup4',
+            'Sphinx==8.2.3',
+            'sphinx-rtd-theme==3.0.2',
+            'sphinx-autodoc-typehints==3.5.2',
+            'sphinx-paramlinks==0.6.0',
+            'aedev_project_vars==0.3.3',
+            'anybadge==1.16.0',
+            'coverage-badge==1.1.2',
+            'flake8==7.3.0',
+            'mypy==1.19.0',
+            'pylint==4.0.4',
+            'pytest==9.0.1',
+            'pytest-cov==7.0.0',
+            'pytest-django==4.11.1',
+            'typing==3.7.4.3',
+            'types-setuptools==80.9.0.20250822',
+        ],
+        'docs': [
+            'Sphinx==8.2.3',
+            'sphinx-rtd-theme==3.0.2',
+            'sphinx-autodoc-typehints==3.5.2',
+            'sphinx-paramlinks==0.6.0',
+            'aedev_project_vars==0.3.3',
+        ],
+        'tests': [
+            'anybadge==1.16.0',
+            'coverage-badge==1.1.2',
+            'flake8==7.3.0',
+            'mypy==1.19.0',
+            'pylint==4.0.4',
+            'pytest==9.0.1',
+            'pytest-cov==7.0.0',
+            'pytest-django==4.11.1',
+            'typing==3.7.4.3',
+            'types-setuptools==80.9.0.20250822',
+        ],
+    },
+    'install_requires': [
+        'ae_base==0.3.38',
+        'ae-django-utils==0.3.1',
+        'ae_notify==0.3.5',
+        'django-cms==3.8.0',
+        'djangocms-admin-style==2.0.2',
+        'django-treebeard==4.4',
+        'djangocms-text-ckeditor==4.0.0',
+        'djangocms-link==3.1.0',
+        'djangocms-icon==2.0.0',
+        'djangocms-style==3.0.0',
+        'djangocms-googlemap==2.0.0',
+        'djangocms-video==3.0.0',
+        'djangocms-file==3.0.0',
+        'djangocms-picture==3.0.0',
+        'djangocms-bootstrap4==2.0.0',
+        'django-filer==2.2.4',
+        'Django==3.1.14',
+        'django-classy-tags==3.0.1',
+        'django-sekizai==3.0.1',
+        'django-mptt==0.14.0',
+        'django-crispy-forms==1.14.0',
+        'easy-thumbnails==2.8.5',
+        'html5lib==1.1',
+        'Pillow==9.3.0',
+        'pytz==2022.6',
+        'requests==2.32.3',
+        'six==1.16.0',
+    ],
+    'keywords': [
+        'configuration',
+        'development',
+        'environment',
+        'productivity',
+    ],
+    'license': 'GPL-3.0-or-later',
+    'long_description': (pathlib.Path(__file__).parent / 'README.md').read_text(encoding='utf-8'),
+    'long_description_content_type': 'text/markdown',
+    'name': 'kairos',
+    'package_data': {
+        '': [
+            'docs/Makefile',
+            'docs/administrator_manual.rst',
+            'docs/requirements_frozen.txt',
+            'docs/features_and_examples.rst',
+            'docs/requirements.txt',
+            'docs/member_manual.rst',
+            'docs/conf.py',
+            'docs/programmer_manual.rst',
+            'docs/index.rst',
+            'docs/img/admin_toolbar.png',
+            'docs/img/announcement_member_filter.png',
+            'docs/img/login_form.png',
+            'docs/img/navbar_language_selector.png',
+            'docs/img/members_meeting_box_edit_mode.png',
+            'docs/img/announcement_add_button.png',
+            'docs/img/announcement_categories_collapse.png',
+            'docs/img/announcement_category_and_action.png',
+            'docs/img/news_box_resizing.png',
+            'docs/img/admin_site_menu.png',
+            'docs/img/admin_pages.png',
+            'docs/img/announcement_edit_form.png',
+            'docs/img/message_edit_form.png',
+            'docs/img/login_button.png',
+            'docs/img/announcement_filter_controls.png',
+            'docs/img/announcement_language_filter.png',
+            'docs/img/page_content_edit.png',
+            'docs/img/burger_menu.png',
+            'docs/img/navbar_member_account_actions.png',
+            'docs/img/admin_announcements.png',
+            'docs/img/page_structure_button.png',
+            'docs/img/navbar_hideable_languages.png',
+            'docs/img/admin_language_setting.png',
+            'docs/img/message_add_button.png',
+        ],
+    },
+    'packages': [
+        'mbr_announcements',
+        'page_link_plugin',
+        'mbr_meeting_plugin',
+        'kairos',
+        'mbr_messages',
+        'mbr_news_plugin',
+        'mbr_announcements.migrations',
+        'page_link_plugin.migrations',
+        'mbr_meeting_plugin.migrations',
+        'kairos.templatetags',
+        'kairos.management',
+        'kairos.management.commands',
+        'mbr_messages.migrations',
+    ],
+    'project_urls': {
+        'Bug Tracker': 'https://gitlab.com/ae-group/kairos/-/issues',
+        'Documentation': 'https://kairos.readthedocs.io/en/latest/_autosummary/kairos.html',
+        'Repository': 'https://gitlab.com/ae-group/kairos',
+        'Source': 'https://kairos.readthedocs.io/en/latest/_modules/kairos.html',
+    },
+    'python_requires': '>=3.12',
+    'url': 'https://gitlab.com/ae-group/kairos',
+    'version': '0.3.108',
+    'zip_safe': False,
+}
 
 if __name__ == "__main__":
-    print("#  EXECUTING SETUPTOOLS SETUP: argv, kwargs  ###################")
-    print(pprint.pformat(sys.argv, indent=3, width=75, compact=True))
-    setup_kwargs = pev['setup_kwargs']
-    print(pprint.pformat(setup_kwargs, indent=3, width=75, compact=True))
     setuptools.setup(**setup_kwargs)
-    print("#  FINISHED SETUPTOOLS SETUP  ##################################")
+    pass

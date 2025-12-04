@@ -1,15 +1,38 @@
 """ helpers to show member name and to process notifications on change of member messages/announcements. """
 import os
 
-from typing import Iterable, Optional, Union
+from typing import Any, Iterable, Optional, Union
 
 from django.contrib import messages                             # type: ignore
 from django.contrib.auth.models import User                     # type: ignore
 from django.db import models                                    # type: ignore
+from django.db.models import Q                                  # type: ignore
 from django.http import HttpRequest                             # type: ignore
 from django.utils.translation import gettext as _               # type: ignore
 
 from ae.notify import Notifications                             # type: ignore
+
+
+def member_filter(request: HttpRequest, obj_list: Any, user_model_rel: str = ""):
+    """ filter displayed members for visitors/members.
+
+    :param request:             http request.
+    :param obj_list:            queryset to filter (members, announcements or messages lists)
+    :param user_model_rel:      queryset relation to the user model (e.g. "ma_user__" (announcements) or "mm_author__")
+    :return:                    filtered queryset.
+    """
+    current_user = request.user
+    filter_fld = user_model_rel + "last_name__startswith"
+    obj_list = obj_list.filter(**{user_model_rel + "is_staff": False})
+
+    if current_user.is_anonymous or not current_user.is_staff:  # filter hidden members
+        if current_user.has_perm('auth.add_user'):
+            obj_list = obj_list.exclude(**{filter_fld: "_"})
+        else:
+            # anonymous usr and normal member only sees members with valid phone (+) / ausgetreten (a) / verstorben (v)
+            obj_list = obj_list.filter(Q(**{filter_fld: "+"}) | Q(**{filter_fld: "a"}) | Q(**{filter_fld: "v"}))
+
+    return obj_list
 
 
 def member_full_name(member_rec: Union[User, models.ForeignKey]) -> str:

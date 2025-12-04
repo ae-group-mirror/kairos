@@ -49,7 +49,7 @@ def main():
 
     # import bs4 locally to prevent failure of pytest/doctests in GitLab CI
     # noinspection PyUnresolvedReferences
-    from bs4 import BeautifulSoup, PageElement  # type: ignore
+    from bs4 import BeautifulSoup, PageElement
 
     # read 154 members ################################################################################################
     with open(os.environ['MEMBERS_DATA_FILE_PATH'], newline="") as file_handle:
@@ -129,9 +129,10 @@ def main():
             if not ndv:
                 break
             nxt_div = ndv
-
         nxt_p = tag.find_next('p')
-        if nxt_p and nxt_div.sourceline < nxt_p.sourceline and not nxt_div.find('p') and not nxt_div.find('div'):
+        if (nxt_div and nxt_p
+                and nxt_div.sourceline < nxt_p.sourceline                           # type: ignore
+                and not nxt_div.find('p') and not nxt_div.find('div')):
             nxt_p = nxt_div
 
         return nxt_p or nxt_div                 # or nxt_div for to find/add last entry: 136 - Monika: Begegnung auf...

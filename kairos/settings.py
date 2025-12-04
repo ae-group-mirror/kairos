@@ -7,13 +7,24 @@ For the full list of settings and their values, see https://docs.djangoproject.c
 import os
 
 from pathlib import Path
-from django.contrib.messages import constants as messages               # type: ignore
+from urllib.parse import urlparse
+
+from django.contrib import messages                                     # type: ignore
 
 from ae.base import load_dotenvs                                        # type: ignore
 
 
 load_dotenvs()
 
+
+mail_settings = os.environ.get("MCN_MAIL_URI", "")
+if mail_settings:
+    url_parts = urlparse(mail_settings)
+    EMAIL_HOST = url_parts.hostname
+    EMAIL_HOST_USER = url_parts.username
+    EMAIL_HOST_PASSWORD = url_parts.password
+    EMAIL_PORT = 587
+    EMAIL_USE_TLS = True
 
 DATA_DIR = os.path.dirname(os.path.dirname(__file__))
 
@@ -25,12 +36,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'f!toczfj-qv(60j0nn-n7-ok@@zl7qpa=)mj24!t4#o#=$)drp')
 
-THUMBNAIL_DEBUG = DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
+DEBUG = THUMBNAIL_DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
 
-ALLOWED_HOSTS = ['kairos-gomera.eu',
-                 'kairos-gomera.org',
-                 'www.kairos-gomera.org',
-                 'kairosgomera.eu.pythonanywhere.com',
+ALLOWED_HOSTS = ['kairosgomera.eu.pythonanywhere.com',
+                 'kairos-gomera.eu',
+                 # 'kairos-gomera.org',
+                 # 'www.kairos-gomera.org',
                  'pythonanywhere.com',
                  '127.0.0.1',
                  '127.0.1.1',
@@ -39,113 +50,25 @@ ALLOWED_HOSTS = ['kairos-gomera.eu',
                  'kairos-gomera.wooo.com']
 
 # Application definition
-ROOT_URLCONF = 'kairos.urls'
-WSGI_APPLICATION = 'kairos.wsgi.application'
-
-# Database
-# https://docs.djangoproject.com/en/3.1/ref/settings/#databases
-
-# Password validation
-# https://docs.djangoproject.com/en/3.1/ref/settings/#auth-password-validators
-
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]
-
-# Internationalization
-# https://docs.djangoproject.com/en/3.1/topics/i18n/
-LANGUAGE_CODE = 'en'
-TIME_ZONE = 'Atlantic/Canary'
-USE_I18N = True
-USE_L10N = True
-USE_TZ = True
-
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(DATA_DIR, 'media')
-
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/3.1/howto/static-files/
-STATIC_URL = '/static/'
-# noinspection PyUnresolvedReferences
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'kairos', 'static'),
-]
-# noinspection PyUnresolvedReferences
-STATIC_ROOT = os.path.join(DATA_DIR, 'static')
-
-SITE_ID = 1
-
-TEMPLATES = [
-    {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'kairos', 'templates'), ],
-        'OPTIONS': {
-            'context_processors': [
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-                'django.template.context_processors.i18n',
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.template.context_processors.media',
-                'django.template.context_processors.csrf',
-                'django.template.context_processors.tz',
-                'sekizai.context_processors.sekizai',
-                'django.template.context_processors.static',
-                'cms.context_processors.cms_settings',
-            ],
-            'loaders': [
-                'django.template.loaders.filesystem.Loader',
-                'django.template.loaders.app_directories.Loader',
-            ],
-        },
-    },
-]
-
-MIDDLEWARE = [
-    'cms.middleware.utils.ApphookReloadMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.locale.LocaleMiddleware',    # after CacheMiddleware/SessionMiddleware, before CommonMiddleware
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'cms.middleware.user.CurrentUserMiddleware',
-    'cms.middleware.page.CurrentPageMiddleware',
-    'cms.middleware.toolbar.ToolbarMiddleware',
-    'cms.middleware.language.LanguageCookieMiddleware',
-    'kairos.middleware.MemberLanguages',
-]
 
 INSTALLED_APPS = [
     'djangocms_admin_style',
 
+    'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
-    'django.contrib.admin',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
     'django.contrib.sites',
     'django.contrib.sitemaps',
-    'django.contrib.staticfiles',
-    'django.contrib.messages',
 
     'cms',
     'menus',
     'menus.templatetags',
+    'djangocms_text_ckeditor',
     'sekizai',
     'treebeard',
-    'djangocms_text_ckeditor',
     'filer',
     'easy_thumbnails',
     'djangocms_bootstrap4',
@@ -180,6 +103,102 @@ INSTALLED_APPS = [
     'page_link_plugin',
 ]
 
+MIDDLEWARE = [
+    'cms.middleware.utils.ApphookReloadMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.locale.LocaleMiddleware',    # after CacheMiddleware/SessionMiddleware, before CommonMiddleware
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'cms.middleware.user.CurrentUserMiddleware',
+    'cms.middleware.page.CurrentPageMiddleware',
+    'cms.middleware.toolbar.ToolbarMiddleware',
+    'cms.middleware.language.LanguageCookieMiddleware',
+    'kairos.middleware.MemberLanguages',
+]
+
+ROOT_URLCONF = 'kairos.urls'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [os.path.join(BASE_DIR, 'kairos', 'templates'), ],
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.template.context_processors.i18n',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+                'sekizai.context_processors.sekizai',
+                'cms.context_processors.cms_settings',
+                'django.template.context_processors.media',
+                'django.template.context_processors.csrf',
+                'django.template.context_processors.tz',
+                'django.template.context_processors.static',
+            ],
+            'loaders': [
+                'django.template.loaders.filesystem.Loader',
+                'django.template.loaders.app_directories.Loader',
+            ],
+        },
+    },
+]
+
+THUMBNAIL_PROCESSORS = (
+    'easy_thumbnails.processors.colorspace',
+    'easy_thumbnails.processors.autocrop',
+    'filer.thumbnail_processors.scale_and_crop_with_subject_location',
+    'easy_thumbnails.processors.filters',
+)
+
+WSGI_APPLICATION = 'kairos.wsgi.application'
+
+# Database
+# https://docs.djangoproject.com/en/3.1/ref/settings/#databases
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'project.db',
+        'CONN_MAX_AGE': 0,
+        'HOST': 'localhost',
+        'PASSWORD': '',
+        'PORT': '',
+        'USER': ''
+    }
+}
+
+# Password validation
+# https://docs.djangoproject.com/en/3.1/ref/settings/#auth-password-validators
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+    },
+]
+
+# django CMS requires the site framework
+# https://docs.django-cms.org/en/release-4.1.x/how_to/multi-site.html
+
+SITE_ID = 1
+
+
+# Internationalization
+# https://docs.djangoproject.com/en/3.1/topics/i18n/
+LANGUAGE_CODE = 'en'
+
 CMS_LANGUAGES = {
     SITE_ID: [        # site id - for multi-site projects
         # optional keys default values: fallbacks: [], hide_untranslated: True, public: True, redirect_on_fallback: True
@@ -193,34 +212,34 @@ CMS_LANGUAGES = {
 }
 LANGUAGES = tuple((language['code'], language['name']) for language in CMS_LANGUAGES[SITE_ID])  # type: ignore
 
+TIME_ZONE = 'Atlantic/Canary'
+USE_I18N = True
+USE_L10N = True
+USE_TZ = True
+
+# Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/3.1/howto/static-files/
+STATIC_URL = '/static/'
+# noinspection PyUnresolvedReferences
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'kairos', 'static'),
+]
+# noinspection PyUnresolvedReferences
+STATIC_ROOT = os.path.join(DATA_DIR, 'static')
+
 CMS_TEMPLATES = (
     ('base.html', 'Default'),
 )
 
-X_FRAME_OPTIONS = 'SAMEORIGIN'
-
+# Enable permissions
+# https://docs.django-cms.org/en/release-4.1.x/topics/permissions.html
 CMS_PERMISSION = True
 
+# Allow admin sidebar to open admin URLs
+
+X_FRAME_OPTIONS = 'SAMEORIGIN'
+
 # CMS_PLACEHOLDER_CONF = {}
-
-DATABASES = {
-    'default': {
-        'CONN_MAX_AGE': 0,
-        'ENGINE': 'django.db.backends.sqlite3',
-        'HOST': 'localhost',
-        'NAME': BASE_DIR / 'project.db',
-        'PASSWORD': '',
-        'PORT': '',
-        'USER': ''
-    }
-}
-
-THUMBNAIL_PROCESSORS = (
-    'easy_thumbnails.processors.colorspace',
-    'easy_thumbnails.processors.autocrop',
-    'filer.thumbnail_processors.scale_and_crop_with_subject_location',
-    'easy_thumbnails.processors.filters'
-)
 
 # added to try to fix unresolved tags error (e.g. for show_menu in base.html) - BUT DID NOT WORK
 # see https://intellij-support.jetbrains.com/hc/en-us/community/posts/
@@ -256,3 +275,6 @@ FIELD_VALIDATOR_RE_MSG = {
         r'^[\+\d -]+$',                     # more strict format: r'^\+\d\d \d\d[ \d]+$'
         "'Phone' consists of a plus sign, a 2-digit country code, and a space, followed by digits and spaces."),
 }
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(DATA_DIR, 'media')
