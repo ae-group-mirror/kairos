@@ -59,8 +59,8 @@ if a member content language got hidden then the related toggle button will appe
 smaller and the language flag doesn't show any glow effects.
 
 the following screenshot does show an example of the language dropdown and toggle buttons in the navigation bar,
-where the user selected the spanish page texts (represented by dropdown button with the spanish flag on the left),
-and did hide the member content written in english, still showing the german member content:
+where the user selected the Spanish page texts (represented by dropdown button with the Spanish flag on the left),
+and did hide the member content written in English, still showing the German member content:
 
 .. figure:: img/navbar_hideable_languages.png
     :alt: page text dropdown button and show/hide member content language toggle buttons

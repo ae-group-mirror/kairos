@@ -4,7 +4,7 @@ administrator manual
 
 administrators are members with additional rights granted to maintain:
 
-    * pages content, menus and tooltips
+    * pages content, menus and tool-tips
     * members data
     * announcement categories, actions and any requests/offers
     * member messages
@@ -278,12 +278,12 @@ association.
       - Política de privacidad
 
 
-every cms page provides an attrbute `reverse_id` that can be specified in the admin user interface by
-an administrator in the ``ID`` field of the ``Advanced Settings`` of each cms page.
+every CMS page provides an attribute `reverse_id` that can be specified in the admin user interface by
+an administrator in the ``ID`` field of the ``Advanced Settings`` of each CMS page.
 
 the string value of this `reverse_id` has to be unique, and gets used to order the pages in the menu.
 
-adding the suffix marker ``_hl`` (hideable languages) to the reverse id of a cms page will display
+adding the suffix marker ``_hl`` (hide-able languages) to the reverse id of a CMS page will display
 extra buttons in the navigation bar, to allow the user to hide member content in other/extra languages.
 
 in the above table the home page, as well as the member announcements and member messages pages are
