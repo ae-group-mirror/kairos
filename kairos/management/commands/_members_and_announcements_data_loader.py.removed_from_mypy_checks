@@ -131,7 +131,7 @@ def main():
             nxt_div = ndv
         nxt_p = tag.find_next('p')
         if (nxt_div and nxt_p
-                and nxt_div.sourceline < nxt_p.sourceline                           # type: ignore
+                and nxt_div.sourceline < nxt_p.sourceline
                 and not nxt_div.find('p') and not nxt_div.find('div')):
             nxt_p = nxt_div
 
