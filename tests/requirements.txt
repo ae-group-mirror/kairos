@@ -1,11 +1,11 @@
-# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.3.71
+# THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.project_tpls v0.3.77
 anybadge
-coverage-badge
 flake8
 mypy
 pylint
+pylint-django
 pytest
-pytest-cov
+pytest-cov                  # includes coverage package
 pytest-django
 typing
 types-setuptools            # for mypy

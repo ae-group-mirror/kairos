@@ -34,7 +34,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'f!toczfj-qv(60j0nn-n7-ok@@zl7qpa=)mj24!t4#o#=$)drp')
+SECRET_KEY = os.environ.get('KAIROS_SECRET_KEY', 'django-insecure-secret-key-token')
 
 DEBUG = THUMBNAIL_DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
 
@@ -167,7 +167,10 @@ DATABASES = {
         'HOST': 'localhost',
         'PASSWORD': '',
         'PORT': '',
-        'USER': ''
+        'USER': '',
+        'OPTIONS': {
+            'timeout': 20,  # prevents "database is locked" in CMS-operations
+        },
     }
 }
 
@@ -214,7 +217,6 @@ LANGUAGES = tuple((language['code'], language['name']) for language in CMS_LANGU
 
 TIME_ZONE = 'Atlantic/Canary'
 USE_I18N = True
-USE_L10N = True
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
