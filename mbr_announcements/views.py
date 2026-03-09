@@ -162,6 +162,6 @@ class AnnouncementsListView(ListView):
                         url=set_url_part(request.build_absolute_uri(url), EXC_ANCHOR_ID_PREFIX + str(ma_id)),
                         notify_members=notify_members)
 
-        url = set_url_part(url, EXC_ANCHOR_ID_PREFIX + str(ma_id), urlparse(request.META.get('HTTP_REFERER')).query)
+        url = set_url_part(url, EXC_ANCHOR_ID_PREFIX + str(ma_id), urlparse(request.headers.get('referer')).query)
 
         return HttpResponseRedirect(url)

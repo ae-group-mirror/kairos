@@ -35,5 +35,5 @@ class MemberMeetingAddView(View):
                 send_chg_notif('meeting', [updated_text], current_user, request,
                                notify_members=request.POST.get(lang + '_notify') == 'on')
 
-        return redirect(request.META.get('HTTP_REFERER', '/') + '#' + MBR_MEET_ANCHOR_ID_PREFIX
+        return redirect(request.headers.get('referer', '/') + '#' + MBR_MEET_ANCHOR_ID_PREFIX
                         + (updated_languages and updated_languages[0] or requested_language()))

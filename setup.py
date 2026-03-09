@@ -68,7 +68,7 @@ setup_kwargs = {
         ],
     },
     'install_requires': [
-        'ae_base==0.3.38',
+        'ae_base==0.3.69',
         'ae-django-utils==0.3.1',
         'ae_notify==0.3.5',
         'django-cms==3.8.0',
@@ -167,7 +167,7 @@ setup_kwargs = {
     },
     'python_requires': '>=3.12',
     'url': 'https://gitlab.com/ae-group/kairos',
-    'version': '0.3.110',
+    'version': '0.3.111',
     'zip_safe': False,
 }
 
