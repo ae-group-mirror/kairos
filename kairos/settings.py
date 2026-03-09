@@ -14,6 +14,21 @@ from django.contrib import messages                                     # type: 
 from ae.base import load_dotenvs                                        # type: ignore
 
 
+# temp. fix for djangocms-bootstrap4
+import django.utils.translation     # type: ignore # noqa: F401
+from django.utils import translation
+
+# Workaround für veraltete Plugins, die noch ugettext/ungettext nutzen
+if not hasattr(translation, 'ungettext'):
+    translation.ungettext = translation.ngettext
+if not hasattr(translation, 'ugettext'):
+    translation.ugettext = translation.gettext
+if not hasattr(translation, 'ugettext_lazy'):
+    translation.ugettext_lazy = translation.gettext_lazy
+if not hasattr(translation, 'ugettext_noop'):
+    translation.ugettext_noop = translation.gettext_noop
+
+
 load_dotenvs()
 
 
@@ -217,7 +232,6 @@ LANGUAGES = tuple((language['code'], language['name']) for language in CMS_LANGU
 
 TIME_ZONE = 'Atlantic/Canary'
 USE_I18N = True
-USE_L10N = True
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
@@ -283,3 +297,9 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(DATA_DIR, 'media')
 
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+
+USE_L10N = True
+
+USE_DEPRECATED_PYTZ = False
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = ("bootstrap4",)
