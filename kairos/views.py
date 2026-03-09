@@ -33,7 +33,7 @@ SIGNUP_ADMINS = os.environ.get(
 
 def _member_lang_toggle(request: HttpRequest, lang: str, show: bool):
     hidden_languages = request.session.get(HIDDEN_LANG_SESSION_KEY, [])
-    last_url = request.META.get('HTTP_REFERER', '/')
+    last_url = request.headers.get('referer', '/')
     if show:
         hidden_languages = [l_ for l_ in hidden_languages if l_ != lang]
         last_url = last_url.replace("&l=1", "")     # last request.GET.get('l') == '1'

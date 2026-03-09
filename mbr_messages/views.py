@@ -83,7 +83,7 @@ def extend_context(context: dict[str, Any], request: HttpRequest, **kwargs):
     """ extend context for view and plugin (to avoid redundancies) """
     context['MSG_ADD_MARKER'] = MSG_ADD_MARKER
     context['MSG_ANCHOR_ID_PREFIX'] = MSG_ANCHOR_ID_PREFIX
-    context['is_mobile'] = MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT'])
+    context['is_mobile'] = MOBILE_AGENT_RE.match(request.headers['user-agent'])
     context['url_kwargs'] = kwargs
 
 
@@ -176,6 +176,6 @@ class MemberMessageListView(ListView):
                         set_url_part(request.build_absolute_uri(url), MSG_ANCHOR_ID_PREFIX + str(mm_id)),
                         notify_members, request)
 
-        url = set_url_part(url, MSG_ANCHOR_ID_PREFIX + str(mm_id), urlparse(request.META.get('HTTP_REFERER')).query)
+        url = set_url_part(url, MSG_ANCHOR_ID_PREFIX + str(mm_id), urlparse(request.headers.get('referer')).query)
 
         return HttpResponseRedirect(url)
