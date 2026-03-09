@@ -281,3 +281,5 @@ FIELD_VALIDATOR_RE_MSG = {
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(DATA_DIR, 'media')
+
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
