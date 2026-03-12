@@ -1,0 +1,68 @@
+{
+  "00_hl": {
+    "old_id": 1,
+    "is_draft": true,
+    "slug": "home",
+    "title": "Home"
+  },
+  "10": {
+    "old_id": 3,
+    "is_draft": true,
+    "slug": "about",
+    "title": "About us"
+  },
+  "20": {
+    "old_id": 4,
+    "is_draft": true,
+    "slug": "rules",
+    "title": "The Rules"
+  },
+  "70_hl": {
+    "old_id": 5,
+    "is_draft": true,
+    "slug": "announcements",
+    "title": "Announcements"
+  },
+  "legal_notice": {
+    "old_id": 7,
+    "is_draft": true,
+    "slug": "legal-notice",
+    "title": "Legal Notice"
+  },
+  "60": {
+    "old_id": 10,
+    "is_draft": true,
+    "slug": "philosophy",
+    "title": "Philosophy"
+  },
+  "90_hl": {
+    "old_id": 15,
+    "is_draft": true,
+    "slug": "messages",
+    "title": "Messages"
+  },
+  "data_collection": {
+    "old_id": 17,
+    "is_draft": true,
+    "slug": "data-collection",
+    "title": "Data Collection"
+  },
+  "privacy_policy": {
+    "old_id": 18,
+    "is_draft": true,
+    "slug": "privacy-policy",
+    "title": "Privacy policy"
+  },
+  "mbr_signup": {
+    "old_id": 21,
+    "is_draft": true,
+    "slug": "mbr-signup",
+    "title": "Member Signup"
+  },
+  "96": {
+    "old_id": 23,
+    "is_draft": true,
+    "slug": "mbr-list",
+    "title": "Members List"
+  }
+}

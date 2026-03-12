@@ -1,0 +1,582 @@
+# step3_kairos_bs_snapshot
+
+/home/andi/.pyenv/versions/web312/bin/python -X pycache_prefix=/home/andi/.cache/JetBrains/PyCharm2025.3/cpython-cache /snap/pycharm-community/580/plugins/python-ce/helpers/pydev/pydevd.py --multiprocess --qt-support=auto --client 127.0.0.1 --port 40623 --file /home/andi/src/django_playground/migration/step3_kairos_bootstrap4_migrate.py --mode=snapshot 
+Connected to: <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 43132), raddr=('127.0.0.1', 40623)>.
+Connected to pydev debugger (build 253.31033.139)
+  ✔  DB backed up → project_bs4_snapshot.db.bak
+
+┌─────────────────────────────────────────┐
+│  Saving pre-migration page ID snapshot  │
+└─────────────────────────────────────────┘
+
+  ✔    Snapshot saved → pre_cms4_page_map.json  (11 pages)
+  ℹ    Run step3_cms4.py, then come back with --mode remap-fks.
+
+┌──────────┐
+│  Done ✔  │
+└──────────┘
+
+
+# step3_cms4 - FAILED FIRST RUN
+
+/home/andi/.pyenv/versions/web312/bin/python -X pycache_prefix=/home/andi/.cache/JetBrains/PyCharm2025.3/cpython-cache /snap/pycharm-community/580/plugins/python-ce/helpers/pydev/pydevd.py --multiprocess --qt-support=auto --client 127.0.0.1 --port 35801 --file /home/andi/src/django_playground/migration/step3_cms4.py 
+Connected to: <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 60856), raddr=('127.0.0.1', 35801)>.
+Connected to pydev debugger (build 253.31033.139)
+
+┌────────────────────────────┐
+│  ⚠  CRITICAL BACKUP CHECK  │
+└────────────────────────────┘
+
+
+This step modifies the CMS database structure irreversibly.
+Before proceeding, confirm you have:
+  ✔ A full database backup  (project.db.bak or similar)
+  ✔ A full media/static files backup
+  ✔ The project committed to version control
+  ✔ step2_django42.py completed successfully
+
+Also confirm: Django is at 4.2 (NOT 5.x).
+Press ENTER to continue or Ctrl+C to abort.
+
+
+  ✔  Python 3.12.9 ✔
+  ✔  Virtual env: /home/andi/.pyenv/versions/web312
+  ℹ  Project root: /home/andi/src/kairos
+  ✔  DB backed up → /home/andi/src/kairos/project_pre_step3_cms4.db.bak
+
+┌─────────────────────────────┐
+│  Updating requirements.txt  │
+└─────────────────────────────┘
+
+  ✔  Backed up /home/andi/src/kairos/requirements.txt → requirements.txt.bak
+  ✔    Updating: django-cms>=3.11.10,<4.0        # cannot install ==3.11.8  →  django-cms==4.1.3
+  ✔    Updating: djangocms-admin-style==3.2.3  →  djangocms-admin-style==4.0.0
+  ✔    Updating: django-treebeard==4.7.1  →  django-treebeard==4.7.1
+  ⚠    Removing: djangocms-text-ckeditor==5.1.1  # 4.1.0 does not exist (Gemini recommends 5.1.1)
+  ✔    Updating: djangocms-link==4.0.0           # 3.3.1 does not exist, Gemini recommends 3.1.0 but conflicts later w/ django-treebeard==4.7.1  →  djangocms-link==4.0.0
+  ✔    Updating: djangocms-icon==2.0.0  →  djangocms-icon==3.0.0
+  ✔    Updating: djangocms-style==3.0.0  →  djangocms-style==4.0.0
+  ✔    Updating: djangocms-googlemap==2.0.0  →  djangocms-googlemap==3.0.0
+  ✔    Updating: djangocms-video==3.0.0  →  djangocms-video==4.0.0
+  ✔    Updating: djangocms-file==3.0.0  →  djangocms-file==4.0.0
+  ✔    Updating: djangocms-picture==3.0.0        # 3.1.0 does not exist  →  djangocms-picture==4.0.0
+  ✔    Updating: django-filer==3.1.2  →  django-filer==3.1.2
+  ✔    Updating: Django==4.2.17  →  Django==4.2.17
+  ✔    Updating: django-classy-tags==4.1.0  →  django-classy-tags==4.1.0
+  ✔    Updating: django-sekizai==4.0.0  →  django-sekizai==4.1.0
+  ✔    Updating: django-mptt==0.16.0  →  django-mptt==0.16.0
+  ✔    Updating: django-crispy-forms==2.3  →  django-crispy-forms==2.3
+  ✔    Updating: pytz==2024.1  →  pytz==2024.1
+  ✔    Updating: djangocms-frontend>=1.3.0,<2.0  →  djangocms-frontend>=2.0.0
+  ✔    Updating: crispy-bootstrap4==2024.1  →  crispy-bootstrap4==2024.1
+  ✔    Adding: djangocms-versioning==2.1.0
+  ✔    Adding: djangocms-text==0.6.0
+  ✔    Adding: djangocms-frontend>=2.0.0
+  ✔    Adding: # NOTE: djangocms-bootstrap4 removed AFTER running step3_kairos_bootstrap4_migrate.py
+  ✔    Adding: # NOTE: pytz kept intentionally — remove in step5_django52.py only
+
+┌───────────────────────────────┐
+│  Installing updated packages  │
+└───────────────────────────────┘
+
+  ℹ  $ /home/andi/.pyenv/versions/web312/bin/python -m pip uninstall -y djangocms-text-ckeditor django-cms
+Found existing installation: djangocms-text-ckeditor 5.1.1
+Uninstalling djangocms-text-ckeditor-5.1.1:
+  Successfully uninstalled djangocms-text-ckeditor-5.1.1
+Found existing installation: django-cms 3.11.10
+Uninstalling django-cms-3.11.10:
+  Successfully uninstalled django-cms-3.11.10
+  ℹ  $ /home/andi/.pyenv/versions/web312/bin/python -m pip install -r /home/andi/src/kairos/requirements.txt
+Requirement already satisfied: ae_base in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 1)) (0.3.80)
+Requirement already satisfied: ae_django_utils in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 2)) (0.3.2)
+Requirement already satisfied: ae_notify in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 3)) (0.3.6)
+Collecting django-cms==4.1.3 (from -r /home/andi/src/kairos/requirements.txt (line 4))
+  Downloading django_cms-4.1.3-py2.py3-none-any.whl.metadata (7.6 kB)
+ERROR: Could not find a version that satisfies the requirement djangocms-admin-style==4.0.0 (from versions: 0.0.8, 0.0.9, 0.0.10, 0.0.11, 0.0.12, 0.0.13, 0.0.14, 0.0.15, 0.1.0, 0.1.1, 0.1.2, 0.1.3, 0.1.4, 0.2.0, 0.2.1, 0.2.2, 0.2.3, 0.2.4, 0.2.5, 0.2.6, 0.2.7, 0.2.8, 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5, 1.0.6, 1.0.7, 1.0.8, 1.0.9, 1.1.0, 1.1.1, 1.2.0, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.2.6, 1.2.6.2, 1.2.7, 1.2.8, 1.2.9, 1.3.0, 1.4.0, 1.5.0, 2.0.0, 2.0.1, 2.0.2, 3.0.0, 3.1.0, 3.1.1, 3.2.0, 3.2.1, 3.2.2, 3.2.3, 3.2.4, 3.2.5, 3.2.6, 3.2.7, 3.3.0, 3.3.1)
+ERROR: No matching distribution found for djangocms-admin-style==4.0.0
+  ✘  Command failed (exit 1): /home/andi/.pyenv/versions/web312/bin/python -m pip install -r /home/andi/src/kairos/requirements.txt
+
+Process finished with exit code 1
+
+
+# step3_cms4 - CONTINUED SECOND RUN after fixing djangocms-admin-style==4.0.0 - BUT FAILED AGAIN 
+ 
+ ────────────────────────────┐
+│  ⚠  CRITICAL BACKUP CHECK  │
+└────────────────────────────┘
+
+
+This step modifies the CMS database structure irreversibly.
+Before proceeding, confirm you have:
+  ✔ A full database backup  (project.db.bak or similar)
+  ✔ A full media/static files backup
+  ✔ The project committed to version control
+  ✔ step2_django42.py completed successfully
+
+Also confirm: Django is at 4.2 (NOT 5.x).
+Press ENTER to continue or Ctrl+C to abort.
+
+
+  ✔  Python 3.12.9 ✔
+  ✔  Virtual env: /home/andi/.pyenv/versions/web312
+  ℹ  Project root: /home/andi/src/kairos
+  ✔  DB backed up → /home/andi/src/kairos/project_pre_step3_cms4.db.bak
+
+┌─────────────────────────────┐
+│  Updating requirements.txt  │
+└─────────────────────────────┘
+
+  ✔  Backed up /home/andi/src/kairos/requirements.txt → requirements.txt.bak
+  ✔    Updating: django-cms==4.1.3  →  django-cms==4.1.3
+  ✔    Updating: djangocms-admin-style==4.0.0  →  djangocms-admin-style==3.3.1
+  ✔    Updating: django-treebeard==4.7.1  →  django-treebeard==4.7.1
+  ✔    Updating: djangocms-link==4.0.0  →  djangocms-link==4.0.0
+  ✔    Updating: djangocms-icon==3.0.0  →  djangocms-icon>=2.0.0
+  ✔    Updating: djangocms-style==4.0.0  →  djangocms-style==3.1.0
+  ✔    Updating: djangocms-googlemap==3.0.0  →  djangocms-googlemap==2.2.0
+  ✔    Updating: djangocms-video==4.0.0  →  djangocms-video==3.1.0
+  ✔    Updating: djangocms-file==4.0.0  →  djangocms-file==3.0.1
+  ✔    Updating: djangocms-picture==4.0.0  →  djangocms-picture==4.1.1
+  ✔    Updating: django-filer==3.1.2  →  django-filer==3.1.2
+  ✔    Updating: Django==4.2.17  →  Django==4.2.17
+  ✔    Updating: django-classy-tags==4.1.0  →  django-classy-tags==4.1.0
+  ✔    Updating: django-sekizai==4.1.0  →  django-sekizai==4.1.0
+  ✔    Updating: django-mptt==0.16.0  →  django-mptt==0.16.0
+  ✔    Updating: django-crispy-forms==2.3  →  django-crispy-forms==2.3
+  ✔    Updating: pytz==2024.1  →  pytz==2024.1
+  ✔    Updating: djangocms-frontend>=2.0.0  →  djangocms-frontend>=2.0.0
+  ✔    Updating: crispy-bootstrap4==2024.1  →  crispy-bootstrap4==2024.1
+  ✔    Updating: djangocms-versioning==2.1.0  →  djangocms-versioning==2.1.0
+  ✔    Updating: djangocms-text==0.6.0  →  djangocms-text>=0.6.0
+  ✔    Updating: djangocms-frontend>=2.0.0  →  djangocms-frontend>=2.0.0
+  ✔    Adding: djangocms-versioning==2.1.0
+  ✔    Adding: djangocms-text>=0.6.0
+  ✔    Adding: djangocms-frontend>=2.0.0
+  ✔    Adding: # NOTE: djangocms-bootstrap4 removed AFTER running step3_kairos_bootstrap4_migrate.py
+  ✔    Adding: # NOTE: pytz kept intentionally — remove in step5_django52.py only
+
+┌───────────────────────────────┐
+│  Installing updated packages  │
+└───────────────────────────────┘
+
+  ℹ  $ /home/andi/.pyenv/versions/web312/bin/python -m pip uninstall -y djangocms-text-ckeditor django-cms
+WARNING: Skipping djangocms-text-ckeditor as it is not installed.
+WARNING: Skipping django-cms as it is not installed.
+  ℹ  $ /home/andi/.pyenv/versions/web312/bin/python -m pip install -r /home/andi/src/kairos/requirements.txt
+Requirement already satisfied: ae_base in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 1)) (0.3.80)
+Requirement already satisfied: ae_django_utils in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 2)) (0.3.2)
+Requirement already satisfied: ae_notify in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 3)) (0.3.6)
+Collecting django-cms==4.1.3 (from -r /home/andi/src/kairos/requirements.txt (line 4))
+  Using cached django_cms-4.1.3-py2.py3-none-any.whl.metadata (7.6 kB)
+Collecting djangocms-admin-style==3.3.1 (from -r /home/andi/src/kairos/requirements.txt (line 5))
+  Downloading djangocms_admin_style-3.3.1-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: django-treebeard==4.7.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 6)) (4.7.1)
+Requirement already satisfied: djangocms-link==4.0.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 7)) (4.0.0)
+Requirement already satisfied: djangocms-icon>=2.0.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 8)) (2.0.0)
+Collecting djangocms-style==3.1.0 (from -r /home/andi/src/kairos/requirements.txt (line 9))
+  Downloading djangocms_style-3.1.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting djangocms-googlemap==2.2.0 (from -r /home/andi/src/kairos/requirements.txt (line 10))
+  Downloading djangocms_googlemap-2.2.0-py3-none-any.whl.metadata (5.8 kB)
+Collecting djangocms-video==3.1.0 (from -r /home/andi/src/kairos/requirements.txt (line 11))
+  Downloading djangocms_video-3.1.0-py3-none-any.whl.metadata (6.1 kB)
+Collecting djangocms-file==3.0.1 (from -r /home/andi/src/kairos/requirements.txt (line 12))
+  Downloading djangocms_file-3.0.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting djangocms-picture==4.1.1 (from -r /home/andi/src/kairos/requirements.txt (line 13))
+  Downloading djangocms_picture-4.1.1-py3-none-any.whl.metadata (8.8 kB)
+Requirement already satisfied: djangocms-bootstrap4==2.0.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 14)) (2.0.0)
+Requirement already satisfied: django-filer==3.1.2 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 15)) (3.1.2)
+Requirement already satisfied: Django==4.2.17 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 16)) (4.2.17)
+Requirement already satisfied: django-classy-tags==4.1.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 17)) (4.1.0)
+Collecting django-sekizai==4.1.0 (from -r /home/andi/src/kairos/requirements.txt (line 18))
+  Downloading django_sekizai-4.1.0-py3-none-any.whl.metadata (4.6 kB)
+Requirement already satisfied: django-mptt==0.16.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 19)) (0.16.0)
+Requirement already satisfied: django-crispy-forms==2.3 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 20)) (2.3)
+Requirement already satisfied: easy_thumbnails in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 21)) (2.8.5)
+Requirement already satisfied: html5lib>=1.0.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 22)) (1.1)
+Requirement already satisfied: Pillow>=3.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 23)) (12.1.1)
+Requirement already satisfied: pytz==2024.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 24)) (2024.1)
+Requirement already satisfied: requests in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 25)) (2.32.5)
+Requirement already satisfied: six in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 27)) (1.16.0)
+Collecting djangocms-frontend>=2.0.0 (from -r /home/andi/src/kairos/requirements.txt (line 32))
+  Using cached djangocms_frontend-2.3.0-py3-none-any.whl.metadata (9.6 kB)
+Requirement already satisfied: crispy-bootstrap4==2024.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 36)) (2024.1)
+Collecting djangocms-versioning==2.1.0 (from -r /home/andi/src/kairos/requirements.txt (line 38))
+  Downloading djangocms_versioning-2.1.0-py3-none-any.whl.metadata (4.3 kB)
+Requirement already satisfied: djangocms-text>=0.6.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 39)) (0.9.3)
+Requirement already satisfied: django-formtools>=2.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-cms==4.1.3->-r /home/andi/src/kairos/requirements.txt (line 4)) (2.5.1)
+Requirement already satisfied: packaging in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-cms==4.1.3->-r /home/andi/src/kairos/requirements.txt (line 4)) (26.0)
+Requirement already satisfied: setuptools in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-cms==4.1.3->-r /home/andi/src/kairos/requirements.txt (line 4)) (82.0.0)
+Requirement already satisfied: djangocms-attributes-field>=1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from djangocms-link==4.0.0->-r /home/andi/src/kairos/requirements.txt (line 7)) (4.1.2)
+Collecting djangocms-text-ckeditor>=3.1.0 (from djangocms-bootstrap4==2.0.0->-r /home/andi/src/kairos/requirements.txt (line 14))
+  Downloading djangocms_text_ckeditor-5.1.7-py3-none-any.whl.metadata (21 kB)
+Requirement already satisfied: django-polymorphic in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-filer==3.1.2->-r /home/andi/src/kairos/requirements.txt (line 15)) (4.1.0)
+Requirement already satisfied: asgiref<4,>=3.6.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from Django==4.2.17->-r /home/andi/src/kairos/requirements.txt (line 16)) (3.11.0)
+Requirement already satisfied: sqlparse>=0.3.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from Django==4.2.17->-r /home/andi/src/kairos/requirements.txt (line 16)) (0.5.3)
+Requirement already satisfied: django-js-asset in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-mptt==0.16.0->-r /home/andi/src/kairos/requirements.txt (line 19)) (2.0.0)
+Requirement already satisfied: django-fsm<3 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from djangocms-versioning==2.1.0->-r /home/andi/src/kairos/requirements.txt (line 38)) (2.8.2)
+Requirement already satisfied: types-requests in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from ae_notify->-r /home/andi/src/kairos/requirements.txt (line 3)) (2.32.4.20260107)
+Requirement already satisfied: webencodings in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from html5lib>=1.0.1->-r /home/andi/src/kairos/requirements.txt (line 22)) (0.5.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from requests->-r /home/andi/src/kairos/requirements.txt (line 25)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from requests->-r /home/andi/src/kairos/requirements.txt (line 25)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from requests->-r /home/andi/src/kairos/requirements.txt (line 25)) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from requests->-r /home/andi/src/kairos/requirements.txt (line 25)) (2025.11.12)
+Collecting django-entangled>=0.6 (from djangocms-frontend>=2.0.0->-r /home/andi/src/kairos/requirements.txt (line 32))
+  Using cached django_entangled-0.7-py3-none-any.whl.metadata (11 kB)
+INFO: pip is looking at multiple versions of djangocms-frontend to determine which version is compatible with other requirements. This could take a while.
+Collecting djangocms-frontend>=2.0.0 (from -r /home/andi/src/kairos/requirements.txt (line 32))
+  Downloading djangocms_frontend-2.2.0-py3-none-any.whl.metadata (9.6 kB)
+  Downloading djangocms_frontend-2.1.4-py3-none-any.whl.metadata (9.6 kB)
+  Downloading djangocms_frontend-2.1.3-py3-none-any.whl.metadata (9.6 kB)
+  Downloading djangocms_frontend-2.1.2-py3-none-any.whl.metadata (10 kB)
+  Downloading djangocms_frontend-2.1.1-py3-none-any.whl.metadata (10 kB)
+  Downloading djangocms_frontend-2.1.0-py3-none-any.whl.metadata (10 kB)
+  Downloading djangocms_frontend-2.0.0-py3-none-any.whl.metadata (10 kB)
+INFO: pip is still looking at multiple versions of djangocms-frontend to determine which version is compatible with other requirements. This could take a while.
+Collecting djangocms-bootstrap4==2.0.0 (from -r /home/andi/src/kairos/requirements.txt (line 14))
+  Using cached djangocms_bootstrap4-2.0.0-py3-none-any.whl.metadata (8.5 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+Collecting six (from -r /home/andi/src/kairos/requirements.txt (line 27))
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting idna<4,>=2.5 (from requests->-r /home/andi/src/kairos/requirements.txt (line 25))
+  Using cached idna-3.11-py3-none-any.whl.metadata (8.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests->-r /home/andi/src/kairos/requirements.txt (line 25))
+  Using cached charset_normalizer-3.4.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (39 kB)
+Collecting requests (from -r /home/andi/src/kairos/requirements.txt (line 25))
+  Using cached requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Collecting Pillow>=3.0 (from -r /home/andi/src/kairos/requirements.txt (line 23))
+  Using cached pillow-12.1.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.8 kB)
+Collecting html5lib>=1.0.1 (from -r /home/andi/src/kairos/requirements.txt (line 22))
+  Using cached html5lib-1.1-py2.py3-none-any.whl.metadata (16 kB)
+Collecting easy_thumbnails (from -r /home/andi/src/kairos/requirements.txt (line 21))
+  Using cached easy_thumbnails-2.10.1-py3-none-any.whl.metadata (15 kB)
+Collecting djangocms-icon>=2.0.0 (from -r /home/andi/src/kairos/requirements.txt (line 8))
+  Downloading djangocms_icon-2.1.1-py3-none-any.whl.metadata (9.6 kB)
+Collecting ae_notify (from -r /home/andi/src/kairos/requirements.txt (line 3))
+  Using cached ae_notify-0.3.6-py3-none-any.whl.metadata (5.6 kB)
+Collecting ae_django_utils (from -r /home/andi/src/kairos/requirements.txt (line 2))
+  Using cached ae_django_utils-0.3.2-py3-none-any.whl.metadata (5.6 kB)
+Collecting ae_base (from -r /home/andi/src/kairos/requirements.txt (line 1))
+  Using cached ae_base-0.3.80-py3-none-any.whl.metadata (5.3 kB)
+Collecting django-fsm<3 (from djangocms-versioning==2.1.0->-r /home/andi/src/kairos/requirements.txt (line 38))
+  Using cached django_fsm-2.8.2-py2.py3-none-any.whl.metadata (1.9 kB)
+Collecting asgiref<4,>=3.6.0 (from Django==4.2.17->-r /home/andi/src/kairos/requirements.txt (line 16))
+  Using cached asgiref-3.11.1-py3-none-any.whl.metadata (9.3 kB)
+Collecting crispy-bootstrap4==2024.1 (from -r /home/andi/src/kairos/requirements.txt (line 36))
+  Using cached crispy_bootstrap4-2024.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting pytz==2024.1 (from -r /home/andi/src/kairos/requirements.txt (line 24))
+  Using cached pytz-2024.1-py2.py3-none-any.whl.metadata (22 kB)
+Collecting django-crispy-forms==2.3 (from -r /home/andi/src/kairos/requirements.txt (line 20))
+  Using cached django_crispy_forms-2.3-py3-none-any.whl.metadata (5.1 kB)
+Collecting django-mptt==0.16.0 (from -r /home/andi/src/kairos/requirements.txt (line 19))
+  Using cached django_mptt-0.16.0-py3-none-any.whl.metadata (5.2 kB)
+Collecting django-classy-tags==4.1.0 (from -r /home/andi/src/kairos/requirements.txt (line 17))
+  Using cached django_classy_tags-4.1.0-py3-none-any.whl.metadata (5.3 kB)
+Collecting Django==4.2.17 (from -r /home/andi/src/kairos/requirements.txt (line 16))
+  Using cached Django-4.2.17-py3-none-any.whl.metadata (4.1 kB)
+Collecting django-filer==3.1.2 (from -r /home/andi/src/kairos/requirements.txt (line 15))
+  Using cached django_filer-3.1.2-py3-none-any.whl.metadata (5.6 kB)
+Collecting django-treebeard==4.7.1 (from -r /home/andi/src/kairos/requirements.txt (line 6))
+  Using cached django_treebeard-4.7.1-py3-none-any.whl.metadata (2.7 kB)
+
+The conflict is caused by:
+ERROR: Cannot install -r /home/andi/src/kairos/requirements.txt (line 14), -r /home/andi/src/kairos/requirements.txt (line 32) and djangocms-link==4.0.0 because these package versions have conflicting dependencies.
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+    The user requested djangocms-link==4.0.0
+    djangocms-bootstrap4 2.0.0 depends on djangocms-link>=2.5.0
+    djangocms-frontend 2.3.0 depends on djangocms-link>=5
+    djangocms-frontend 2.2.0 depends on djangocms-link>=5
+    djangocms-frontend 2.1.4 depends on djangocms-link>=5
+    djangocms-frontend 2.1.3 depends on djangocms-link>=5
+    djangocms-frontend 2.1.2 depends on djangocms-link>=5
+    djangocms-frontend 2.1.1 depends on djangocms-link>=5
+    djangocms-frontend 2.1.0 depends on djangocms-link>=5
+    djangocms-frontend 2.0.0 depends on djangocms-link>=5
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    djangocms-link
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+
+# step3_cms4 - THIRD TRY after manually corrected djangocms-link version to >= 5.x
+
+/home/andi/.pyenv/versions/web312/bin/python -X pycache_prefix=/home/andi/.cache/JetBrains/PyCharm2025.3/cpython-cache /snap/pycharm-community/580/plugins/python-ce/helpers/pydev/pydevd.py --multiprocess --qt-support=auto --client 127.0.0.1 --port 36125 --file /home/andi/src/django_playground/migration/step3_cms4.py 
+Connected to: <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 47752), raddr=('127.0.0.1', 36125)>.
+Connected to pydev debugger (build 253.31033.139)
+
+┌────────────────────────────┐
+│  ⚠  CRITICAL BACKUP CHECK  │
+└────────────────────────────┘
+
+
+This step modifies the CMS database structure irreversibly.
+Before proceeding, confirm you have:
+  ✔ A full database backup  (project.db.bak or similar)
+  ✔ A full media/static files backup
+  ✔ The project committed to version control
+  ✔ step2_django42.py completed successfully
+
+Also confirm: Django is at 4.2 (NOT 5.x).
+Press ENTER to continue or Ctrl+C to abort.
+
+
+  ✔  Python 3.12.9 ✔
+  ✔  Virtual env: /home/andi/.pyenv/versions/web312
+  ℹ  Project root: /home/andi/src/kairos
+  ✔  DB backed up → /home/andi/src/kairos/project_pre_step3_cms4.db.bak
+
+┌─────────────────────────────┐
+│  Updating requirements.txt  │
+└─────────────────────────────┘
+
+  ✔  Backed up /home/andi/src/kairos/requirements.txt → requirements.txt.bak
+  ✔    Updating: django-cms==4.1.3  →  django-cms==4.1.3
+  ✔    Updating: djangocms-admin-style==3.3.1  →  djangocms-admin-style==3.3.1
+  ✔    Updating: django-treebeard==4.7.1  →  django-treebeard==4.7.1
+  ✔    Updating: djangocms-link==4.0.0  →  djangocms-link>=5.0.0
+  ✔    Updating: djangocms-icon>=2.0.0  →  djangocms-icon>=2.0.0
+  ✔    Updating: djangocms-style==3.1.0  →  djangocms-style==3.1.0
+  ✔    Updating: djangocms-googlemap==2.2.0  →  djangocms-googlemap==2.2.0
+  ✔    Updating: djangocms-video==3.1.0  →  djangocms-video==3.1.0
+  ✔    Updating: djangocms-file==3.0.1  →  djangocms-file==3.0.1
+  ✔    Updating: djangocms-picture==4.1.1  →  djangocms-picture==4.1.1
+  ✔    Updating: django-filer==3.1.2  →  django-filer==3.1.2
+  ✔    Updating: Django==4.2.17  →  Django==4.2.17
+  ✔    Updating: django-classy-tags==4.1.0  →  django-classy-tags==4.1.0
+  ✔    Updating: django-sekizai==4.1.0  →  django-sekizai==4.1.0
+  ✔    Updating: django-mptt==0.16.0  →  django-mptt==0.16.0
+  ✔    Updating: django-crispy-forms==2.3  →  django-crispy-forms==2.3
+  ✔    Updating: pytz==2024.1  →  pytz==2024.1
+  ✔    Updating: djangocms-frontend>=2.0.0  →  djangocms-frontend>=2.0.0
+  ✔    Updating: crispy-bootstrap4==2024.1  →  crispy-bootstrap4==2024.1
+  ✔    Updating: djangocms-versioning==2.1.0  →  djangocms-versioning==2.1.0
+  ✔    Updating: djangocms-text>=0.6.0  →  djangocms-text>=0.6.0
+  ✔    Updating: djangocms-frontend>=2.0.0  →  djangocms-frontend>=2.0.0
+  ✔    Updating: djangocms-versioning==2.1.0  →  djangocms-versioning==2.1.0
+  ✔    Updating: djangocms-text>=0.6.0  →  djangocms-text>=0.6.0
+  ✔    Updating: djangocms-frontend>=2.0.0  →  djangocms-frontend>=2.0.0
+  ✔    Adding: djangocms-versioning==2.1.0
+  ✔    Adding: djangocms-text>=0.6.0
+  ✔    Adding: djangocms-frontend>=2.0.0
+  ✔    Adding: # NOTE: djangocms-bootstrap4 removed AFTER running step3_kairos_bootstrap4_migrate.py
+  ✔    Adding: # NOTE: pytz kept intentionally — remove in step5_django52.py only
+
+┌───────────────────────────────┐
+│  Installing updated packages  │
+└───────────────────────────────┘
+
+  ℹ  $ /home/andi/.pyenv/versions/web312/bin/python -m pip uninstall -y djangocms-text-ckeditor django-cms
+WARNING: Skipping djangocms-text-ckeditor as it is not installed.
+WARNING: Skipping django-cms as it is not installed.
+  ℹ  $ /home/andi/.pyenv/versions/web312/bin/python -m pip install -r /home/andi/src/kairos/requirements.txt
+Requirement already satisfied: ae_base in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 1)) (0.3.80)
+Requirement already satisfied: ae_django_utils in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 2)) (0.3.2)
+Requirement already satisfied: ae_notify in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 3)) (0.3.6)
+Collecting django-cms==4.1.3 (from -r /home/andi/src/kairos/requirements.txt (line 4))
+  Using cached django_cms-4.1.3-py2.py3-none-any.whl.metadata (7.6 kB)
+Collecting djangocms-admin-style==3.3.1 (from -r /home/andi/src/kairos/requirements.txt (line 5))
+  Using cached djangocms_admin_style-3.3.1-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: django-treebeard==4.7.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 6)) (4.7.1)
+Collecting djangocms-link>=5.0.0 (from -r /home/andi/src/kairos/requirements.txt (line 7))
+  Using cached djangocms_link-5.1.1-py3-none-any.whl.metadata (12 kB)
+Requirement already satisfied: djangocms-icon>=2.0.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 8)) (2.0.0)
+Collecting djangocms-style==3.1.0 (from -r /home/andi/src/kairos/requirements.txt (line 9))
+  Using cached djangocms_style-3.1.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting djangocms-googlemap==2.2.0 (from -r /home/andi/src/kairos/requirements.txt (line 10))
+  Using cached djangocms_googlemap-2.2.0-py3-none-any.whl.metadata (5.8 kB)
+Collecting djangocms-video==3.1.0 (from -r /home/andi/src/kairos/requirements.txt (line 11))
+  Using cached djangocms_video-3.1.0-py3-none-any.whl.metadata (6.1 kB)
+Collecting djangocms-file==3.0.1 (from -r /home/andi/src/kairos/requirements.txt (line 12))
+  Using cached djangocms_file-3.0.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting djangocms-picture==4.1.1 (from -r /home/andi/src/kairos/requirements.txt (line 13))
+  Using cached djangocms_picture-4.1.1-py3-none-any.whl.metadata (8.8 kB)
+Requirement already satisfied: djangocms-bootstrap4==2.0.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 14)) (2.0.0)
+Requirement already satisfied: django-filer==3.1.2 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 15)) (3.1.2)
+Requirement already satisfied: Django==4.2.17 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 16)) (4.2.17)
+Requirement already satisfied: django-classy-tags==4.1.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 17)) (4.1.0)
+Collecting django-sekizai==4.1.0 (from -r /home/andi/src/kairos/requirements.txt (line 18))
+  Using cached django_sekizai-4.1.0-py3-none-any.whl.metadata (4.6 kB)
+Requirement already satisfied: django-mptt==0.16.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 19)) (0.16.0)
+Requirement already satisfied: django-crispy-forms==2.3 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 20)) (2.3)
+Requirement already satisfied: easy_thumbnails in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 21)) (2.8.5)
+Requirement already satisfied: html5lib>=1.0.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 22)) (1.1)
+Requirement already satisfied: Pillow>=3.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 23)) (12.1.1)
+Requirement already satisfied: pytz==2024.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 24)) (2024.1)
+Requirement already satisfied: requests in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 25)) (2.32.5)
+Requirement already satisfied: six in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 27)) (1.16.0)
+Collecting djangocms-frontend>=2.0.0 (from -r /home/andi/src/kairos/requirements.txt (line 32))
+  Using cached djangocms_frontend-2.3.0-py3-none-any.whl.metadata (9.6 kB)
+Requirement already satisfied: crispy-bootstrap4==2024.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 36)) (2024.1)
+Collecting djangocms-versioning==2.1.0 (from -r /home/andi/src/kairos/requirements.txt (line 38))
+  Using cached djangocms_versioning-2.1.0-py3-none-any.whl.metadata (4.3 kB)
+Requirement already satisfied: djangocms-text>=0.6.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from -r /home/andi/src/kairos/requirements.txt (line 39)) (0.9.3)
+Requirement already satisfied: django-formtools>=2.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-cms==4.1.3->-r /home/andi/src/kairos/requirements.txt (line 4)) (2.5.1)
+Requirement already satisfied: packaging in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-cms==4.1.3->-r /home/andi/src/kairos/requirements.txt (line 4)) (26.0)
+Requirement already satisfied: setuptools in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-cms==4.1.3->-r /home/andi/src/kairos/requirements.txt (line 4)) (82.0.0)
+Requirement already satisfied: djangocms-attributes-field>=1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from djangocms-style==3.1.0->-r /home/andi/src/kairos/requirements.txt (line 9)) (4.1.2)
+Collecting djangocms-text-ckeditor>=3.1.0 (from djangocms-bootstrap4==2.0.0->-r /home/andi/src/kairos/requirements.txt (line 14))
+  Using cached djangocms_text_ckeditor-5.1.7-py3-none-any.whl.metadata (21 kB)
+Requirement already satisfied: django-polymorphic in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-filer==3.1.2->-r /home/andi/src/kairos/requirements.txt (line 15)) (4.1.0)
+Requirement already satisfied: asgiref<4,>=3.6.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from Django==4.2.17->-r /home/andi/src/kairos/requirements.txt (line 16)) (3.11.0)
+Requirement already satisfied: sqlparse>=0.3.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from Django==4.2.17->-r /home/andi/src/kairos/requirements.txt (line 16)) (0.5.3)
+Requirement already satisfied: django-js-asset in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from django-mptt==0.16.0->-r /home/andi/src/kairos/requirements.txt (line 19)) (2.0.0)
+Requirement already satisfied: django-fsm<3 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from djangocms-versioning==2.1.0->-r /home/andi/src/kairos/requirements.txt (line 38)) (2.8.2)
+Requirement already satisfied: types-requests in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from ae_notify->-r /home/andi/src/kairos/requirements.txt (line 3)) (2.32.4.20260107)
+Requirement already satisfied: webencodings in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from html5lib>=1.0.1->-r /home/andi/src/kairos/requirements.txt (line 22)) (0.5.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from requests->-r /home/andi/src/kairos/requirements.txt (line 25)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from requests->-r /home/andi/src/kairos/requirements.txt (line 25)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from requests->-r /home/andi/src/kairos/requirements.txt (line 25)) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from requests->-r /home/andi/src/kairos/requirements.txt (line 25)) (2025.11.12)
+Collecting django-entangled>=0.6 (from djangocms-frontend>=2.0.0->-r /home/andi/src/kairos/requirements.txt (line 32))
+  Using cached django_entangled-0.7-py3-none-any.whl.metadata (11 kB)
+Requirement already satisfied: lxml in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from djangocms-text>=0.6.0->-r /home/andi/src/kairos/requirements.txt (line 39)) (6.0.2)
+Requirement already satisfied: nh3 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from djangocms-text>=0.6.0->-r /home/andi/src/kairos/requirements.txt (line 39)) (0.3.2)
+Requirement already satisfied: svglib in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from easy-thumbnails[svg]->django-filer==3.1.2->-r /home/andi/src/kairos/requirements.txt (line 15)) (1.5.1)
+Requirement already satisfied: reportlab in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from easy-thumbnails[svg]->django-filer==3.1.2->-r /home/andi/src/kairos/requirements.txt (line 15)) (4.4.5)
+Requirement already satisfied: tinycss2>=0.6.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from svglib->easy-thumbnails[svg]->django-filer==3.1.2->-r /home/andi/src/kairos/requirements.txt (line 15)) (1.5.1)
+Requirement already satisfied: cssselect2>=0.2.0 in /home/andi/.pyenv/versions/web312/lib/python3.12/site-packages (from svglib->easy-thumbnails[svg]->django-filer==3.1.2->-r /home/andi/src/kairos/requirements.txt (line 15)) (0.8.0)
+Downloading django_cms-4.1.3-py2.py3-none-any.whl (2.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 403.5 kB/s  0:00:07
+Downloading djangocms_admin_style-3.3.1-py3-none-any.whl (408 kB)
+Downloading djangocms_style-3.1.0-py3-none-any.whl (127 kB)
+Downloading djangocms_googlemap-2.2.0-py3-none-any.whl (219 kB)
+Downloading djangocms_video-3.1.0-py3-none-any.whl (166 kB)
+Downloading djangocms_file-3.0.1-py3-none-any.whl (141 kB)
+Downloading djangocms_picture-4.1.1-py3-none-any.whl (347 kB)
+Downloading django_sekizai-4.1.0-py3-none-any.whl (8.6 kB)
+Downloading djangocms_versioning-2.1.0-py3-none-any.whl (681 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 681.4/681.4 kB 326.6 kB/s  0:00:01
+Using cached djangocms_link-5.1.1-py3-none-any.whl (163 kB)
+Using cached djangocms_frontend-2.3.0-py3-none-any.whl (4.6 MB)
+Using cached django_entangled-0.7-py3-none-any.whl (8.9 kB)
+Downloading djangocms_text_ckeditor-5.1.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 298.4 kB/s  0:00:06
+Installing collected packages: djangocms-admin-style, django-entangled, django-sekizai, django-cms, djangocms-versioning, djangocms-text-ckeditor, djangocms-video, djangocms-style, djangocms-picture, djangocms-link, djangocms-googlemap, djangocms-file, djangocms-frontend
+  Attempting uninstall: djangocms-admin-style
+    Found existing installation: djangocms-admin-style 3.2.3
+    Uninstalling djangocms-admin-style-3.2.3:
+      Successfully uninstalled djangocms-admin-style-3.2.3
+  Attempting uninstall: django-entangled
+    Found existing installation: django-entangled 0.5.4
+    Uninstalling django-entangled-0.5.4:
+      Successfully uninstalled django-entangled-0.5.4
+  Attempting uninstall: django-sekizai
+    Found existing installation: django-sekizai 4.0.0
+    Uninstalling django-sekizai-4.0.0:
+      Successfully uninstalled django-sekizai-4.0.0
+  Attempting uninstall: djangocms-video
+    Found existing installation: djangocms-video 3.0.0
+    Uninstalling djangocms-video-3.0.0:
+      Successfully uninstalled djangocms-video-3.0.0
+  Attempting uninstall: djangocms-style
+    Found existing installation: djangocms-style 3.0.0
+    Uninstalling djangocms-style-3.0.0:
+      Successfully uninstalled djangocms-style-3.0.0
+  Attempting uninstall: djangocms-picture
+    Found existing installation: djangocms-picture 3.0.0
+    Uninstalling djangocms-picture-3.0.0:
+      Successfully uninstalled djangocms-picture-3.0.0
+  Attempting uninstall: djangocms-link
+    Found existing installation: djangocms-link 4.0.0
+    Uninstalling djangocms-link-4.0.0:
+      Successfully uninstalled djangocms-link-4.0.0
+  Attempting uninstall: djangocms-googlemap
+    Found existing installation: djangocms-googlemap 2.0.0
+    Uninstalling djangocms-googlemap-2.0.0:
+      Successfully uninstalled djangocms-googlemap-2.0.0
+  Attempting uninstall: djangocms-file
+    Found existing installation: djangocms-file 3.0.0
+    Uninstalling djangocms-file-3.0.0:
+      Successfully uninstalled djangocms-file-3.0.0
+  Attempting uninstall: djangocms-frontend
+    Found existing installation: djangocms-frontend 1.3.5
+    Uninstalling djangocms-frontend-1.3.5:
+      Successfully uninstalled djangocms-frontend-1.3.5
+
+Successfully installed django-cms-4.1.3 django-entangled-0.7 django-sekizai-4.1.0 djangocms-admin-style-3.3.1 djangocms-file-3.0.1 djangocms-frontend-2.3.0 djangocms-googlemap-2.2.0 djangocms-link-5.1.1 djangocms-picture-4.1.1 djangocms-style-3.1.0 djangocms-text-ckeditor-5.1.7 djangocms-versioning-2.1.0 djangocms-video-3.1.0
+
+┌──────────────────────────────────────────────────┐
+│  Checking INSTALLED_APPS for CMS 4 requirements  │
+└──────────────────────────────────────────────────┘
+
+  ⚠  
+  settings.py — manual INSTALLED_APPS edits required:
+  ⚠    REMOVE  'djangocms_text_ckeditor'
+  ADD     'djangocms_text'
+  ⚠    KEEP    'djangocms_bootstrap4' temporarily (needed by frontend migration)
+  ADD     'djangocms_frontend'  ← add AFTER 'djangocms_bootstrap4'
+  REMOVE  'djangocms_bootstrap4' only AFTER running:
+          python step3_kairos_bootstrap4_migrate.py --mode frontend
+  ⚠    ADD     'djangocms_versioning'  ← must appear BEFORE 'cms' in INSTALLED_APPS
+  ⚠  
+  Required order inside INSTALLED_APPS:
+    'djangocms_versioning',   # BEFORE cms
+    'cms',
+    'menus',
+    'djangocms_text',
+    # ... other djangocms_* plugins
+
+
+┌────────────────────────────────────┐
+│  Patching CMS_ settings for CMS 4  │
+└────────────────────────────────────┘
+
+  ✔  Added 'DJANGOCMS_VERSIONING_LOCK_VERSIONS = False  # Set True to prevent concurrent editing' to settings.py
+  ✔    settings.py: added DJANGOCMS_VERSIONING_LOCK_VERSIONS
+
+┌──────────────────────────────┐
+│  Patching CMS template tags  │
+└──────────────────────────────┘
+
+
+┌──────────────────────────────────────┐
+│  Checking custom CMS plugin classes  │
+└──────────────────────────────────────┘
+
+
+┌────────────────────────────────────┐
+│  Checking CMS apphook definitions  │
+└────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  Scanning for CMS Page model attribute access (manual review required)  │
+└─────────────────────────────────────────────────────────────────────────┘
+
+  ✔    No obvious Page attribute issues found. cms4_page_attribute_review.txt is empty.
+
+┌──────────────────────────────────────────────────┐
+│  Generating djangocms-frontend migration report  │
+└──────────────────────────────────────────────────┘
+
+  ✔    Migration report → cms4_bootstrap4_migration.txt
+/snap/pycharm-community/580/plugins/python-ce/helpers/pydev/pydevd.py:1133: RuntimeWarning: assigning None to 1 unbound local
+  frame.f_lineno = line
+  ⚠    'versioning_create_initial_versions' not available yet — OK at this stage.
+  ⚠    Run it manually once djangocms-versioning is fully configured.
+
+┌─────────────────────┐
+│  Step 3 complete ✔  │
+└─────────────────────┘
+
+
+Manual follow-up required:
+  1. Edit INSTALLED_APPS as described in the warnings above:
+       Keep 'djangocms_bootstrap4' temporarily.
+       Add  'djangocms_frontend' after it.
+  2. Open cms4_page_attribute_review.txt — fix each listed location.
+  3. Open cms4_bootstrap4_migration.txt — follow the step-by-step guide.
+  4. Run FK remapping FIRST:
+       python step3_kairos_bootstrap4_migrate.py --db project.db --mode remap-fks
+  5. Run the djangocms-frontend migration command:
+       python manage.py cms_frontend migrate bootstrap4
+  6. Verify the site renders correctly, then remove djangocms-bootstrap4:
+       python step3_kairos_bootstrap4_migrate.py --mode cleanup
+  7. Start dev server, verify CMS pages in admin.
+  8. Run: python manage.py check --deploy
+  9. Commit to version control.
+ 10. Then: python step4_cms5.py --project-root .
+
+

@@ -1,22 +1,21 @@
 ae_base
 ae_django_utils
 ae_notify
-django-cms>=3.11.10,<4.0        # cannot install ==3.11.8
-djangocms-admin-style==3.2.3
+django-cms==5.0.4  # 4.1.3
+djangocms-admin-style==3.3.1
 django-treebeard==4.7.1
-djangocms-text-ckeditor==5.1.1  # 4.1.0 does not exist (Gemini recommends 5.1.1)
-djangocms-link==4.0.0           # 3.3.1 does not exist, Gemini recommends 3.1.0 but conflicts later w/ django-treebeard==4.7.1
-djangocms-icon==2.0.0
-djangocms-style==3.0.0
-djangocms-googlemap==2.0.0
-djangocms-video==3.0.0
-djangocms-file==3.0.0
-djangocms-picture==3.0.0        # 3.1.0 does not exist
+djangocms-link>=5.0.0
+djangocms-icon>=2.0.0
+djangocms-style==3.1.0
+djangocms-googlemap==2.2.0
+djangocms-video==3.1.0
+djangocms-file==3.0.1
+djangocms-picture==4.1.1
 djangocms-bootstrap4==2.0.0
 django-filer==3.1.2
 Django==4.2.17
 django-classy-tags==4.1.0
-django-sekizai==4.0.0
+django-sekizai==4.1.0
 django-mptt==0.16.0
 django-crispy-forms==2.3
 easy_thumbnails
@@ -29,9 +28,18 @@ six
 
 # Required by Django 3.2+ for explicit default primary key type
 
-# Gemini recommended to add:
-djangocms-frontend>=1.3.0,<2.0
+# Gemini recommended to add: djangocms-frontend>=2.0.0
+# Gemini recommended to add: djangocms-alias>=2.0.0 (replaces django-cms-4.1.3 with 5.0.4, better to skip CMS 4.x)
+djangocms_alias>=2.0.0
 # claude recommended 1.14.0: django-crispy-forms>=2.1
 # depends on django>=4.2: crispy-bootstrap4>=2024.1
 
 crispy-bootstrap4==2024.1
+
+djangocms_versioning==2.1.0
+djangocms_text>=0.6.0
+djangocms_frontend>=2.0.0
+# NOTE: djangocms-bootstrap4 removed AFTER running step3_kairos_bootstrap4_migrate.py
+# NOTE: pytz kept intentionally — remove in step5_django52.py only
+
+django_fsm>=2.8.0
