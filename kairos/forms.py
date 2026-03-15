@@ -19,6 +19,7 @@ phone_conf = settings.FIELD_VALIDATOR_RE_MSG['phone']
 phone_validators = [RegexValidator(_lazy_re_compile(phone_conf[0]), lazy_(phone_conf[1]), 'invalid')]
 
 
+# pylint: disable=too-many-ancestors
 class MemberEmailSignupForm(UserCreationForm):
     """ form to initiate member signup/registration per email. """
     error_css_class = "text-danger"      # added to tr-element class (and not to embedded th/label or td/input elements)

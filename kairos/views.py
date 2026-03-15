@@ -5,7 +5,7 @@ from typing import Any, Optional
 from django.conf import settings                                                # type: ignore
 from django.contrib import messages                                             # type: ignore
 from django.contrib.auth import get_user_model                                  # type: ignore
-from django.contrib.auth.models import Group, User                              # type: ignore # noqa: E402
+from django.contrib.auth.models import Group, User      # type: ignore # noqa: E402 # pylint: disable=imported-auth-user
 from django.contrib.auth.tokens import PasswordResetTokenGenerator              # type: ignore
 from django.contrib.auth.views import LoginView                                 # type: ignore
 from django.db.models import IntegerField, Q                                    # type: ignore
@@ -77,6 +77,7 @@ def _duplicate_members(username: str, phone: str, email: str, exclude_pk: int = 
     return get_user_model().objects.exclude(Q(pk=exclude_pk) | Q(is_staff=True)).filter(dup_filter)
 
 
+# pylint: disable=too-many-arguments,too-many-positional-arguments
 def _dup_member_messages(dup_members: list[User], request: HttpRequest,
                          msg_prefix: str, username: str, phone: str, email: str) -> bool:
     for dup_mbr in dup_members or []:

@@ -4,7 +4,7 @@ import os
 from typing import Any, Iterable, Optional, Union
 
 from django.contrib import messages                             # type: ignore
-from django.contrib.auth.models import User                     # type: ignore
+from django.contrib.auth.models import User                     # type: ignore # pylint: disable=imported-auth-user
 from django.db import models                                    # type: ignore
 from django.db.models import Q                                  # type: ignore
 from django.http import HttpRequest                             # type: ignore
@@ -54,6 +54,7 @@ notification_service = Notifications(
 )
 
 
+# pylint: disable=too-many-arguments,too-many-positional-arguments
 def send_chg_notif(mode: str, changes: Iterable[str], current_user: User, request: HttpRequest,
                    owner: Optional[User] = None, item: str = "", url: str = "", subject: Optional[str] = None,
                    notify_members: Optional[bool] = True):

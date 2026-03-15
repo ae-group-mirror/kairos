@@ -3,7 +3,7 @@ from typing import Union
 
 from django import template                                     # type: ignore
 from django.contrib.auth import get_user_model                  # type: ignore
-from django.contrib.auth.models import User                     # type: ignore
+from django.contrib.auth.models import User                     # type: ignore # pylint: disable=imported-auth-user
 
 from ae.django_utils import generic_language                    # type: ignore
 

@@ -14,7 +14,8 @@ from django.contrib import messages                                     # type: 
 from ae.base import load_dotenvs                                        # type: ignore
 
 
-# temp. fix for djangocms-bootstrap4
+"""fully remove later?!?!?
+# temp. fix for djangocms-bootstrap4?!?!?
 import django.utils.translation     # type: ignore # noqa: F401
 from django.utils import translation
 
@@ -27,7 +28,7 @@ if not hasattr(translation, 'ugettext_lazy'):
     translation.ugettext_lazy = translation.gettext_lazy
 if not hasattr(translation, 'ugettext_noop'):
     translation.ugettext_noop = translation.gettext_noop
-
+"""
 
 load_dotenvs()
 
@@ -78,37 +79,57 @@ INSTALLED_APPS = [
     'django.contrib.sites',
     'django.contrib.sitemaps',
 
+    'djangocms_versioning',  # ← NEU, muss VOR 'cms' stehen!
     'cms',
     'menus',
     'menus.templatetags',
-    'djangocms_text_ckeditor',
+    # 'djangocms_text_ckeditor',
+    'djangocms_text',         # ← statt djangocms_text_ckeditor
     'sekizai',
     'treebeard',
     'filer',
     'easy_thumbnails',
-    'djangocms_bootstrap4',
-    'djangocms_bootstrap4.contrib.bootstrap4_alerts',
-    'djangocms_bootstrap4.contrib.bootstrap4_badge',
-    'djangocms_bootstrap4.contrib.bootstrap4_card',
-    'djangocms_bootstrap4.contrib.bootstrap4_carousel',
-    'djangocms_bootstrap4.contrib.bootstrap4_collapse',
-    'djangocms_bootstrap4.contrib.bootstrap4_content',
-    'djangocms_bootstrap4.contrib.bootstrap4_grid',
-    'djangocms_bootstrap4.contrib.bootstrap4_jumbotron',
-    'djangocms_bootstrap4.contrib.bootstrap4_link',
-    'djangocms_bootstrap4.contrib.bootstrap4_listgroup',
-    'djangocms_bootstrap4.contrib.bootstrap4_media',
-    'djangocms_bootstrap4.contrib.bootstrap4_picture',
-    'djangocms_bootstrap4.contrib.bootstrap4_tabs',
-    'djangocms_bootstrap4.contrib.bootstrap4_utilities',
+    # 'djangocms_bootstrap4',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_alerts',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_badge',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_card',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_carousel',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_collapse',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_content',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_grid',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_jumbotron',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_link',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_listgroup',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_media',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_picture',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_tabs',
+    # 'djangocms_bootstrap4.contrib.bootstrap4_utilities',
     'djangocms_file',
-    'djangocms_icon',
     'djangocms_link',
+    'djangocms_frontend',  # added after bootstrap4 for migration
+    'djangocms_frontend.contrib.accordion',
+    'djangocms_frontend.contrib.alert',
+    'djangocms_frontend.contrib.badge',
+    'djangocms_frontend.contrib.card',
+    'djangocms_frontend.contrib.carousel',
+    'djangocms_frontend.contrib.collapse',
+    'djangocms_frontend.contrib.content',
+    'djangocms_frontend.contrib.grid',
+    'djangocms_frontend.contrib.image',
+    'djangocms_frontend.contrib.jumbotron',
+    'djangocms_frontend.contrib.link',
+    'djangocms_frontend.contrib.listgroup',
+    'djangocms_frontend.contrib.media',
+    'djangocms_frontend.contrib.navigation',
+    'djangocms_frontend.contrib.tabs',
+    'djangocms_frontend.contrib.utilities',
+    'djangocms_icon',
     'djangocms_picture',
     'djangocms_style',
     'djangocms_googlemap',
     'djangocms_video',
     'crispy_forms',
+    'crispy_bootstrap4',
 
     'kairos',
     'mbr_announcements',
@@ -303,3 +324,7 @@ USE_L10N = True
 USE_DEPRECATED_PYTZ = False
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = ("bootstrap4",)
+
+DJANGOCMS_VERSIONING_LOCK_VERSIONS = False  # Set True to prevent concurrent editing
+CMS_CONFIRM_VERSION4 = True
+DJANGOCMS_FRONTEND_FRAMEWORK = 'bootstrap5'

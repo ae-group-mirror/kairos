@@ -4,7 +4,7 @@
     {% csrf_token %}
     <div class="row align-items-end">
         <div class="col p-0">
-            <label class="pr-3" title="{% translate "show announcements of all languages" %}">
+            <label class="pe-3" title="{% translate "show announcements of all languages" %}">
                 <input type="radio" name="l" value='0' autocomplete="off"
                        onclick="document.getElementById('filter_form').submit()"
                        {% if request.GET.l != '1' %}checked{% endif %}
@@ -24,7 +24,7 @@
                 </span>
             </label>
         </div>
-        <div class="col p-0 text-right">{% if user.is_authenticated %}
+        <div class="col p-0 text-end">{% if user.is_authenticated %}
             <label title="{% translate "only show your announcements" %}">
                 <input type="radio" name="u" value="1"
                        onclick="document.getElementById('filter_form').submit()"
@@ -34,7 +34,7 @@
                       style="cursor: pointer; font-size: {% if request.GET.u == "1" %}1.8{% else %}1.2{% endif %}rem;">
                 </span>
             </label>
-            <label class="pl-3" title="{% translate "show the announcements of all members" %}">
+            <label class="ps-3" title="{% translate "show the announcements of all members" %}">
                 <input type="radio" name="u" value="0"
                        onclick="document.getElementById('filter_form').submit()"
                        {% if request.GET.u != "1" %}checked{% endif %}

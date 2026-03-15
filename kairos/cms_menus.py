@@ -17,6 +17,8 @@ def _select_node(nodes, slug):
 @menu_pool.register_modifier
 class SelectionAndOrdering(Modifier):                                           # pylint: disable=too-few-public-methods
     """ modify menu items/nodes in order to select sub-urls and to sort/order them. """
+
+    # pylint: disable=too-many-arguments,too-many-positional-arguments
     def modify(self, request, nodes, namespace, root_id, post_cut, breadcrumb):  # pylint: disable=too-many-arguments
         """ select and order menu items by their reverse-id (for cms pages) or id (for nodes added via get_nodes()). """
         if post_cut:

@@ -4,16 +4,16 @@ import datetime
 from typing import Any, Optional
 from urllib.parse import urlparse
 
-from django.contrib.auth.models import User                             # type: ignore
-from django.db.models import Q                                          # type: ignore
-from django.http import HttpRequest, HttpResponseRedirect               # type: ignore
-from django.urls import reverse                                         # type: ignore
-from django.utils import timezone                                       # type: ignore
-from django.utils.text import slugify                                   # type: ignore
-from django.utils.translation import gettext as _, override             # type: ignore
-from django.views.generic import ListView                               # type: ignore
+from django.contrib.auth.models import User                         # type: ignore # pylint: disable=imported-auth-user
+from django.db.models import Q                                      # type: ignore
+from django.http import HttpRequest, HttpResponseRedirect           # type: ignore
+from django.urls import reverse                                     # type: ignore
+from django.utils import timezone                                   # type: ignore
+from django.utils.text import slugify                               # type: ignore
+from django.utils.translation import gettext as _, override         # type: ignore
+from django.views.generic import ListView                           # type: ignore
 
-from ae.django_utils import set_url_part, requested_language            # type: ignore
+from ae.django_utils import set_url_part, requested_language        # type: ignore
 
 from kairos.middleware import HIDDEN_LANG_SESSION_KEY
 from kairos.utils import member_filter, send_chg_notif
@@ -25,6 +25,7 @@ EXC_ADD_MARKER = 'EmptyMemberAnnouncement'
 EXC_ANCHOR_ID_PREFIX = "MAnnAIdP"
 
 
+# pylint: disable=too-many-arguments,too-many-positional-arguments
 def check_change_notification(log_desc: str, rec: MemberAnnouncement, current_user: User, request: HttpRequest,
                               chk_desc: str = "", url: str = "", notify_members: Optional[bool] = True):
     """ check changes on MemberAnnouncement record and send notifications if yes.
@@ -115,6 +116,7 @@ class AnnouncementsListView(ListView):
         """ filter by currently selected language and order by category-name, action and newest changes first. """
         return get_queryset(self.request)
 
+    # pylint: disable=too-many-locals
     def post(self, request: HttpRequest, *_args, **kwargs):
         """ handle member announcements add, delete and change of description. """
         current_user = request.user

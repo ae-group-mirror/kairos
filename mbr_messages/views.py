@@ -5,7 +5,7 @@ import re
 from typing import Any, Optional
 from urllib.parse import urlparse
 
-from django.contrib.auth.models import User                     # type: ignore
+from django.contrib.auth.models import User                     # type: ignore # pylint: disable=imported-auth-user
 from django.db.models import Q                                  # type: ignore
 from django.http import HttpRequest, HttpResponseRedirect       # type: ignore
 from django.urls import reverse                                 # type: ignore
@@ -25,6 +25,7 @@ MSG_ANCHOR_ID_PREFIX = "MMsgAIdP"
 MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
 
 
+# pylint: disable=too-many-arguments,too-many-positional-arguments,too-many-locals,too-many-branches
 def check_change_notification(old_public: bool, old_expired: Optional[datetime.date], old_lang: str, old_text: str,
                               new_public: bool, new_expired: Optional[datetime.date], new_lang: str, new_text: str,
                               current_user: User, author: User, url: str, notify_members: bool, request: HttpRequest):
@@ -121,6 +122,7 @@ class MemberMessageListView(ListView):
         """ filter by currently selected language and order by category-name, action and newest changes first. """
         return get_queryset(self.request)
 
+    # pylint: disable=too-many-locals
     def post(self, request: HttpRequest, *_args, **kwargs):
         """ handle member message edit. """
         current_user = request.user

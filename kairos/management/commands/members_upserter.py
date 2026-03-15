@@ -152,6 +152,7 @@ def load_members(file_handle: Union[TextIOWrapper, TextIO], print_fn: Callable) 
     return field_names, members
 
 
+# pylint: disable=too-many-arguments,too-many-positional-arguments,too-many-locals,too-many-branches
 def upsert_members(fields: FieldNames, members: Members, reset: bool, force: bool, verbosity: int, print_fn: Callable):
     """ upsert member rows in the database.
 
@@ -201,7 +202,6 @@ def upsert_members(fields: FieldNames, members: Members, reset: bool, force: boo
                 page_user = create_page_user(
                     admin_user, user_row,
                     can_add_page=False, can_view_page=False, can_change_page=False, can_delete_page=False,
-                    can_recover_page=False,
                     can_add_pageuser=False, can_change_pageuser=False, can_delete_pageuser=False,
                     can_add_pagepermission=False, can_change_pagepermission=False, can_delete_pagepermission=False)
                 page_user.is_staff = False

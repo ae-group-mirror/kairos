@@ -3,7 +3,7 @@
      style="height: calc(min(90vh, 21rem)); resize: vertical; overflow-y: scroll;">
     {% for news in object_list %}{% with cat=news.cat_name|slugify nid=news.news_id %}
         {% if user.is_authenticated %}
-        <div class="col-2 text-right" style="overflow: hidden">
+        <div class="col-2 text-end" style="overflow: hidden">
             <a href="tel:{{ news.phone }}"><strong title="{{ news.phone }}">{% full_name news.member_pk %}</strong></a>
         </div>
         {% endif %}

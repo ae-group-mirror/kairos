@@ -9,6 +9,7 @@ HIDDEN_LANG_SESSION_KEY = 'hidden_mbr_languages'                    #: list with
 HIDEABLE_LANG_REVERSE_ID_SUFFIX = '_hl'     #: cms page ids with this marker can contain member content in extra lang
 
 
+# pylint: disable=too-few-public-methods
 class MemberLanguages:
     """ extend request session dict with keys/variables to control and hide member languages and their filtering. """
     def __init__(self, get_response):

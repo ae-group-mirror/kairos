@@ -5,7 +5,7 @@
         {% csrf_token %}
         <div class="row form-group">
             <div class="col-12 col-lg-2">
-                <span class="ml-3" title="{{ msg.mm_author.last_name }}">{% full_name msg.mm_author %}</span>
+                <span class="ms-3" title="{{ msg.mm_author.last_name }}">{% full_name msg.mm_author %}</span>
             </div>
             <div class="col-12 col-lg-1 mx-1">
                 <label for="is_public"
@@ -52,7 +52,7 @@
             </div>
         </div>
         <div class="row pt-1">
-            <div class="col-12 col-lg-5 ml-1 ml-lg-3">
+            <div class="col-12 col-lg-5 ms-1 ms-lg-3">
                 <input id="notify_members_{{ msg.pk }}" type="checkbox" name="notify_members_{{ msg.pk }}" checked><label
                       for="notify_members_{{ msg.pk }}" class="col-form-label">{% translate "Notify members" %}</label>
             </div>
