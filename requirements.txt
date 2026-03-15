@@ -8,7 +8,7 @@ django-treebeard==4.7.1
 # 3.3.1 does not exist, Gemini recommends 3.1.0 but conflicts later w/ django-treebeard==4.7.1
 # 4.x conflicts and Claude recommended to update to >5.0.0 (==5.1.1)
 djangocms-link>=5.0.0
-djangocms-icon>=2.1.1
+djangocms-icon>=2.0.0
 djangocms-style==3.1.0
 djangocms-googlemap==2.2.0
 djangocms-video==3.1.0
@@ -16,15 +16,14 @@ djangocms-file==3.0.1
 djangocms-picture==4.1.1
 # auskommentiert in step3: djangocms-bootstrap4==2.0.0
 django-filer==3.3.1
-Django==4.2.17
+Django==5.2
 django-classy-tags==4.1.0
 django-sekizai==4.1.0
 django-mptt==0.16.0
 django-crispy-forms==2.3
 easy_thumbnails
 html5lib>=1.0.1
-Pillow>=3.0
-pytz==2024.1
+pillow>=10.0.0
 requests
 # urllib3 not directly required (but by PyGithub, requests, twine)
 six

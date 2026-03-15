@@ -319,9 +319,7 @@ MEDIA_ROOT = os.path.join(DATA_DIR, 'media')
 
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 
-USE_L10N = True
 
-USE_DEPRECATED_PYTZ = False
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = ("bootstrap4",)
 
