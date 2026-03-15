@@ -1,7 +1,7 @@
 ae_base
 ae_django_utils
 ae_notify
-django-cms==4.1.3
+django-cms==5.0.3
 djangocms-admin-style==3.3.1
 django-treebeard==4.7.1
 # djangocmd-link version conflicts:
@@ -15,7 +15,7 @@ djangocms-video==3.1.0
 djangocms-file==3.0.1
 djangocms-picture==4.1.1
 # auskommentiert in step3: djangocms-bootstrap4==2.0.0
-django-filer==3.1.2
+django-filer==3.3.1
 Django==4.2.17
 django-classy-tags==4.1.0
 django-sekizai==4.1.0
@@ -38,8 +38,10 @@ six
 
 crispy-bootstrap4==2024.1
 
-djangocms-versioning==2.1.0
+djangocms-versioning==2.5.0
 djangocms-text>=0.6.0
 djangocms-frontend>=2.0.0
 # NOTE: djangocms-bootstrap4 removed AFTER running step3_kairos_bootstrap4_migrate.py
 # NOTE: pytz kept intentionally — remove in step5_django52.py only
+
+# NOTE: pytz kept intentionally until step5_django52.py

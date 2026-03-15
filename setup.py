@@ -71,7 +71,7 @@ setup_kwargs = {
         'ae_base==0.3.80',
         'ae_django_utils==0.3.2',
         'ae_notify==0.3.6',
-        'django-cms==4.1.3',
+        'django-cms==5.0.3',
         'djangocms-admin-style==3.3.1',
         'django-treebeard==4.7.1',
         'djangocms-link==5.1.1',
@@ -81,7 +81,7 @@ setup_kwargs = {
         'djangocms-video==3.1.0',
         'djangocms-file==3.0.1',
         'djangocms-picture==4.1.1',
-        'django-filer==3.1.2',
+        'django-filer==3.3.1',
         'Django==4.2.17',
         'django-classy-tags==4.1.0',
         'django-sekizai==4.1.0',
@@ -94,7 +94,7 @@ setup_kwargs = {
         'requests==2.32.5',
         'six==1.16.0',
         'crispy-bootstrap4==2024.1',
-        'djangocms-versioning==2.1.0',
+        'djangocms-versioning==2.5.0',
         'djangocms-text==0.9.3',
         'djangocms-frontend==2.3.1',
         'ae-parse-date==0.3.5',
@@ -102,6 +102,7 @@ setup_kwargs = {
         'ae_core==0.3.82',
         'ae_dynamicod==0.3.15',
         'ae_files==0.3.25',
+        'ae_i18n==0.3.34',
     ],
     'keywords': [
         'configuration',
@@ -173,7 +174,7 @@ setup_kwargs = {
     },
     'python_requires': '>=3.12',
     'url': 'https://gitlab.com/ae-group/kairos',
-    'version': '0.3.115',
+    'version': '0.3.116',
     'zip_safe': False,
 }
 
