@@ -285,7 +285,7 @@ setup_kwargs = {
     },
     'python_requires': '>=3.12',
     'url': 'https://gitlab.com/ae-group/kairos',
-    'version': '0.3.118',
+    'version': '0.3.119',
     'zip_safe': False,
 }
 
