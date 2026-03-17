@@ -58,10 +58,13 @@
                     <i class="fa fa-stack-1x fa-unlock-alt ae-glow"></i>  {# fa-unlock | fa-unlock-alt | fa-key #}
                 </span>
             </a>
-            <a class="nav-link btn btn-floating btn-lg text-white" style="font-size: 1.8rem"
-               href="{% url 'logout' %}" title="{% translate "Log out" %} {{ user.username }}">
-                <span class="fa fa-sign-out ae-glow"></span>
-            </a>
+            <form method="post" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="nav-link btn btn-floating btn-lg text-white border-0 bg-transparent p-0"
+                        style="font-size: 1.8rem" title="{% translate "Log out" %} {{ user.username }}">
+                    <span class="fa fa-sign-out ae-glow"></span>
+                </button>
+            </form>
           {% else %}
             <a class="nav-item nav-link btn btn-floating btn-lg text-white" style="font-size: 1.8rem"
                href="{% url 'login' %}" title="{% translate "Log in" %}">

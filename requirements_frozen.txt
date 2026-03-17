@@ -1,49 +1,26 @@
 ae_base==0.3.80
 ae_django_utils==0.3.2
 ae_notify==0.3.6
-django-cms==5.0.3
-djangocms-admin-style==3.3.1
-django-treebeard==4.7.1
-# djangocmd-link version conflicts:
-# 3.3.1 does not exist, Gemini recommends 3.1.0 but conflicts later w/ django-treebeard==4.7.1
-# 4.x conflicts and Claude recommended to update to >5.0.0 (==5.1.1)
-djangocms-link==5.1.1
-djangocms-icon==2.1.1
-djangocms-style==3.1.0
-djangocms-googlemap==2.2.0
-djangocms-video==3.1.0
-djangocms-file==3.0.1
-djangocms-picture==4.1.1
-# auskommentiert in step3: djangocms-bootstrap4==2.0.0
-django-filer==3.3.1
-Django==4.2.17
+crispy-bootstrap4==2026.2
+Django==6.0.3
 django-classy-tags==4.1.0
+django-cms==5.0.6
+django-crispy-forms==2.6
+django-filer==3.4.4
+django-mptt==0.18.0
 django-sekizai==4.1.0
-django-mptt==0.16.0
-django-crispy-forms==2.3
-easy-thumbnails==2.8.5
-html5lib==1.1
-pillow==12.1.1
-pytz==2024.1
-requests==2.32.5
-# urllib3 not directly required (but by PyGithub, requests, twine)
-six==1.16.0
-# Required by Django 3.2+ for explicit default primary key type
-# Gemini recommended to add:
-# djangocms-frontend>=2.0.0
-# claude recommended 1.14.0: django-crispy-forms>=2.1
-# depends on django>=4.2: crispy-bootstrap4>=2024.1
-crispy-bootstrap4==2024.1
-djangocms-versioning==2.5.0
-djangocms-text==0.9.3
+django-treebeard==5.0.5
+djangocms-admin-style==3.3.1
+djangocms-file==3.0.1
 djangocms-frontend==2.3.1
-# NOTE: djangocms-bootstrap4 removed AFTER running step3_kairos_bootstrap4_migrate.py
-# NOTE: pytz kept intentionally — remove in step5_django52.py only
-# NOTE: pytz kept intentionally until step5_django52.py
+djangocms-googlemap==2.2.0
+djangocms-icon==2.1.1
+djangocms-link==5.1.1
+djangocms-picture==4.1.1
+djangocms-style==3.1.0
+djangocms-text==0.9.4
+djangocms-versioning==2.5.1
+djangocms-video==3.1.0
+easy-thumbnails==2.10.1
 
 ae-parse-date==0.3.5
-ae_console==0.3.93
-ae_core==0.3.82
-ae_dynamicod==0.3.15
-ae_files==0.3.25
-ae_i18n==0.3.34
