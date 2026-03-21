@@ -2,19 +2,21 @@
 
 {% for child in children %}
     <li class="nav-item{% if child.ancestor %} ancestor{% endif %}
-        {% if child.selected %} active{% endif %}
         {% if child.children %} dropdown{% endif %}">
         {% if child.children %}
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
-               aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle{% if child.selected or child.ancestor %} active{% endif %}"
+               href="#" id="navbarDropdown-{{ child.id }}" role="button"
+               data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{ child.get_menu_title }}
             </a>
-            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown-{{ child.id }}">
                 {% show_menu from_level to_level extra_inactive extra_active template "" "" child %}
             </ul>
         {% else %}
-            {% if child.namespace == 'CMSMenu' %}{% page_attribute page_title child.id as p_title%}{% endif %}
-            <a class="nav-link" href="{{ child.get_absolute_url }}"
+            {% if child.namespace == 'CMSMenu' %}{% page_attribute page_title child.id as p_title %}{% endif %}
+            <a class="nav-link{% if child.selected %} active{% endif %}"
+               href="{{ child.get_absolute_url }}"
+               {% if child.selected %}aria-current="page"{% endif %}
                title="{% if child.namespace == 'CMSMenu' %}{{ p_title }}{% else %}Kairos {{ child.title }}{% endif %}">
                 {{ child.get_menu_title }}
             </a>

@@ -1,12 +1,13 @@
 {% load cms_tags i18n menu_tags kairos_tags %}
 
-{# examples: https://getbootstrap.com/docs/4.6/components/navbar/, https://getbootstrap.com/docs/4.6/components/navs/,#}
-{# ... https://www.softwaretestinghelp.com/bootstrap/bootstrap-4-navbar/ and https://www.codeply.com/p/ylDhhZtpiH #}
+{# BS5 navbar docs: https://getbootstrap.com/docs/5.3/components/navbar/ #}
 <nav class="navbar navbar-expand-lg fixed-top flex-column navbar-dark bg-dark dyn_navbar"  {# dyn_navbar->not overlap #}
      style="height: auto; max-height: 100vh; overflow: auto;">
-    <div class="text-center flex-row d-inline-flex w-100">
-        <div class="order-1 dropright justify-content-start align-self-center" id="langMenu">
-            <a class="nav-item nav-link dropdown-toggle" data-toggle="dropdown" title="{% translate "CurrLanguage" %}"
+    {# <div class="text-center flex-row d-inline-flex w-100"> #}
+    <div class="d-flex flex-row w-100 align-items-center px-3 text-center">
+        <div class="order-1 dropend justify-content-start align-self-center" id="langMenu">
+            <a class="nav-item nav-link dropdown-toggle" data-bs-toggle="dropdown" data-bs-strategy="fixed"
+               title="{% translate "CurrLanguage" %}"
                href="{% page_language_url LANGUAGE_CODE %}" style="font-size: calc(min(3.9vw, 1.8rem));">
                 <span class="{% flag_icon LANGUAGE_CODE %} border border-secondary rounded ae-glow"></span>
             </a>
@@ -20,7 +21,7 @@
             </div>
         </div>
       {% if request.session.page_has_hideable_mbr_languages %}
-        <div class="order-2 collapse navbar-collapse navMultiCollapse justify-content-start align-self-center"
+        <div class="order-2 collapse navbar-collapse navMultiCollapse justify-content-start align-self-center ms-3"
              id="mbrLangs">
           {% for flt in LANGUAGES %}{% with clc=LANGUAGE_CODE fls=flt.0|slice:':2' %}{% if clc != fls %}
             <a class="nav-link btn btn-floating btn-lg text-white p-0 m-0
@@ -42,13 +43,13 @@
             <a class="navbar-brand" href="/" title="{% translate "Home" %}">
                 <h1 style="font-size: calc(min(3.9vw, 2.1rem));">{% translate "KairosBrandName" %}</h1></a>
             <button type="button" class="navbar-toggler ae-glow"  {# ae-glow needed in button AND span #}
-                    title="{% translate "Menu" %}" data-toggle="collapse" data-target=".navMultiCollapse"
+                    title="{% translate "Menu" %}" data-bs-toggle="collapse" data-bs-target=".navMultiCollapse"
                     aria-controls="cmsMenu langMenu mbrLangs userMenu" aria-expanded="false"
                     aria-label="toggle navigation">
                 <span class="navbar-toggler-icon ae-glow" style="font-size: calc(min(3vw, 0.69rem));"></span>
             </button>
         </div>
-        <div class="order-4 collapse navbar-collapse navMultiCollapse justify-content-end align-self-center"
+        <div class="order-4 collapse navbar-collapse navMultiCollapse justify-content-end align-items-center"
              id="userMenu">
           {% if user.is_authenticated %}
             <a class="nav-link btn btn-floating btn-lg text-white" style="font-size: 0.9rem"
@@ -73,7 +74,7 @@
           {% endif %}
         </div>
     </div>
-    <div class="text-center d-none d-sm-none d-md-none d-lg-flex">
+    <div class="text-center d-none d-lg-flex">
         <b class="text-white">{% translate "Time exchange * Goods exchange * Rental exchange" %}</b>
     </div>
     <div class="collapse navbar-collapse navMultiCollapse" id="cmsMenu">

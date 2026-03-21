@@ -1,16 +1,16 @@
 <!--suppress SpellCheckingInspection -->
 <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
-      integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous">
 <!--suppress SpellCheckingInspection -->
 <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
-     integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
       crossorigin="anonymous"
       referrerpolicy="no-referrer"/>
 <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.1.0/css/flag-icon.min.css">
+      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
 <!--suppress CssUnusedSymbol -->
 <style>
@@ -100,7 +100,7 @@
         filter: drop-shadow(0.06rem 0.03rem 0.45rem #ffdf02);
     }
 
-    {# hide caret/arrow from bootstrap 4 dropdown (::before for dropleft/top and ::after for dropright/down #}
+    {# hide caret/arrow from bootstrap 5 dropdown (::before for dropstart/top and ::after for dropend/down) #}
     .dropdown-toggle::before {
         display:none !important;
     }
@@ -111,5 +111,24 @@
     {# remove asterisk from django-crispy-forms labels #}
     .asteriskField {
         display: none;
+    }
+
+    {# prevent Firefox scroll-anchor conflicts with BS5 collapse animation #}
+    .navbar-collapse {
+        overflow-anchor: none;
+    }
+
+    /* fix navbar button spacing in BS5 */
+    .navbar .nav-link.btn {
+        padding: 0.25rem;
+    }
+
+    /* keep logout form inline with password-change button */
+    #userMenu {
+        gap: 0;
+    }
+    #userMenu form.d-inline {
+        display: inline-flex !important;
+        align-items: center;
     }
 </style>

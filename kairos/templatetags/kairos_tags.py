@@ -18,10 +18,10 @@ def flag_icon(language: str) -> str:
     """ return css classes to specify a flag icon for the passed language code.
 
     :param language:            language code (ignoring country specifiers, after a hyphen).
-    :return:                    flag-icon classes for the specified language code.
+    :return:                    flag-icon/fi classes for the specified language code.
     """
     language = generic_language(language)
-    return f"flag-icon flag-icon-{'gb' if language == 'en' else language}"
+    return f"fi fi-{'gb' if language == 'en' else language}"
 
 
 @register.simple_tag

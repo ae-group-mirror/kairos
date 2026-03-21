@@ -236,23 +236,8 @@ msgid "{ma_cat_name}-{ma_action}-announcement"
 msgstr "{ma_action}-{ma_cat_name}-Inserat"
 
 #. Translators: used in mbr_messages/views.py
-msgid "private message"
-msgstr "interne Mitteilung"
-
-msgid "public message"
-msgstr "öffentliche Mitteilung"
-
 msgid "expiring {new_expired}"
 msgstr "sichtbar bis zum {new_expired}"
-
-msgid "message"
-msgstr "Mitteilung"
-
-msgid "made public"
-msgstr "veröffentlicht"
-
-msgid "revoked publication"
-msgstr "Veröffentlichung widerrufen"
 
 msgid "added expiry date {new_expired}"
 msgstr "Ablaufdatum {new_expired} hinzugefügt"
@@ -263,8 +248,26 @@ msgstr "Ablaufdatum {old_expired} entfernt"
 msgid "changed expiry date from {old_expired} to {new_expired}"
 msgstr "Ablaufdatum geändert von {old_expired} nach {new_expired}"
 
+msgid "is public"
+msgstr "öffentlich"
+
+msgid "made public"
+msgstr "veröffentlicht"
+
+msgid "private message"
+msgstr "interne Mitteilung"
+
+msgid "public message"
+msgstr "öffentliche Mitteilung"
+
+msgid "revoked publication"
+msgstr "Veröffentlichung widerrufen"
+
 msgid "changed language from {old_lang} to {new_lang}"
 msgstr "Sprache geändert von {old_lang} nach {new_lang}"
+
+msgid "message"
+msgstr "Mitteilung"
 
 #. Translators: for member/admin notifications, used in kairos/utils.py and membermeetings_plugin.html
 msgid "Notify members"

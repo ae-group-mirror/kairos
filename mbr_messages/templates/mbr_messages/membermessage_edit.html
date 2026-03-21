@@ -1,24 +1,22 @@
 {% load i18n kairos_tags %}
 
-<div class="row mb-3 px-2 py-3 border border-info rounded-lg shadow">
+<div class="row mb-3 px-2 py-3 border border-info rounded-3 shadow">
     <form class="w-100">
         {% csrf_token %}
-        <div class="row form-group">
+        <div class="row mb-3">
             <div class="col-12 col-lg-2">
                 <span class="ms-3" title="{{ msg.mm_author.last_name }}">{% full_name msg.mm_author %}</span>
             </div>
-            <div class="col-12 col-lg-1 mx-1">
-                <label for="is_public"
-                       class="col-form-label font-italic font-weight-lighter" style="font-size: 81%">
-                    {% translate "is published" %}
+            <div class="col-12 col-lg-1 mx-1 d-flex flex-column align-items-start">
+                <label for="is_public" class="col-form-label fst-italic fw-lighter" style="font-size: 81%">
+                    {% translate "is public" %}
                 </label>
                 <input id="is_public" type="checkbox" name="mm_public"{% if msg.mm_public %} checked{% endif %}
-                       class="form-control"
+                       class="form-check-input mt-1" style="width: 1.35rem; height: 1.35rem;"
                        title="{% translate "check to show this message publicly to any visitor of this website" %}">
             </div>
             <div class="col-12 col-lg-2 mx-1">
-                <label for="expired_date"
-                       class="col-form-label font-italic font-weight-lighter" style="font-size: 81%">
+                <label for="expired_date" class="col-form-label fst-italic fw-lighter" style="font-size: 81%">
                     {% translate "expire date" %}
                 </label>
                 <input id="expired_date" type="date" name="mm_expired" value="{{ msg.mm_expired|date:"c" }}"
@@ -27,8 +25,7 @@
                        title="{% translate "enter the date until this message will be visible in the website news" %}">
             </div>
             <div class="col-12 col-lg-1 mx-1">
-                <label for="message_language"
-                       class="col-form-label font-italic font-weight-lighter" style="font-size: 81%">
+                <label for="message_language" class="col-form-label fst-italic fw-lighter" style="font-size: 81%">
                     {% translate "Language" %}
                 </label>
                 <select id="message_language" name="mm_language" class="form-control" required
@@ -39,8 +36,7 @@
                 </select>
             </div>
             <div class="col-12 col-lg-5 mx-1">
-                <label for="message_text"
-                       class="col-form-label font-italic font-weight-lighter" style="font-size: 81%">
+                <label for="message_text" class="col-form-label fst-italic fw-lighter" style="font-size: 81%">
                     {% translate "Text" %}
                 </label>
                 <!--suppress HtmlFormInputWithoutLabel -->
@@ -53,8 +49,10 @@
         </div>
         <div class="row pt-1">
             <div class="col-12 col-lg-5 ms-1 ms-lg-3">
-                <input id="notify_members_{{ msg.pk }}" type="checkbox" name="notify_members_{{ msg.pk }}" checked><label
-                      for="notify_members_{{ msg.pk }}" class="col-form-label">{% translate "Notify members" %}</label>
+                <input id="notify_members_{{ msg.pk }}" type="checkbox" name="notify_members_{{ msg.pk }}"
+                       class="form-check-input" checked>
+                <label for="notify_members_{{ msg.pk }}" class="form-check-label ms-2">{% translate "Notify members" %}
+                </label>
             </div>
             <div class="col-6 col-lg-3">
             {% if perms.mbr_messages.delete_membermessage %}

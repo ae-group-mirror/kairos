@@ -21,8 +21,8 @@
         {% resetcycle act_col %}
         <div class="row mt-3 py-lg-3 align-items-start">
             <div class="col-12 col-lg-6">
-                <button class="btn btn-lg btn-info btn-block" type="button" data-toggle="collapse"
-                        data-target=".multi-collapse{{ cat_name|slugify }}"
+                <button class="btn btn-lg btn-info btn-block" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".multi-collapse{{ cat_name|slugify }}"
                         title="{% translate "Category" %} `{{ cat_name }}` {% translate "Expand/collapse" %}"
                         aria-expanded="false"
                         aria-controls="excCat{{ cat_name|slugify }} excImg{{ cat_name|slugify }}">
@@ -61,15 +61,15 @@
                     </form>
                 {% endif %}
             </div>
-            <div class="col-0 col-lg-5">
+            <div class="d-none d-lg-block col-lg-5">
             </div>
         </div>
     {% endifchanged %}                                                        {# cat_name ma_act #}
     {% if url_kwargs.id == exc.pk %}<a id="{{ EXC_ANCHOR_ID_PREFIX }}{{ exc.pk }}"></a>{% endif %}
     <div class="row">
-        <div class="col-0 col-lg-2"></div>
+        <div class="d-none d-lg-block col-lg-2"></div>
         {% if user.is_authenticated %}
-            <div class="col-12 col-lg-3 text-lg-right" style="overflow: hidden">
+            <div class="col-12 col-lg-3 text-lg-end" style="overflow: hidden">
                 <a href="tel:{{ exc.ma_user.last_name }}"><strong title="{{ exc.ma_user.last_name }}"
                 >{% full_name exc.ma_user %}</strong></a>
             </div>

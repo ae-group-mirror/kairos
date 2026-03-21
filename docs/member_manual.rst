@@ -184,7 +184,7 @@ after hitting this button the following form gets displayed, which is also used 
 to edit a member message on a desktop computer double click on the message text. on mobile phones the message can be
 edited by either double-tap on the message text or after clicking the `Edit` button.
 
-by checking the `is published` entry field a message can be classified as `public`. leaving this checkbox unchecked
+by checking the `is public` entry field a message can be classified as `public`. leaving this checkbox unchecked
 results in a `private` message. private messages are only visible for members, whereas public message are visible for
 every visitor of your association website.
 
