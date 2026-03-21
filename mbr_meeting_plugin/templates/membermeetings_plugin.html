@@ -6,7 +6,7 @@
         {% for lang, text in mt_texts.items %}
             <a id="{{ MBR_MEET_ANCHOR_ID_PREFIX }}{{ lang }}"></a>
             <input type="hidden" name="{{ lang }}_old_text" value="{{ text }}">
-            <div class="row form-group mb-0">
+            <div class="row mb-2">
                 <label for="txt_edit{{ lang }}" class="col-form-label">
                     <span class="{% flag_icon lang %}"></span>
                 </label>
@@ -15,10 +15,10 @@
                           title="{% translate "Text" %}"
                 >{{ text }}</textarea>
             </div>
-            <div class="row mt-0">
-                <div class="offset-1 col-9 ms-1 ms-lg-5">
-                    <input id="{{ lang }}_notify" type="checkbox" name="{{ lang }}_notify">
-                    <label for="{{ lang }}_notify" class="col-form-label">
+            <div class="row mt-0 mb-4">
+                <div class="offset-1 col-9 ms-1 ms-lg-5 d-flex align-items-center mt-1">
+                    <input id="{{ lang }}_notify" type="checkbox" name="{{ lang }}_notify" class="form-check-input">
+                    <label for="{{ lang }}_notify" class="form-check-label ms-2">
                         {% language lang %}{% translate "Notify members" %}{% endlanguage %}
                     </label>
                 </div>

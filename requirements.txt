@@ -1,7 +1,7 @@
 ae_base
 ae_django_utils
 ae_notify
-crispy-bootstrap4
+crispy-bootstrap5
 Django
 django-classy-tags
 django-cms

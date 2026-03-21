@@ -6,14 +6,14 @@
                 title="{% translate "Expand all" %} ({% translate "Announcements" %} {% translate "Categories" %})">
             <span class="fa fa-expand-arrows-alt"></span>
             <script>
-                let expand_all_button_{{ position }} = document.getElementById("expand-all-button_{{ position }}");
-                expand_all_button_{{ position }}.addEventListener("click", expand_all_click_{{ position }});
-                function expand_all_click_{{ position }}() {
-                    $('.all-collapse').collapse('show');
-                }
+                document.getElementById("expand-all-button_{{ position }}").addEventListener("click", function() {
+                    document.querySelectorAll('.all-collapse').forEach(el => {
+                        bootstrap.Collapse.getOrCreateInstance(el).show();
+                    });
+                });
             </script>
         </button>
-        <button class="btn btn-outline-info btn-sm flex-grow-1" data-toggle="collapse" data-target=".all-collapse"
+        <button class="btn btn-outline-info btn-sm flex-grow-1" data-bs-toggle="collapse" data-bs-target=".all-collapse"
                 title="{% translate 'Toggle structure' %} ({% translate "Announcements" %} {% translate "Categories" %})">
             {% translate "Expand/collapse" %}
         </button>
@@ -21,15 +21,11 @@
                 title="{% translate "Collapse all" %} ({% translate "Announcements" %} {% translate "Categories" %})">
             <span class="fa fa-compress-arrows-alt"></span>
             <script>
-                let collapse_all_button_{{ position }} = document.getElementById("collapse-all-button_{{ position }}");
-                collapse_all_button_{{ position }}.addEventListener("click", collapse_all_click_{{ position }});
-                function collapse_all_click_{{ position }}() {
-                    // let collapsible_elements = document.getElementsByClassName("all-collapse");
-                    // for (let idx = 0; idx < collapsible_elements.length; idx++) {
-                    //    collapsible_elements[idx].collapse('hide');     // .style.display = 'none'
-                    // .. the above code throws the error: collapse is not a method
-                    $('.all-collapse').collapse('hide');
-                }
+                document.getElementById("collapse-all-button_{{ position }}").addEventListener("click", function() {
+                    document.querySelectorAll('.all-collapse').forEach(el => {
+                        bootstrap.Collapse.getOrCreateInstance(el).hide();
+                    });
+                });
             </script>
         </button>
     </div>

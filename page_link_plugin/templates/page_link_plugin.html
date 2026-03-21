@@ -2,12 +2,11 @@
 {#<div class="container pt-5">#}
     <a href="{{ page_link.get_absolute_url }}" title="{{ page_link }}">
         <div class="row pt-3">
-            <div class="col-12 col-md-6 ae-glow-gold text-center text-md-right">
+            <div class="col-12 col-md-6 ae-glow-gold text-center text-md-end">
                 <h3>{{ page_link.get_menu_title }}</h3>
             </div>
             <div class="col-12 col-md-6">
-                {# <img src="{% thumbnail page_image 240x240 %}" class="rounded shadow" alt="{{ page_slug }}-image"> #}
-                <img src="{{ page_image.url }}" class="img-fluid rounded shadow" alt="{{ page_slug }}-page-image">
+                <img src="{{ page_image.url }}" class="img-fluid rounded-3 shadow" alt="{{ page_slug }}-page-image">
             </div>
         </div>
     </a>

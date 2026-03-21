@@ -1,5 +1,5 @@
 {% load kairos_tags %}
-<div class="row mb-5 mx-3 border border-info rounded-lg shadow"
+<div class="row mb-5 mx-3 border border-info rounded-3 shadow"
      style="height: calc(min(90vh, 21rem)); resize: vertical; overflow-y: scroll;">
     {% for news in object_list %}{% with cat=news.cat_name|slugify nid=news.news_id %}
         {% if user.is_authenticated %}

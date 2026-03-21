@@ -91,7 +91,7 @@ INSTALLED_APPS = [
     'djangocms_video',
 
     # Forms
-    'crispy_bootstrap4',
+    'crispy_bootstrap5',
     'crispy_forms',
 
     # kairos apps
@@ -211,10 +211,10 @@ CMS_TEMPLATES = (('base.html', 'Default'),)
 DJANGOCMS_FRONTEND_FRAMEWORK = 'bootstrap5'
 DJANGOCMS_VERSIONING_LOCK_VERSIONS = False  # set True to prevent concurrent editing
 
-# crispy-forms (still using bootstrap4, as well as CDN-links, data-toggle/data-target/data-dismiss → data-bs-*)
-CRISPY_ALLOWED_TEMPLATE_PACKS = ('bootstrap4',)
+# crispy-forms using bootstrap5
+CRISPY_ALLOWED_TEMPLATE_PACKS = ('bootstrap5',)
 CRISPY_FAIL_SILENTLY = not DEBUG
-CRISPY_TEMPLATE_PACK = 'bootstrap4'
+CRISPY_TEMPLATE_PACK = 'bootstrap5'
 
 # allow CMS toolbar iframes
 X_FRAME_OPTIONS = 'SAMEORIGIN'

@@ -54,7 +54,7 @@ setup_kwargs = {
             'cffi==2.0.0',
             'charset-normalizer==3.4.6',
             'coverage==7.13.4',
-            'crispy-bootstrap4==2026.2',
+            'crispy-bootstrap5==2026.3',
             'cryptography==46.0.5',
             'cssselect2==0.9.0',
             'dill==0.4.1',
@@ -192,7 +192,7 @@ setup_kwargs = {
         'ae_base==0.3.80',
         'ae_django_utils==0.3.2',
         'ae_notify==0.3.6',
-        'crispy-bootstrap4==2026.2',
+        'crispy-bootstrap5==2026.3',
         'Django==6.0.3',
         'django-classy-tags==4.1.0',
         'django-cms==5.0.6',
@@ -285,7 +285,7 @@ setup_kwargs = {
     },
     'python_requires': '>=3.12',
     'url': 'https://gitlab.com/ae-group/kairos',
-    'version': '0.3.119',
+    'version': '0.3.120',
     'zip_safe': False,
 }
 
