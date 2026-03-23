@@ -1,3 +1,4 @@
+<!--suppress HtmlUnknownTarget -->
 {% load i18n kairos_tags %}
 
 {% with can_add=perms.mbr_announcements.add_memberannouncement %}
@@ -23,7 +24,7 @@
             <div class="col-12 col-lg-6">
                 <button class="btn btn-lg btn-info btn-block" type="button" data-bs-toggle="collapse"
                         data-bs-target=".multi-collapse{{ cat_name|slugify }}"
-                        title="{% translate "Category" %} `{{ cat_name }}` {% translate "Expand/collapse" %}"
+                        title="{% translate 'Category' %} `{{ cat_name }}` {% translate 'Expand/collapse' %}"
                         aria-expanded="false"
                         aria-controls="excCat{{ cat_name|slugify }} excImg{{ cat_name|slugify }}">
                     {{ cat_name }}
@@ -43,7 +44,7 @@
     {% ifchanged cat_name ma_act %}
         {% cycle act_col %}
         <div class="row py-3">
-            <div class="col-1">
+            <div class="col-2 col-lg-1">
                 {% if request.GET.l != '1' %}
                     <span class="{% flag_icon exc.ma_language %}" style="font-size: 1.5rem;"></span>
                 {% endif %}
@@ -55,13 +56,13 @@
                 {% if not user.is_staff and can_add and cat_name|add:EXC_CAT_ACT_SEP|add:ma_act not in user_cat_acts %}
                     <form>
                         {% csrf_token %}
-                        <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate "Add" %}"
+                        <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate 'Add' %}"
                                formaction="{% url 'announcement-add' cat_name ma_act %}" formmethod="post"
                                title="{% blocktranslate %}add {{ ma_act }} in {{ cat_name }}{% endblocktranslate %}">
                     </form>
                 {% endif %}
             </div>
-            <div class="d-none d-lg-block col-lg-5">
+            <div class="d-none d-lg-block col-lg-4">
             </div>
         </div>
     {% endifchanged %}                                                        {# cat_name ma_act #}
@@ -86,13 +87,13 @@
                     >{% if EXC_ADD_MARKER not in ma_desc or user.is_staff %}{{ ma_desc }}{% endif %}</textarea>
                     <input id="notify_members_{{ exc.pk }}" type="checkbox" name="notify_members_{{ exc.pk }}" checked>
                     <label
-                       for="notify_members_{{ exc.pk }}" class="col-form-label">{% translate "Notify members" %}</label>
+                       for="notify_members_{{ exc.pk }}" class="col-form-label">{% translate 'Notify members' %}</label>
                     {% if can_del %}
-                        <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate "Delete" %}"
+                        <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate 'Delete' %}"
                                formaction="{% url 'announcement-delete' cat_name|slugify exc.id %}"
                                title="{% blocktranslate %}delete {{ ma_act }} in {{ cat_name }}{% endblocktranslate %}">
                     {% endif %}
-                    <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate "Save" %}"
+                    <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate 'Save' %}"
                            formaction="{% url 'announcement-update' cat_name|slugify exc.id %}"
                            title="{% blocktranslate %}save {{ ma_act }} in {{ cat_name }}{% endblocktranslate %}">
                 </form>
@@ -105,7 +106,7 @@
 {% endwith %}{% empty %}
     <div class="row">
         <div class="col text-center">
-            <pre>xvx xvx xvx      {% translate "Empty" %}      xvx xvx xvx</pre>
+            <pre>xvx xvx xvx      {% translate 'Empty' %}      xvx xvx xvx</pre>
         </div>
     </div>
 {% endfor %}

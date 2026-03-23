@@ -3,7 +3,7 @@
 {% if object_list %}
     <div class="row d-flex">
         <button class="btn btn-outline-info btn-sm" id="expand-all-button_{{ position }}"
-                title="{% translate "Expand all" %} ({% translate "Announcements" %} {% translate "Categories" %})">
+                title="{% translate 'Expand all' %} ({% translate 'Announcements' %} {% translate 'Categories' %})">
             <span class="fa fa-expand-arrows-alt"></span>
             <script>
                 document.getElementById("expand-all-button_{{ position }}").addEventListener("click", function() {
@@ -14,11 +14,11 @@
             </script>
         </button>
         <button class="btn btn-outline-info btn-sm flex-grow-1" data-bs-toggle="collapse" data-bs-target=".all-collapse"
-                title="{% translate 'Toggle structure' %} ({% translate "Announcements" %} {% translate "Categories" %})">
-            {% translate "Expand/collapse" %}
+                title="{% translate 'Toggle structure' %} ({% translate 'Announcements' %} {% translate 'Categories' %})">
+            {% translate 'Expand/collapse' %}
         </button>
         <button class="btn btn-outline-info btn-sm" id="collapse-all-button_{{ position }}"
-                title="{% translate "Collapse all" %} ({% translate "Announcements" %} {% translate "Categories" %})">
+                title="{% translate 'Collapse all' %} ({% translate 'Announcements' %} {% translate 'Categories' %})">
             <span class="fa fa-compress-arrows-alt"></span>
             <script>
                 document.getElementById("collapse-all-button_{{ position }}").addEventListener("click", function() {
