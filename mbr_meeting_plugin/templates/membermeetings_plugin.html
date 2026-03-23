@@ -12,21 +12,21 @@
                 </label>
                 <textarea id="txt_edit{{ lang }}" name="{{ lang }}_text" required style="min-width: 100%"
                           class="form-control text-area-auto-height"
-                          title="{% translate "Text" %}"
+                          title="{% translate 'Text' %}"
                 >{{ text }}</textarea>
             </div>
             <div class="row mt-0 mb-4">
                 <div class="offset-1 col-9 ms-1 ms-lg-5 d-flex align-items-center mt-1">
                     <input id="{{ lang }}_notify" type="checkbox" name="{{ lang }}_notify" class="form-check-input">
                     <label for="{{ lang }}_notify" class="form-check-label ms-2">
-                        {% language lang %}{% translate "Notify members" %}{% endlanguage %}
+                        {% language lang %}{% translate 'Notify members' %}{% endlanguage %}
                     </label>
                 </div>
             </div>
         {% endfor %}
         <div class="offset-3 col-8">
             <input class="btn btn-outline-info btn-sm w-100 mt-0" type="submit"
-                   value="{% translate "Update and/or Notify" %}"
+                   value="{% translate 'Update and/or Notify' %}"
                    formaction="{% url 'meetings-update' %}" formmethod="post">
         </div>
     </form>

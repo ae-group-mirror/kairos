@@ -1,10 +1,11 @@
-{% load i18n %}{% autoescape off %}{% translate "Hello" %} {{ member.first_name }},
+<!--suppress HtmlUnknownTarget -->
+{% load i18n %}{% autoescape off %}{% translate 'Hello' %} {{ member.first_name }},
 
-{% translate "Welcome as a new member!" %}
+{% translate 'Welcome as a new member!' %}
 
-<a href="{{ url }}">{% translate "Click here to confirm your email address." %}</a>
+<a href="{{ url }}">{% translate 'Click here to confirm your email address.' %}</a>
 
-{% translate "Thank you for signing up." %}
+{% translate 'Thank you for signing up.' %}
 
-{% translate "Greetings from" %} {% translate "KairosBrandName" %}
+{% translate 'Greetings from' %} {% translate 'KairosBrandName' %}
 {% endautoescape %}

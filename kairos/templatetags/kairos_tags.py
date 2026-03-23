@@ -15,7 +15,7 @@ register = template.Library()
 
 @register.simple_tag
 def flag_icon(language: str) -> str:
-    """ return css classes to specify a flag icon for the passed language code.
+    """ return CSS classes to specify a flag icon for the passed language code.
 
     :param language:            language code (ignoring country specifiers, after a hyphen).
     :return:                    flag-icon/fi classes for the specified language code.

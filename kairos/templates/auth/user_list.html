@@ -1,21 +1,22 @@
+<!--suppress HtmlUnknownTarget -->
 {% extends "base.html" %}
 {% load i18n kairos_tags %}
 
 {% block content %}
-    <div class="row"><h2>{% translate "Members" %}</h2></div>
+    <div class="row"><h2>{% translate 'Members' %}</h2></div>
     {% if user.is_authenticated %}
         <div class="row shadow ae-glow">
             <div class="col-2 col-lg-1 text-end overflow-hidden">
-                <a href="?orderBy=member_int">{% translate "Member Id" %}</a></div>
-            <div class="col-4 col-lg-2"><a href="?orderBy=first_name">{% translate "First name" %}</a></div>
-            <div class="col-6 col-lg-2">{% translate "Member name" %}</div>
+                <a href="?orderBy=member_int">{% translate 'Member Id' %}</a></div>
+            <div class="col-4 col-lg-2"><a href="?orderBy=first_name">{% translate 'First name' %}</a></div>
+            <div class="col-6 col-lg-2">{% translate 'Member name' %}</div>
             <div class="col-3 d-lg-none d-xl-none"></div>  {# d-lg-none d-xl-none because col-lg-0 results in col-3 #}
-            <div class="col-9 col-lg-2">{% translate "Phone" %}</div>
+            <div class="col-9 col-lg-2">{% translate 'Phone' %}</div>
             <div class="col-3 d-lg-none d-xl-none"></div>
-            <div class="col-9 col-lg-2">{% translate "Email" %}</div>
+            <div class="col-9 col-lg-2">{% translate 'Email' %}</div>
             {% if perms.auth.add_user %}   {# user.is_staff #}
                 <div class="col-3 d-lg-none d-xl-none"></div>
-                <div class="col-9 col-lg-3"><a href="?orderBy=last_login">{% translate "last login" %}</a></div>
+                <div class="col-9 col-lg-3"><a href="?orderBy=last_login">{% translate 'last login' %}</a></div>
             {% endif %}
         </div>
         {% for member in object_list %}
@@ -25,7 +26,7 @@
                     <form method="post">
                         {% csrf_token %}
                         <button class="btn btn-outline-info btn-sm mt-3" name="activate" value="{{ member.pk }}">
-                            {% translate "Activate account of new member: " %}
+                            {% translate 'Activate account of new member: ' %}
                         </button>
                     </form>
                 </div>
@@ -49,6 +50,6 @@
         {% endfor %}
     {% else %}
         <a href="{% url 'login' %}">
-            {% translate "authenticate with your member id (without leading zeroes)" %}</a>
+            {% translate 'authenticate with your member id (without leading zeroes)' %}</a>
     {% endif %}
 {% endblock %}

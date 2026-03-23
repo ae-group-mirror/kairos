@@ -1,3 +1,4 @@
+<!--suppress HtmlUnknownAttribute -->
 {% load i18n kairos_tags %}
 
 {% with is_mbr=user.is_authenticated can_chg=perms.mbr_messages.change_membermessage %}
@@ -7,9 +8,9 @@
         <div class="col-3 text-end">
             <form>
                 {% csrf_token %}
-                <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate "Add Another" %}"
+                <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate 'Add Another' %}"
                        formaction="{% url 'message-add' %}" formmethod="post"
-                       title="{% translate "add a new message" %}">
+                       title="{% translate 'add a new message' %}">
             </form>
         </div>
     </div>
@@ -26,7 +27,7 @@
              title="{% translate 'Double-click to edit' %} (#{{ msg.id }} {{ msg.mm_created }})"
           {% else %}
              title="{{ msg.mm_created }}"
-          {% endif %}>
+          {% endif %} >
             {% if is_mbr %}
                 <div class="col-3 col-lg-2" title="{{ msg.mm_author.last_name }}" style="overflow: hidden">
                     <a href="tel:{{ msg.mm_author.last_name }}"><strong>{% full_name msg.mm_author %}</strong></a>
@@ -44,7 +45,7 @@
                 <div class="col-3 col-lg-2">
                     <button class="btn btn-outline-info btn-sm" type="button"
                             onclick='window.location.href="{{ edit_url }}#{{ MSG_ANCHOR_ID_PREFIX }}{{ msg.pk }}"'>
-                        {% translate "Change" %}
+                        {% translate 'Change' %}
                     </button>
                 </div>
                 {% endif %}
@@ -58,7 +59,7 @@
 {% endwith %}{% empty %}
     <div class="row">
         <div class="col text-center">
-            <pre>-o- -o- -o-      {% translate "Empty" %}      -o- -o- -o-</pre>
+            <pre>-o- -o- -o-      {% translate 'Empty' %}      -o- -o- -o-</pre>
         </div>
     </div>
 {% endfor %}

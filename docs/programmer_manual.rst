@@ -20,7 +20,7 @@ Django CMS
 ----------
 
 instructions to install the Django CMS on a new OS/system are available at
-`https://docs.django-cms.org/en/latest/introduction/01-install.html>`__.
+`<https://docs.django-cms.org/en/latest/introduction/01-install.html>`__.
 
 after the installation create a new group user named 'members', then
 uncheck/remove page "add" and "update/edit" privileges defaults.
