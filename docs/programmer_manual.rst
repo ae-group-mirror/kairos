@@ -16,75 +16,29 @@ to simplify the maintenance and deployment of this website project install the `
 installation
 ============
 
-Django CMS 3.8
---------------
+Django CMS
+----------
 
-the following installation steps are inspired by the YouTube video tutorial at
-`<https://www.youtube.com/watch?v=NbsRVfLCE1U>`__
+instructions to install the Django CMS on a new OS/system are available at
+`https://docs.django-cms.org/en/latest/introduction/01-install.html>`__.
 
-* on a new OS/system ensure the system/apt/non-python libs needed by Django CMS are installed (see
-  `<https://djangocms-installer.readthedocs.io/en/latest/libraries.html>`__).
-* create a new python virtual environment (e.g. kairos-web39) and activate it
-* pip install djangocms-installer (version 2.0)
-* cd to your projects parent folder then run:
-* djangocms --permissions=yes --languages=en,es,de --bootstrap=yes --parent-dir=kairos kairos
-* cd kairos
-* pyenv local kairos-web39
-* open the project in PyCharm, and then:
-* set the projects python interpreter to the virtual env (kairos-web39)
-* edit requirements.txt downgrading the version of django-treebeard to 4.4 to prevent an exception on publishing
-  (VeshRaazThapa recommends even using 4.3.1 instead of 4.4 in
-  `<https://github.com/django-cms/django-cms/issues/6980>`__)
-* open kairos/settings.py and to (1) fix the 4 inspections “Missed locally stored library for HTTP link” by downloading
-  the external libraries and (2) reformat long lines with the hot-fix “Put attributes on separate lines”
-* open kairos/templates/base.html and replace the tag <html> with <html lang="{{ LANGUAGE_CODE }}">
-* open kairos/settings.py and replace in CMS_TEMPLATES feature/fullwidth/home/page with ('base.html', 'Default'),
-* in kairos/templates delete feature/fullwidth/home/page.html
-
-
-Reset database and migrations
------------------------------
-
-.. note::
-    make a backup if you already have created page content.
-
-* delete migration files by running the following 2 commands in shell:
-
-        find . -path "*/migrations/*.py" -not -name "__init__.py" -delete
-        find . -path "*/migrations/*.pyc"  -delete
-
-* drop your Sqlite database (with rm project.db for django cms projects)
-
-* create the initial migrations and generate the database schema by running these 2 commands:
-
-        python manage.py makemigrations
-        python manage.py migrate
-
-* create supervisor by running:
-
-        python manage.py createsuperuser
-
-* run the server and in example.com/Administration/DJANGO CMS/User Groups(Page) create a new group 'members', then
-  uncheck/remove page "add" and "update/edit" privileges defaults. finally either add to this group the permissions to
-  add/change/delete member announcements and messages (or split/pass them to another/new group if you want to allow
-  only some users to post messages and announcements).
-
-* stop the server
-
-* if you want to migrate members, their notifications and announcements, adapt and run the script
-  kairos/management/commands/_members_and_announcements_data_loader.py.
-
-* run ./manage.py generate_thumbnails (not sure on that, because they are not displayed in filer admin).
-
-* run the server again and start adding the CMS pages.
+after the installation create a new group user named 'members', then
+uncheck/remove page "add" and "update/edit" privileges defaults.
+finally add to this group the permissions to add/change/delete member
+announcements and messages.
 
 .. hint::
-    for more details on database reset see by `<https://stackoverflow.com/questions/34576004>`__ and
+    for useful hints to reset the Django database
+    see `<https://stackoverflow.com/questions/34576004>`__ and
     `<https://simpleisbetterthancomplex.com/tutorial/2016/07/26/how-to-reset-migrations.html>`__.
 
 
 configuration and maintenance
 =============================
+
+this section describes how to migrate members, their notifications and announcements.
+
+to add the (multi-language) CMS pages of your association use the Django admin app.
 
 
 bulk load of member and page content
@@ -103,10 +57,10 @@ multi-language support
 
 this project is by default supporting the member languages ``english``, ``spanish`` and ``german``.
 
-adding or removing languages, to adapt it to the needs of your association, can be done easily by changing the
+to add or remove languages, and to adapt it to the needs of your association, check the document at
 `Django language settings <https://docs.djangoproject.com/en/dev/topics/i18n/>`__. for each additional language a
 `GNU gettext message file <https://docs.djangoproject.com/en/dev/topics/i18n/translation/#message-files>`__ has to be
-provided (stored in this project underneath the kairos/locale folder).
+provided (stored in this project underneath the ``kairos/locale`` folder).
 
 multi-language messages that may be adapted for your association individually in each language, are:
 
@@ -115,8 +69,8 @@ multi-language messages that may be adapted for your association individually in
 * `"{member_id}-{name}"`: format and content of the display name, member name or full_name of each member.
 * `"{ma_cat_name}-{ma_action}-announcement"`: format and content of the display name of an announcement.
 
-don't forget to run the Django manage.py command ``compilemessages`` after adding or changing translation texts in one
-of the message files.
+don't forget to run the Django manage.py command ``compilemessages`` after adding or changing translation
+texts in one of the message files.
 
 
 configure member changes notification channels
@@ -183,39 +137,54 @@ database queries
 
 the following queries are useful to check, migrate or repair the content of the Django CMS database.
 
-CMS page integrity checks can be done with the following query:
+CMS page integrity checks can be done with the following query - in the resultset every CMS page
+should be appear for each of the supported languages, and with their language-specific menu title::
 
-    SELECT reverse_id, language, slug, path, cms_page.id as "PageId", node_id, title, menu_title
-      FROM cms_title LEFT OUTER JOIN cms_page ON cms_title.page_id = cms_page.id
-      ORDER BY reverse_id, language, slug, path;
+    SELECT
+        p.reverse_id,
+        pc.language,
+        pu.slug,
+        pu.path,
+        p.id          AS "PageId",
+        p.path        AS "TreePath",
+        p.depth,
+        pc.title,
+        pc.menu_title
+    FROM cms_pagecontent pc
+        JOIN djangocms_versioning_version v
+            ON v.object_id = pc.id
+        JOIN django_content_type ct
+            ON ct.id = v.content_type_id AND ct.model = 'pagecontent'
+        LEFT OUTER JOIN cms_page p ON pc.page_id = p.id
+        LEFT OUTER JOIN cms_pageurl pu ON pu.page_id = p.id AND pu.language = pc.language
+    WHERE v.state = 'published'
+    ORDER BY p.reverse_id, pc.language, pu.slug, pu.path;
 
 
-queries to rename a Django app and model:
+queries to rename a Django app and model::
 
     UPDATE django_content_type SET app_label = 'new_app_name' WHERE app_label = 'old_app_name';
     UPDATE django_migrations SET app = 'new_app_name' WHERE app = 'old_app_name';
     ALTER TABLE old_app_name_old_model_name RENAME TO new_app_name_new_model_name;
 
 
-search for text in cns pages:
+search for text in cns pages::
 
-    SELECT body FROM djangocms_text_ckeditor_text
-     WHERE body LIKE '%kairos-gomera.org%'
+    SELECT body AS text, 'djangocms_text' AS source
+     FROM djangocms_text_text
+     WHERE body LIKE '%searched text%'
     UNION ALL
-    SELECT title FROM cms_title
-     WHERE title LIKE '%kairos-gomera.org%';
-
-
-delete all database migrations:
-
-    DELETE from django_migrations
+    SELECT title, 'cms_pagecontent' AS source
+     FROM cms_pagecontent
+     WHERE title LIKE '%searched text%';
 
 
 add static and media folders to the code repository by running locally
 ----------------------------------------------------------------------
 
-this is only needed if you have added new CMS pages and new media files (pictures, PDFs, ...) to your website
-and you want to include them into your own repository. for that execute the following shell commands::
+this is only needed if you have added new CMS pages and new media files (pictures, PDFs, ...
+apart from the ones in the ``media_ini`` folder) to your website and you want to include them
+into your own repository. for that execute the following shell commands::
 
     git add -f static
     git add -f media
@@ -250,9 +219,9 @@ the following instructions describing the deployment of this website to pythonan
 authentication
 --------------
 
-on the pythonanywhere host navigate to ``account`` and ``API Token`` to create a new API token for the authentication.
-this token has then to be provided to the ``pjm`` tool either via the ``--web_token`` command line option,
-or in the OS environment variable AE_OPTIONS_WEB_TOKEN.
+on the pythonanywhere host navigate to ``account`` and ``API Token`` to create a new API token for the
+authentication. this token has then to be provided to the ``pjm`` tool either via the ``--web_token``
+command line option, or in the OS environment variables ``AE_OPTIONS_WEB_TOKEN*`` or ``PDV_web_token``.
 
 .. hint::
     to support the specification of multiple tokens on your local machine, the name of the AE_OPTIONS_WEB_TOKEN
@@ -262,7 +231,7 @@ or in the OS environment variable AE_OPTIONS_WEB_TOKEN.
     and prefixing upper-case characters with an underscore).
 
 .. note::
-    the instructions in this section are using ``kairosgomera`` as the user name and ``kairos-web39`` as
+    the instructions in this section are using ``kairosgomera`` as the user name and ``kairos-web312`` as
     the name of the virtual environment. these names can be changed to your needs.
 
 
@@ -273,21 +242,36 @@ this section is explaining the initial steps to prepare the new fresh pythonanyw
 for more details see the django tutorials of pythonanywhere, available at
 `<https://help.pythonanywhere.com/pages/FollowingTheDjangoTutorial>`__:
 
-* to create a new virtual environment (e.g. kairos-web39), open a bash shell on your host and execute::
+* to create a new virtual environment (e.g. ``kairos-web312``), open a bash shell on your host and execute::
 
-        mkvirtualenv --python=/usr/bin/python3.9 kairos-web39
+    virtualenv --python=python3.12 ~/.virtualenvs/kairos-web312
 
-* open via the ``Files`` tab the virtualenv script at ~/.virtualenvs/kairos-web39/bin/postactivate on your host
-  and add the following line to it (and Save it)::
+  .. note:: make sure the system image (like innit; changeable in Accounts / System Image) provides this Python version.
+
+* to ensure that the variables from your .env file are available, open via the ``Files`` tab the virtualenv activate
+  script at ~/.virtualenvs/kairos-web39/bin/activate and add the following line to it (and Save it)::
 
         set -a; source ~/.env; set +a
 
+  .. hint::
+    using mkvirtualenv (from the virtualenvwrapper package) instead of virtualenv has the advantage that it
+    supports the postactivate script hook, which will get preserved on an update of the system (whereas the
+    activate script of virtualenv could get overwritten).
+
+  optionally to manually activate the venv with the .env variables, you could create the shell script
+  file (e.g. ``activate_venv.sh``) in the home folder (~) and put the following content::
+
+        source ~/.virtualenvs/kairos-web312/bin/activate
+        set -a; source ~/.env; set +a
+
+  .. note:: to prevent any permission errors make the script executable with ``chmod +x activate_venv.sh``.
+
 * optionally correct/complete the file ~/.bashrc on your host with::
 
-        HISTCONTROL=ignorespace:erasedups
-        shopt -s histappend
-        HISTSIZE=3000
-        HISTFILESIZE=6000
+    HISTCONTROL=ignorespace:erasedups
+    shopt -s histappend
+    HISTSIZE=3000
+    HISTFILESIZE=6000
 
 * there are various ways to deploy the kairos web app server code onto your hosting server.
 
@@ -296,7 +280,7 @@ for more details see the django tutorials of pythonanywhere, available at
   the deployment of the server code onto your host will then be done by executing the following command
   in a local bash shell and the projects working tree root folder::
 
-      pjm deploy WORKTREE
+    pjm deploy WORKTREE
 
   .. hint::
       other project versions can be deployed by specifying instead of ``WORKTREE``
@@ -304,44 +288,46 @@ for more details see the django tutorials of pythonanywhere, available at
 
   alternatively you could initially deploy this web app project by cloning the
   project repository directly onto your host. for this execute
-  in a bash shell on your host the following commands:
+  in a bash shell on your host the following commands::
 
-      cd /home/kairosgomera
-      git clone https://gitlab.com/ae-group/kairos
+    cd /home/kairosgomera
+    git clone https://gitlab.com/ae-group/kairos
 
   .. hint:: the first installation method will occupy much less space on your host.
 
-  finally switch into the project root folder and install all the requirements:
+* switch into the project root folder and activate the virtual environment (with the ust created shell script),
+  and make sure that your current ``requirements_frozen.txt`` file is available in the ``kairos`` folder.
+  Then install all the requirements of this project into the virtual environment, by executing in your bash::
 
-      cd kairos
-      pip install -r requirements_frozen.txt
+    cd kairos
+    pip install -r requirements_frozen.txt
 
 * open the ``Web`` tab in the interface of your pythonanywhere host and click the button
   ``manual configuration (including virtualenvs)`` to start a new web app.
 
 * in the now upcoming page under the ``Web`` tab, navigate to the ``Code`` section and specify there the
   paths of the ``Source code`` to ``/home/kairosgomera/kairos`` and
-  of the ``Working directory`` to ``/home/kairosgomera``. also specify there the used ``Python version`` (3.9).
+  of the ``Working directory`` to ``/home/kairosgomera``. also specify there the used ``Python version`` (3.12).
 
 * in the same page (``Web``), in the section ``Code`` click on the link next to ``WSGI configuration file`` to adapt the
   WSGI file template. replace file content with the following::
 
-        import os
-        import sys
+    import os
+    import sys
 
-        from ae.base import load_dotenvs            # type: ignore
+    from ae.base import load_dotenvs            # type: ignore
 
 
-        path = os.path.expanduser('~/kairos')       # results in '/home/your-username/kairos'
-        if path not in sys.path:
-            sys.path.append(path)
+    path = os.path.expanduser('~/kairos')       # results in '/home/your-username/kairos'
+    if path not in sys.path:
+        sys.path.append(path)
 
-        load_dotenvs()
+    load_dotenvs()
 
-        os.environ['DJANGO_SETTINGS_MODULE'] = 'kairos.settings'
+    os.environ['DJANGO_SETTINGS_MODULE'] = 'kairos.settings'
 
-        from django.core.wsgi import get_wsgi_application
-        application = get_wsgi_application()
+    from django.core.wsgi import get_wsgi_application
+    application = get_wsgi_application()
 
 
   .. hint::
@@ -349,7 +335,7 @@ for more details see the django tutorials of pythonanywhere, available at
     `<https://help.pythonanywhere.com/pages/DeployExistingDjangoProject/>`__.
 
 * specify the path of your new virtual environment in the ``Web`` tab under the section ``Virtualenv``
-  as ``/home/kairosgomera/.virtualenvs/kairos-web39``.
+  as ``/home/kairosgomera/.virtualenvs/kairos-web312``.
 
 * add a superuser/admin to your django database by running on your host in the project root folder in a bash shell
   with virtual environment activated the command::
@@ -370,7 +356,7 @@ after finishing all these steps your Django site will be available at your-usern
 update from version Vx.x.xx to Vx.x.yy on pythonanywhere
 --------------------------------------------------------
 
-* update develop branch on github by running:
+* update develop branch on github by running on your local machine:
 
     pjm -b <branch> renew
     pjm prepare
@@ -381,16 +367,13 @@ update from version Vx.x.xx to Vx.x.yy on pythonanywhere
     pjm deploy LATEST
 
     .. hint::
-        use the pjm options --web_domain
+        use the pjm options --web_domain, --web_user and --web_token if these values are not set in the
+        environment variables of your machine.
 
     .. note::
         the :code:`pjm deploy WORKTREE` command can be run at any time (even before :code:`pjm prepare`) e.g. to deploy
         unstaged/untracked changes to your test web server. only directly after the execution of the
         :code:`pjm release` there will be no deployable changes.
-
-    .. hint::
-        specify :code:`--force --web_user ae-group` with the :code:`request` action if you don't use a forked
-        repository.
 
 * to backup the last version and db, open bash console and run from the home directory (~):
 
@@ -416,18 +399,10 @@ update from version Vx.x.xx to Vx.x.yy on pythonanywhere
 backup database, static and media files
 ---------------------------------------
 
-to backup the resources of this web project, open a shell on your host, change into the root folder of this project,
-and run the following command:
+to backup the resources of this web project, open a shell on your host, change into the
+project root folder (``kairos``), and run the following command:
 
-    zip -r project.db media_ini media static
-
-
-configure or switch domain from siteground to pythonanywhere host
------------------------------------------------------------------
-
-* login into siteground
-* .... (to be continued)
-
+    zip -r data_backup project.db media_ini media static
 
 
 DIGI zyxel router dyndns options for local/in-house deployment
