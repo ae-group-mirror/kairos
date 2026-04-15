@@ -1,12 +1,10 @@
 anybadge==1.16.0
 flake8==7.3.0
-mypy==1.19.1
+mypy==1.20.1
 pylint==4.0.5
 pylint-django==2.7.0
-pytest==9.0.2
-pytest-cov==7.0.0
+pytest==9.0.3
+pytest-cov==7.1.0
 pytest-django==4.12.0
 typing==3.7.4.3
-types-setuptools==82.0.0.20260210
-
-ae-parse-date==0.3.5
+types-setuptools==82.0.0.20260408
