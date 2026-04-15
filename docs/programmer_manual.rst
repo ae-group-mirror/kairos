@@ -348,7 +348,7 @@ for more details see the django tutorials of pythonanywhere, available at
 * collect static files and put them in the folder specified by settings.STATIC_ROOT by running on your host in
   the project root in a bash shell with virtual env activated::
 
-    python manage.py collectstatic
+    python manage.py collectstatic [--noinput]
 
 after finishing all these steps your Django site will be available at your-username.eu.pythonanywhere.com.
 

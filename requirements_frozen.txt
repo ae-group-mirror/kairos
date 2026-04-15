@@ -1,6 +1,6 @@
-ae_base==0.3.80
+ae_base==0.3.81
 ae_django_utils==0.3.2
-ae_notify==0.3.6
+ae_notify==0.3.7
 crispy-bootstrap5==2026.3
 Django==6.0.3
 django-classy-tags==4.1.0
@@ -22,5 +22,3 @@ djangocms-text==0.9.4
 djangocms-versioning==2.5.1
 djangocms-video==3.1.0
 easy-thumbnails==2.10.1
-
-ae-parse-date==0.3.5

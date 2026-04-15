@@ -140,7 +140,7 @@ def main():
     def _clean_desc(desc: str) -> str:
         assert "\r" not in desc, f"r in {desc}"
         assert "\t" not in desc, f"t in {desc}"
-        lines = desc.split(os.linesep)
+        lines = desc.splitlines()
         clean = ""
         for line in lines:
             if line[:14].strip():
