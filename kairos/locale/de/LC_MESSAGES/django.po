@@ -47,15 +47,18 @@ msgstr "Mitgliedsnummer"
 msgid "First name"
 msgstr "Vorname"
 
+msgid "Phone"
+msgstr "Telefon"
+
 msgid "'First name' can only consist of letters, numbers, spaces or hyphens."
 msgstr "'Vorname' besteht nur aus Buchstaben, Ziffern, Leerzeichen und Bindestrichen."
 
 msgid "'Phone' consists of a plus sign, a 2-digit country code, and a space, followed by digits and spaces."
 msgstr "'Telefon' beginnt mit einem Pluszeichen, gefolgt von der 2-stelligen Landesvorwahl und einem Leerzeichen,"
-" gefolgt von weiteren Ziffern, evtl. mit Leerzeichen gruppiert."
+" gefolgt von weiteren Ziffern und Leerzeichen."
 
-msgid "authenticate with your member id (without leading zeroes)"
-msgstr "authentifiziere Dich durch die Eingabe Deiner Mitgliedsnummer"
+msgid "authenticate with your member id and your password"
+msgstr "authentifiziere Dich durch die Eingabe Deiner Mitgliedsnummer und Deines Passworts"
 
 msgid "Your sign-up got initiated and your member account created..."
 msgstr "Deine Anmeldung wurde registriert und Dein Mitgliederkonto angelegt..."

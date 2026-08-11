@@ -5,7 +5,7 @@
     {% csrf_token %}
     <div class="row align-items-end">
         <div class="col p-0">
-            <label class="pe-3" title="{% translate 'show announcements of all languages' %}">
+            <label class="pe-3" title='{% translate "show announcements of all languages" %}'>
                 <input type="radio" name="l" value='0' autocomplete="off"
                        onclick="document.getElementById('filter_form').submit()"
                        {% if request.GET.l != '1' %}checked{% endif %}
@@ -14,7 +14,7 @@
                       style="cursor: pointer; font-size: {% if request.GET.l != '1' %}1.8{% else %}1.2{% endif %}rem;">
                 </span>
             </label>
-            <label title="{% translate 'show announcements of your currently selected language' %}">
+            <label title='{% translate "show announcements of your currently selected language" %}'>
                 <input type="radio" name="l" value='1' autocomplete="off"
                        onclick="document.getElementById('filter_form').submit()"
                        {% if request.GET.l != '0' %}checked{% endif %}   {# tag start not closed warning if == with 1 #}
@@ -26,7 +26,7 @@
             </label>
         </div>
         <div class="col p-0 text-end">{% if user.is_authenticated %}
-            <label title="{% translate 'only show your announcements' %}">
+            <label title='{% translate "only show your announcements" %}'>
                 <input type="radio" name="u" value="1"
                        onclick="document.getElementById('filter_form').submit()"
                        {% if request.GET.u != '0' %}checked{% endif %}   {# tag start not closed warning if == with 1 #}
@@ -35,7 +35,7 @@
                       style="cursor: pointer; font-size: {% if request.GET.u == '1' %}1.8{% else %}1.2{% endif %}rem;">
                 </span>
             </label>
-            <label class="ps-3" title="{% translate 'show the announcements of all members' %}">
+            <label class="ps-3" title='{% translate "show the announcements of all members" %}'>
                 <input type="radio" name="u" value="0"
                        onclick="document.getElementById('filter_form').submit()"
                        {% if request.GET.u != '1' %}checked{% endif %}
@@ -50,6 +50,6 @@
     <div class="row mb-3">
         <!--suppress HtmlFormInputWithoutLabel -->
         <input class="w-100 btn-outline-info shadow" type="text" name="q" value="{{ request.GET.q }}" placeholder="🔍️"
-               title="{% translate 'enter search text fragment to filter announcements' %}">
+               title='{% translate "enter search text fragment to filter announcements" %}'>
     </div>
 </form>

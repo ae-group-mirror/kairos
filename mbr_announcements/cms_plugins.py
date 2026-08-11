@@ -7,8 +7,9 @@ from mbr_announcements.views import extend_context, get_queryset
 
 
 @plugin_pool.register_plugin
-class MemberAnnouncementsPlugin(CMSPluginBase):
-    """ member messages plug-in """
+class MemberAnnouncementsPlugin(CMSPluginBase):         # pylint: disable=duplicate-code # MemberMessagesPlugin
+    """ member announcements plug-in """
+    # pylint: disable=duplicate-code # duplicate: MemberMessagesPlugin
     model = CMSPlugin
     render_template = "memberannouncement_plugin.html"
     cache = False

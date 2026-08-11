@@ -10,27 +10,27 @@
             </div>
             <div class="col-12 col-lg-1 mx-1 d-flex flex-column align-items-start">
                 <label for="is_public" class="col-form-label fst-italic fw-lighter" style="font-size: 81%">
-                    {% translate 'is public' %}
+                    {% translate "is public" %}
                 </label>
                 <input id="is_public" type="checkbox" name="mm_public" {% if msg.mm_public %}checked{% endif %}
                        class="form-check-input mt-1" style="width: 1.35rem; height: 1.35rem;"
-                       title="{% translate 'check to show this message publicly to any visitor of this website' %}">
+                       title='{% translate "check to show this message publicly to any visitor of this website" %}'>
             </div>
             <div class="col-12 col-lg-2 mx-1">
                 <label for="expired_date" class="col-form-label fst-italic fw-lighter" style="font-size: 81%">
-                    {% translate 'expire date' %}
+                    {% translate "expire date" %}
                 </label>
                 <input id="expired_date" type="date" name="mm_expired" value="{{ msg.mm_expired|date:'c' }}"
                        min="{% now 'Y-m-d' %}"
                        class="form-control"
-                       title="{% translate 'enter the date until this message will be visible in the website news' %}">
+                       title='{% translate "enter the date until this message will be visible in the website news" %}'>
             </div>
             <div class="col-12 col-lg-1 mx-1">
                 <label for="message_language" class="col-form-label fst-italic fw-lighter" style="font-size: 81%">
-                    {% translate 'Language' %}
+                    {% translate "Language" %}
                 </label>
                 <select id="message_language" name="mm_language" class="form-control" required
-                       title="{% translate 'Language' %}">
+                       title='{% translate "Language" %}'>
                   {% for flt in LANGUAGES %}{% with mlc=msg.mm_language fls=flt.0|slice:':2' %}
                     <option value="{{ fls }}" {% if mlc == fls %}selected{% endif %}>{{ flt.1 }}</option>
                   {% endwith %}{% endfor %}
@@ -38,12 +38,12 @@
             </div>
             <div class="col-12 col-lg-5 mx-1">
                 <label for="message_text" class="col-form-label fst-italic fw-lighter" style="font-size: 81%">
-                    {% translate 'Text' %}
+                    {% translate "Text" %}
                 </label>
                 <!--suppress HtmlFormInputWithoutLabel -->
                 <textarea id="message_text" name="mm_text" class="form-control text-area-auto-height"
-                          title="{% translate 'text of this member message' %}"
-                          placeholder="{% translate '(enter new member message text)' %}"
+                          title='{% translate "text of this member message" %}'
+                          placeholder='{% translate "(enter new member message text)" %}'
                           style="min-width: 100%"
                 >{% if MSG_ADD_MARKER not in msg.mm_text or user.is_staff %}{{ msg.mm_text }}{% endif %}</textarea>
             </div>
@@ -52,21 +52,21 @@
             <div class="col-12 col-lg-5 ms-1 ms-lg-3">
                 <input id="notify_members_{{ msg.pk }}" type="checkbox" name="notify_members_{{ msg.pk }}"
                        class="form-check-input" checked>
-                <label for="notify_members_{{ msg.pk }}" class="form-check-label ms-2">{% translate 'Notify members' %}
+                <label for="notify_members_{{ msg.pk }}" class="form-check-label ms-2">{% translate "Notify members" %}
                 </label>
             </div>
             <div class="col-6 col-lg-3">
             {% if perms.mbr_messages.delete_membermessage %}
-                <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate 'Delete' %}"
+                <input class="btn btn-outline-info btn-sm" type="submit" value='{% translate "Delete" %}'
                        formaction="{% url 'message-delete' msg.pk %}" formmethod="post"
-                       title="{% translate 'delete this member message' %}">
+                       title='{% translate "delete this member message" %}'>
             {% endif %}
             </div>
             <div class="col-6 col-lg-3">
-                <input class="btn btn-outline-info btn-sm" type="submit" value="{% translate 'Save' %}"
+                <input class="btn btn-outline-info btn-sm" type="submit" value='{% translate "Save" %}'
                        formaction="{% url 'message-update' msg.pk %}#{{ MSG_ANCHOR_ID_PREFIX }}{{ msg.pk }}"
                        formmethod="post"
-                       title="{% translate 'save any changes done to this member message' %}">
+                       title='{% translate "save any changes done to this member message" %}'>
             </div>
         </div>
     </form>

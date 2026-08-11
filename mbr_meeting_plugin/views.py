@@ -32,8 +32,9 @@ class MemberMeetingAddView(View):
                 updated_languages.append(lang)
 
             with override(lang):
+                # noinspection PyTypeChecker
                 send_chg_notif('meeting', [updated_text], current_user, request,
                                notify_members=request.POST.get(lang + '_notify') == 'on')
 
-        return redirect(request.headers.get('referer', '/') + '#' + MBR_MEET_ANCHOR_ID_PREFIX
-                        + (updated_languages and updated_languages[0] or requested_language()))
+        return redirect(request.headers.get('referer', "/") + '#' + MBR_MEET_ANCHOR_ID_PREFIX
+                        + (updated_languages[0] if updated_languages else requested_language()))

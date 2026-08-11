@@ -315,7 +315,7 @@ for more details see the django tutorials of pythonanywhere, available at
     import os
     import sys
 
-    from ae.base import load_dotenvs            # type: ignore
+    from ae.system import load_dotenvs
 
 
     path = os.path.expanduser('~/kairos')       # results in '/home/your-username/kairos'

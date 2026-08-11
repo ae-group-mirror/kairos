@@ -3,7 +3,7 @@
 import os
 import sys
 
-from ae.base import load_dotenvs                        # type: ignore
+from ae.system import load_dotenvs                      # type: ignore
 
 load_dotenvs()
 

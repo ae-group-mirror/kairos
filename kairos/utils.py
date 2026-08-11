@@ -1,7 +1,8 @@
 """ helpers to show member name and to process notifications on change of member messages/announcements. """
 import os
 
-from typing import Any, Iterable, Optional, Union
+from collections.abc import Iterable
+from typing import Any
 
 from django.contrib import messages                             # type: ignore
 from django.contrib.auth.models import User                     # type: ignore # pylint: disable=imported-auth-user
@@ -35,7 +36,7 @@ def member_filter(request: HttpRequest, obj_list: Any, user_model_rel: str = "")
     return obj_list
 
 
-def member_full_name(member_rec: Union[User, models.ForeignKey]) -> str:
+def member_full_name(member_rec: User | models.ForeignKey) -> str:
     """ return the full and unique display-name of a member.
 
     :param member_rec:          member user record.
@@ -56,8 +57,8 @@ notification_service = Notifications(
 
 # pylint: disable=too-many-arguments,too-many-positional-arguments
 def send_chg_notif(mode: str, changes: Iterable[str], current_user: User, request: HttpRequest,
-                   owner: Optional[User] = None, item: str = "", url: str = "", subject: Optional[str] = None,
-                   notify_members: Optional[bool] = True):
+                   owner: User | None = None, item: str = "", url: str = "", subject: str | None = None,
+                   notify_members: bool | None = True):
     """ send out change notifications of meeting/data-changes to log (MCN_LOGGERS) and all members (MCN_RECEIVERS).
 
     :param mode:                data item change type: 'added', 'updated' or 'deleted' or 'meeting' for member meetings.

@@ -1,7 +1,7 @@
 import os
 import sys
 
-from ae.base import load_dotenvs            # type: ignore
+from ae.system import load_dotenvs          # type: ignore
 
 
 path = os.path.expanduser('~/kairos')       # results in '/home/AndiEcker/kairos' for my personal pythonanywhere account

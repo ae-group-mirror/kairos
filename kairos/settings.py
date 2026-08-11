@@ -3,9 +3,9 @@ import os
 from pathlib import Path
 from urllib.parse import urlparse
 
-from django.contrib import messages  # type: ignore
+from django.contrib import messages                                 # type: ignore
 
-from ae.base import load_dotenvs     # type: ignore
+from ae.system import load_dotenvs                                  # type: ignore
 
 
 load_dotenvs()

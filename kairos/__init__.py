@@ -2,8 +2,8 @@
 website for barter rings to communicate, exchange and share goods and time
 ==========================================================================
 
-TODO:
------
+TODO: not urgent
+----------------
 
 - (PyCharm bug) register show_menu from menus lib to fix "Unresolved tag" inspection warning in PyCharm IDE:
 
@@ -61,5 +61,7 @@ TODO:
 - make spacing of content nicer to not get overlapped by navbar (currently using 4 div row elements in base.html)
 
 """
+# pylint: disable=django-not-configured
 
-__version__ = '0.3.123'
+
+__version__ = '0.3.124'
