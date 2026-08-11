@@ -1,10 +1,10 @@
-ae_base
+ae_system
 ae_django_utils
 ae_notify
-crispy-bootstrap5
+crispy-bootstrap5       # indirect import
 Django
 django-classy-tags
-django-cms
+django-cms              # to import from cms and from menus
 django-crispy-forms
 django-filer
 django-mptt

@@ -1,2 +1,2 @@
-aedev_tpl_project
+aedev_project_tpls
 beautifulsoup4      # needed for _members_and_announcements_data_loader.py

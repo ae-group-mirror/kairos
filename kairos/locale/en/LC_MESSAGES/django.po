@@ -53,7 +53,7 @@ msgstr ""
 msgid "'Phone' consists of a plus sign, a 2-digit country code, and a space, followed by digits and spaces."
 msgstr ""
 
-msgid "authenticate with your member id (without leading zeroes)"
+msgid "authenticate with your member id and your password"
 msgstr ""
 
 msgid "Your sign-up got initiated and your member account created..."

@@ -1,6 +1,6 @@
 """ project core views for user/member management. """
 import os
-from typing import Any, Optional
+from typing import Any
 
 from django.conf import settings                                                # type: ignore
 from django.contrib import messages                                             # type: ignore
@@ -33,7 +33,7 @@ SIGNUP_ADMINS = os.environ.get(
 
 def _member_lang_toggle(request: HttpRequest, lang: str, show: bool):
     hidden_languages = request.session.get(HIDDEN_LANG_SESSION_KEY, [])
-    last_url = request.headers.get('referer', '/')
+    last_url = request.headers.get('referer', "/")
     if show:
         hidden_languages = [l_ for l_ in hidden_languages if l_ != lang]
         last_url = last_url.replace("&l=1", "")     # last request.GET.get('l') == '1'
@@ -93,7 +93,7 @@ def _dup_member_messages(dup_members: list[User], request: HttpRequest,
     return bool(dup_members)
 
 
-def _activate_member(member_pk: int, request: HttpRequest, token: Optional[str] = None) -> tuple[bool, User, str]:
+def _activate_member(member_pk: int, request: HttpRequest, token: str | None = None) -> tuple[bool, User, str]:
     """ activate member account identified by member_pk, returning activation status, member record and msg prefix. """
     user_model = get_user_model()
     username = "?"
@@ -138,7 +138,7 @@ def _activate_member(member_pk: int, request: HttpRequest, token: Optional[str] 
     return activated, member_rec, msg_prefix
 
 
-def _activate_and_confirm_member(member_pk: int, request: HttpRequest, token: Optional[str] = None):
+def _activate_and_confirm_member(member_pk: int, request: HttpRequest, token: str | None = None):
     activated, member_rec, subject_prefix = _activate_member(member_pk, request, token)
     if activated:
         url = request.build_absolute_uri(reverse('login'))
@@ -156,8 +156,8 @@ def signup_email_confirm(request: HttpRequest, key: str, token: str):
     """ view from link in signup confirmation email to check. """
     user_model = get_user_model()
     try:
-        member_pk: Optional[int] = int(force_str(urlsafe_base64_decode(key)))
-        member_rec: Optional[Any] = user_model.objects.get(pk=member_pk)
+        member_pk: int | None = int(force_str(urlsafe_base64_decode(key)))
+        member_rec: Any | None = user_model.objects.get(pk=member_pk)
     except (TypeError, ValueError, OverflowError, user_model.DoesNotExist, Exception):  # pylint: disable=broad-except
         member_pk = member_rec = None
 

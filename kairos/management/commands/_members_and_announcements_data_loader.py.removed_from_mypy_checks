@@ -5,7 +5,6 @@ execute from the project root (src/kairos) as the cwd.
 import datetime
 import os
 import re
-from typing import Optional
 
 import requests
 
@@ -119,7 +118,7 @@ def main():
                 print(f"+foreignCategory {foreign_cat}")
 
     # parse and import the 448 announcement-rentals/-offers/-requests #################################################
-    def next_entry(tag: PageElement) -> Optional[PageElement]:
+    def next_entry(tag: PageElement) -> PageElement | None:
         """ find next announcement-action entry """
         nxt_div = tag.find_next('div')
         while nxt_div and nxt_div.find('h5'):   # skip category heading

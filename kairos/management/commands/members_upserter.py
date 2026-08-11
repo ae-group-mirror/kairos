@@ -25,9 +25,10 @@ import argparse
 import csv
 import os
 
+from collections.abc import Callable
 from contextlib import closing
 from io import TextIOWrapper
-from typing import Any, Callable, TextIO, Union
+from typing import Any, TextIO
 
 import django                                                           # type: ignore
 from django.core.management.base import BaseCommand, no_translations    # type: ignore
@@ -35,7 +36,7 @@ from django.db.transaction import atomic                                # type: 
 from django.contrib.auth import get_user_model                          # type: ignore
 from django.contrib.auth.hashers import make_password                   # type: ignore
 
-from ae.base import load_dotenvs                                        # type: ignore
+from ae.system import load_dotenvs                                      # type: ignore
 
 # prepare django apps/env in order to import create_page_user() and the models from mbr_announcements and default
 # .. value of the command argument for the CSV filename to import (env var MEMBERS_DATA_FILE_PATH).
@@ -112,7 +113,7 @@ def _ensure_password(field_names: FieldNames, member: Member) -> tuple[FieldName
     return field_names, member, new_default
 
 
-def load_members(file_handle: Union[TextIOWrapper, TextIO], print_fn: Callable) -> tuple[FieldNames, Members]:
+def load_members(file_handle: TextIOWrapper | TextIO, print_fn: Callable) -> tuple[FieldNames, Members]:
     """ load member data from CSV file (first row specifying the field/column-names, first column is username/memberId).
 
     :param file_handle:         file handle of CSV file to import.

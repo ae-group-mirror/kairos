@@ -56,8 +56,8 @@ msgstr "'Nombre' consiste sólo en letras, dígitos, espacios y guiones."
 msgid "'Phone' consists of a plus sign, a 2-digit country code, and a space, followed by digits and spaces."
 msgstr "'Teléfono' consiste en un signo más, un código de país de 2 dígitos y un espacio seguido de dígitos y espacios."
 
-msgid "authenticate with your member id (without leading zeroes)"
-msgstr "authentificarte por la introducción de tu número de miembro"
+msgid "authenticate with your member id and your password"
+msgstr "authentificarte por la introducción de tu número de miembro y tu contraseña"
 
 msgid "Your sign-up got initiated and your member account created..."
 msgstr "El registro tuyo está iniciada y tu cuenta de miembro está creada..."

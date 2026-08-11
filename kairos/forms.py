@@ -84,7 +84,7 @@ class MemberLoginForm(AuthenticationForm):
         )
         self.helper.add_input(Submit(
             'submit', lazy_("Log in"), css_class="btn btn-outline-warning mt-3 w-100",
-            title=lazy_("authenticate with your member id (without leading zeroes)")))
+            title=lazy_("authenticate with your member id and your password")))
         # noinspection PyUnboundLocalVariable
         if self.request and 'HTTP_REFERER' in (meta := self.request.META) and 'login' not in meta['HTTP_REFERER']:
             self.helper.add_input(Hidden('next', meta['HTTP_REFERER']))

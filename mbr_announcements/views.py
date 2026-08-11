@@ -1,7 +1,7 @@
 """ announcements views. """
 import datetime
 
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import urlparse
 
 from django.contrib.auth.models import User                         # type: ignore # pylint: disable=imported-auth-user
@@ -27,7 +27,7 @@ EXC_ANCHOR_ID_PREFIX = "MAnnAIdP"
 
 # pylint: disable=too-many-arguments,too-many-positional-arguments
 def check_change_notification(log_desc: str, rec: MemberAnnouncement, current_user: User, request: HttpRequest,
-                              chk_desc: str = "", url: str = "", notify_members: Optional[bool] = True):
+                              chk_desc: str = "", url: str = "", notify_members: bool | None = True):
     """ check changes on MemberAnnouncement record and send notifications if yes.
 
     :param log_desc:            announcement description text to be logged/send-in-notification, which is on update the
@@ -103,6 +103,7 @@ def get_queryset(request: HttpRequest):
 
 class AnnouncementsListView(ListView):
     """ collapsible list of member announcement actions, plus inline editing, deleting and adding them. """
+    # pylint: disable=duplicate-code # duplicate: MembersMessageListView
     model = MemberAnnouncement
 
     def get_context_data(self, **kwargs):
@@ -120,7 +121,7 @@ class AnnouncementsListView(ListView):
     def post(self, request: HttpRequest, *_args, **kwargs):
         """ handle member announcements add, delete and change of description. """
         current_user = request.user
-        ma_id: Optional[int] = kwargs.get('id')
+        ma_id: int | None = kwargs.get('id')
         if not ma_id:
             cat_name, ma_action, ma_user = kwargs['cat'], kwargs['act'], current_user
             row = MemberAnnouncement.objects.create(

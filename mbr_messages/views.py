@@ -2,13 +2,14 @@
 import datetime
 import re
 
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import urlparse
 
 from django.contrib.auth.models import User                     # type: ignore # pylint: disable=imported-auth-user
 from django.db.models import Q                                  # type: ignore
 from django.http import HttpRequest, HttpResponseRedirect       # type: ignore
 from django.urls import reverse                                 # type: ignore
+from django.utils import timezone                               # type: ignore
 from django.utils.translation import gettext as _               # type: ignore
 from django.views.generic import ListView                       # type: ignore
 
@@ -26,8 +27,8 @@ MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
 
 
 # pylint: disable=too-many-arguments,too-many-positional-arguments,too-many-locals,too-many-branches
-def check_change_notification(old_public: bool, old_expired: Optional[datetime.date], old_lang: str, old_text: str,
-                              new_public: bool, new_expired: Optional[datetime.date], new_lang: str, new_text: str,
+def check_change_notification(old_public: bool, old_expired: datetime.date | None, old_lang: str, old_text: str,
+                              new_public: bool, new_expired: datetime.date | None, new_lang: str, new_text: str,
                               current_user: User, author: User, url: str, notify_members: bool, request: HttpRequest):
     """ check for changes and if yes then send notifications to receivers.
 
@@ -99,7 +100,7 @@ def get_queryset(request: HttpRequest):
         obj_list = obj_list.exclude(Q(mm_text__contains=MSG_ADD_MARKER) & ~Q(mm_author=current_user))
 
         # hide messages of&to members that either were not logged in within the last year or were never logged in
-        last_year_datetime = datetime.datetime.now() - datetime.timedelta(days=365)
+        last_year_datetime = timezone.now() - datetime.timedelta(days=365)
         obj_list = obj_list.exclude(Q(mm_author__last_login=None) | Q(mm_author__last_login__lt=last_year_datetime))
 
     if hidden_languages := request.session.get(HIDDEN_LANG_SESSION_KEY, []):
@@ -110,6 +111,7 @@ def get_queryset(request: HttpRequest):
 
 class MemberMessageListView(ListView):
     """ member messages list view """
+    # pylint: disable=duplicate-code # duplicate: AnnouncementsListView
     model = MemberMessage
 
     def get_context_data(self, **kwargs):
@@ -126,7 +128,7 @@ class MemberMessageListView(ListView):
     def post(self, request: HttpRequest, *_args, **kwargs):
         """ handle member message edit. """
         current_user = request.user
-        mm_id: Optional[int] = kwargs.get('id')
+        mm_id: int | None = kwargs.get('id')
         if not mm_id:   # action == 'add'
             row = MemberMessage.objects.create(
                 mm_author=current_user,
